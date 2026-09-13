@@ -22,6 +22,8 @@
   },
   "homepage": "https://github.com/minirang/portfolio#readme",
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.10.0",
     "vite": "^8.1.5"
   }
 }
