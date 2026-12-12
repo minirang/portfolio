@@ -2,6 +2,7 @@ import type { OpenSourceContent } from "../site/types.ts";
 
 export const openSource: OpenSourceContent = {
 	title: "오픈소스 기여",
+	intro: "평소에 쓰는 도구와 웹 표준에서 고칠 부분을 발견하면 직접 Pull Request를 보냅니다.",
 	items: [
 		{
 			repo: "firstcontributions/first-contributions",

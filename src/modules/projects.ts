@@ -27,19 +27,26 @@ function buildViewer(projects: HTMLElement[]) {
 
 	const frame = viewer.querySelector(".viewer__frame") as HTMLElement;
 	const scan = viewer.querySelector(".viewer__scan") as HTMLElement;
-	const slides = projects.map((project, index) => {
+	const slides = projects.map((project) => {
 		const slide = document.createElement("div");
 		slide.className = "viewer__slide";
 		const media = project.querySelector(".project__figure > img, .project__figure > svg");
-		if (media) {
+		if (media instanceof HTMLImageElement) {
+			// Built attribute by attribute: cloneNode would set src before loading="lazy" and fetch every screenshot at once.
+			const image = document.createElement("img");
+			image.loading = "lazy";
+			image.decoding = "async";
+			image.alt = "";
+			image.width = media.width;
+			image.height = media.height;
+			image.sizes = "(min-width: 1100px) 56vw, 100vw";
+			image.srcset = media.srcset;
+			image.src = media.getAttribute("src") ?? "";
+			slide.appendChild(image);
+		} else if (media) {
 			const clone = media.cloneNode(true) as Element;
 			clone.removeAttribute("aria-label");
 			clone.removeAttribute("role");
-			if (clone instanceof HTMLImageElement) {
-				clone.loading = index === 0 ? "eager" : "lazy";
-				clone.alt = "";
-				clone.sizes = "(min-width: 1100px) 56vw, 100vw";
-			}
 			slide.appendChild(clone);
 		}
 		const caption = project.querySelector(".project__figcaption");

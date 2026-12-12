@@ -13,7 +13,7 @@ const STATS = [
 export function activitySection() {
 	return html`<section class="section activity" id="activity" aria-labelledby="activity-title" data-section>
 	<div class="container">
-		${sheetHead("activity", "활동", activity.title)}
+		${sheetHead("activity", "활동", activity.title, activity.intro)}
 		<div class="gh" data-github data-user="${profile.contact.github}" aria-busy="true">
 			<dl class="gh__stats">
 				${STATS.map(

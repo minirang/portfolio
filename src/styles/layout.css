@@ -18,6 +18,28 @@
 	color-scheme: dark;
 }
 
+@property --open {
+	syntax: "<number>";
+	inherits: false;
+	initial-value: 1;
+}
+
+/* Dark sections open up from a card as they arrive. Only this background layer is clipped, so the content is not repainted on every frame. */
+.section.theme-dark {
+	isolation: isolate;
+	background: transparent;
+}
+
+.section.theme-dark::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	--open: inherit;
+	background: var(--bg);
+	clip-path: inset(0 calc((1 - var(--open)) * 3.5%) round calc((1 - var(--open)) * 40px));
+}
+
 .theme-dark ::selection {
 	background: var(--mint);
 	color: var(--choco);
@@ -53,6 +75,14 @@
 	border-bottom: 1px solid var(--line-strong);
 }
 
+.sheet-head__intro {
+	grid-column: 3 / span 7;
+	max-width: 40em;
+	font-size: var(--fs-lead);
+	line-height: 1.75;
+	color: var(--fg-2);
+}
+
 .sheet-head__title {
 	grid-column: 3 / -1;
 	font-size: var(--fs-h2);
@@ -69,7 +99,8 @@
 	}
 
 	.sheet-head__label,
-	.sheet-head__title {
+	.sheet-head__title,
+	.sheet-head__intro {
 		grid-column: 1 / -1;
 	}
 }

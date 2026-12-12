@@ -49,6 +49,8 @@ export interface GearScene {
 	setIntro(progress: number): void;
 	pick(clientX: number, clientY: number): number;
 	screenCenter(index: number): { x: number; y: number };
+	/** Compiles the shaders off the main thread where the browser allows it; render after this resolves. */
+	compile(): Promise<void>;
 	render(): void;
 	destroy(): void;
 }
@@ -292,6 +294,10 @@ export function createGearScene(container: HTMLElement): GearScene {
 			if (!holder) return { x: 0, y: 0 };
 			const { x, y } = project(holder.localToWorld(new Vector3(0, 0, DEPTH / 2)));
 			return { x, y };
+		},
+		async compile() {
+			applyPose();
+			await renderer.compileAsync(scene, camera);
 		},
 		render,
 		destroy() {

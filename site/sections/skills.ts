@@ -74,7 +74,7 @@ export function skillsSection() {
 
 	return html`<section class="section theme-dark skills" id="skills" aria-labelledby="skills-title" data-section data-theme="dark">
 	<div class="container">
-		${sheetHead("skills", "기술", skills.title)}
+		${sheetHead("skills", "기술", skills.title, skills.intro)}
 		<div class="schematic" data-schematic style="${style}">
 			<svg class="schematic__wires" aria-hidden="true" data-wires></svg>
 			${groups}

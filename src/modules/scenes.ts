@@ -11,9 +11,9 @@ export function initScenes({ reduced }: MotionEnv): Cleanup {
 		gsap.utils.toArray<HTMLElement>(".section.theme-dark").forEach((section) => {
 			gsap.fromTo(
 				section,
-				{ clipPath: "inset(0% 3.5% 0% 3.5% round 40px)" },
+				{ "--open": 0 },
 				{
-					clipPath: "inset(0% 0% 0% 0% round 0px)",
+					"--open": 1,
 					ease: "none",
 					scrollTrigger: { trigger: section, start: "top bottom", end: "top 25%", scrub: true },
 				},

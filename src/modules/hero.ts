@@ -237,11 +237,17 @@ export function initHero({ reduced }: MotionEnv): Cleanup {
 	const cancelIdle = use3D
 		? whenIdle(() => {
 				void import("../lib/gears3d")
-					.then(({ createGearScene }) => {
+					.then(async ({ createGearScene }) => {
 						if (disposed) return;
-						scene3d = createGearScene(stage);
+						const created = createGearScene(stage);
 						const intro = { progress: reduced ? 1 : 0 };
-						scene3d.setIntro(intro.progress);
+						created.setIntro(intro.progress);
+						await created.compile();
+						if (disposed) {
+							created.destroy();
+							return;
+						}
+						scene3d = created;
 						render();
 						figure.classList.add("is-3d");
 						if (!reduced) {

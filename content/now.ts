@@ -2,10 +2,12 @@ import type { ActivityContent, NowContent } from "../site/types.ts";
 
 export const activity: ActivityContent = {
 	title: "GitHub 활동",
+	intro: "만든 것은 되도록 공개 저장소에 올리고, 다른 저장소에도 이슈와 Pull Request로 참여합니다.",
 };
 
 export const now: NowContent = {
 	title: "요즘 하고 있는 일",
+	intro: "작은 데스크톱 도구를 마무리하면서, 풀스택 프로젝트에 필요한 기반을 공부하고 있습니다.",
 	building: [
 		{
 			name: "Archiver",

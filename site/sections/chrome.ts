@@ -66,12 +66,13 @@ export function header() {
 </dialog>`;
 }
 
-/** Number, label and title at the top of every section. */
-export function sheetHead(id: string, label: string, title: string) {
+/** Number, label, title and intro at the top of every section. */
+export function sheetHead(id: string, label: string, title: string, intro: string) {
 	return html`<header class="sheet-head">
 	<p class="sheet-head__index" aria-hidden="true">${sectionNumber(id)}</p>
 	<p class="sheet-head__label eyebrow">${label}</p>
 	<h2 class="sheet-head__title" id="${id}-title" data-reveal="lines">${title}</h2>
+	<p class="sheet-head__intro" data-reveal>${intro}</p>
 </header>`;
 }
 

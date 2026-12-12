@@ -47,6 +47,8 @@ export interface Skill {
 
 export interface SkillsContent {
 	title: string;
+	/** One or two sentences under the section title. */
+	intro: string;
 	/** Group key → label shown on the dashed box. */
 	groups: Record<string, string>;
 	items: Skill[];
@@ -65,6 +67,8 @@ export interface Milestone {
 
 export interface TimelineContent {
 	title: string;
+	/** One or two sentences under the section title. */
+	intro: string;
 	items: Milestone[];
 }
 
@@ -87,6 +91,8 @@ export interface Project {
 
 export interface ProjectsContent {
 	title: string;
+	/** One or two sentences under the section title. */
+	intro: string;
 	items: Project[];
 }
 
@@ -109,6 +115,8 @@ export interface Contribution {
 
 export interface OpenSourceContent {
 	title: string;
+	/** One or two sentences under the section title. */
+	intro: string;
 	items: Contribution[];
 }
 
@@ -124,6 +132,8 @@ export interface Book {
 
 export interface NowContent {
 	title: string;
+	/** One or two sentences under the section title. */
+	intro: string;
 	building: Array<{ name: string; text: string; progress: number; language: string; repo: string }>;
 	learning: { title: string; text: string };
 	reading: Book[];
@@ -132,4 +142,6 @@ export interface NowContent {
 
 export interface ActivityContent {
 	title: string;
+	/** One or two sentences under the section title. */
+	intro: string;
 }

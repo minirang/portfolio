@@ -22,7 +22,7 @@ export function openSourceSection() {
 
 	return html`<section class="section theme-dark oss" id="opensource" aria-labelledby="opensource-title" data-section data-theme="dark">
 	<div class="container">
-		${sheetHead("opensource", "오픈소스", openSource.title)}
+		${sheetHead("opensource", "오픈소스", openSource.title, openSource.intro)}
 		<div class="fixes" data-fixes>
 			<div class="fixes__stage" aria-hidden="true">${slides}</div>
 			<ul class="prs" aria-label="기여한 Pull Request">${pills}</ul>

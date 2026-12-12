@@ -2,6 +2,7 @@ import type { ProjectsContent } from "../site/types.ts";
 
 export const projects: ProjectsContent = {
 	title: "주요 프로젝트",
+	intro: "프로그래밍 언어 설계부터 실시간 협업 도구, 캔버스 그래픽까지 궁금했던 주제를 직접 만들어 보며 배웠습니다.",
 	items: [
 		{
 			name: "CuffScript",
