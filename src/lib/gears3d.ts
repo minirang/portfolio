@@ -1,20 +1,17 @@
 import {
 	AmbientLight,
-	BufferGeometry,
 	CanvasTexture,
 	CylinderGeometry,
 	DirectionalLight,
 	EdgesGeometry,
 	ExtrudeGeometry,
-	Float32BufferAttribute,
 	Group,
-	Line,
 	LineBasicMaterial,
 	LineSegments,
 	MathUtils,
 	Mesh,
 	MeshStandardMaterial,
-	PCFSoftShadowMap,
+	PCFShadowMap,
 	PerspectiveCamera,
 	PlaneGeometry,
 	Raycaster,
@@ -28,7 +25,7 @@ import {
 	WebGLRenderer,
 } from "three";
 import type { Material } from "three";
-import { boreRadius, calloutPoints, gearHoles, gearProfile, layoutGears, meshAngles } from "./gears";
+import { boreRadius, gearHoles, gearProfile, layoutGears, meshAngles } from "./gears";
 import type { GearLayout } from "./gears";
 
 const DEPTH = 18;
@@ -98,13 +95,13 @@ function gearShape(gear: GearLayout): Shape {
 	return shape;
 }
 
-export function createGearScene(container: HTMLElement, labels: HTMLElement[]): GearScene {
+export function createGearScene(container: HTMLElement): GearScene {
 	const gears = layoutGears();
-	const renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
-	renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
+	const renderer = new WebGLRenderer({ antialias: true, alpha: true });
+	renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
 	renderer.outputColorSpace = SRGBColorSpace;
 	renderer.shadowMap.enabled = true;
-	renderer.shadowMap.type = PCFSoftShadowMap;
+	renderer.shadowMap.type = PCFShadowMap;
 	renderer.domElement.className = "gears3d";
 	renderer.domElement.setAttribute("aria-hidden", "true");
 	container.append(renderer.domElement);
@@ -130,7 +127,6 @@ export function createGearScene(container: HTMLElement, labels: HTMLElement[]): 
 
 	const hatch = track(hatchTexture());
 	const edgeMaterial = track(new LineBasicMaterial({ color: INK, transparent: true, opacity: 0.6 }));
-	const leaderMaterial = track(new LineBasicMaterial({ color: INK, transparent: true, opacity: 0.5 }));
 	const shaftMaterial = track(new MeshStandardMaterial({ color: 0x2b2722, roughness: 0.35, metalness: 0.55 }));
 	const sideMaterial = track(new MeshStandardMaterial({ color: PAPER_SIDE, roughness: 0.7 }));
 	const plainCap = track(new MeshStandardMaterial({ color: PAPER, roughness: 0.65 }));
@@ -141,7 +137,6 @@ export function createGearScene(container: HTMLElement, labels: HTMLElement[]): 
 	const holders: Group[] = [];
 	const rotors: Group[] = [];
 	const bodies: Mesh[] = [];
-	const labelAnchors: Vector3[] = [];
 
 	gears.forEach((gear, index) => {
 		const holder = new Group();
@@ -187,15 +182,6 @@ export function createGearScene(container: HTMLElement, labels: HTMLElement[]): 
 		shaft.castShadow = true;
 		holder.add(shaft);
 
-		const { start, elbow, end } = calloutPoints(gear);
-		const front = DEPTH / 2 + 4;
-		const leader = new BufferGeometry();
-		const a = toLocal(start.x, start.y, front);
-		const b = toLocal(elbow.x, elbow.y, front);
-		const c = toLocal(end.x, end.y, front);
-		leader.setAttribute("position", new Float32BufferAttribute([a.x, a.y, a.z, b.x, b.y, b.z, c.x, c.y, c.z], 3));
-		model.add(new Line(track(leader), leaderMaterial));
-		labelAnchors.push(c);
 	});
 
 	const board = new Mesh(track(new PlaneGeometry(4000, 4000)), track(new ShadowMaterial({ opacity: 0.16 })));
@@ -215,6 +201,7 @@ export function createGearScene(container: HTMLElement, labels: HTMLElement[]): 
 	key.shadow.camera.near = 100;
 	key.shadow.camera.far = 1600;
 	key.shadow.bias = -0.0008;
+	key.shadow.radius = 5;
 	scene.add(key);
 	const fill = new DirectionalLight(0xfff4e0, 0.7);
 	fill.position.set(360, -200, 300);
@@ -249,15 +236,6 @@ export function createGearScene(container: HTMLElement, labels: HTMLElement[]): 
 		return { x: rect.left + ((v.x + 1) / 2) * rect.width, y: rect.top + ((1 - v.y) / 2) * rect.height, rect };
 	};
 
-	const placeLabels = () => {
-		labels.forEach((label, i) => {
-			const anchor = labelAnchors[i];
-			if (!anchor) return;
-			const world = model.localToWorld(anchor.clone());
-			const { x, y, rect } = project(world);
-			label.style.transform = `translate(${(x - rect.left).toFixed(1)}px, ${(y - rect.top).toFixed(1)}px)`;
-		});
-	};
 
 	const resizeObserver = new ResizeObserver(() => {
 		fit();
@@ -271,7 +249,6 @@ export function createGearScene(container: HTMLElement, labels: HTMLElement[]): 
 	function render() {
 		applyPose();
 		renderer.render(scene, camera);
-		placeLabels();
 	}
 
 	fit();
@@ -321,6 +298,7 @@ export function createGearScene(container: HTMLElement, labels: HTMLElement[]): 
 			resizeObserver.disconnect();
 			disposables.forEach((item) => item.dispose());
 			renderer.dispose();
+			renderer.forceContextLoss();
 			renderer.domElement.remove();
 		},
 	};

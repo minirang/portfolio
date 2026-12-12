@@ -115,6 +115,59 @@ strong {
 	font-weight: 650;
 }
 
+::-webkit-scrollbar {
+	width: 12px;
+	height: 12px;
+}
+
+::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+	border: 3px solid transparent;
+	border-radius: 999px;
+	background-color: #b3bbc2;
+	background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+	background-color: #cdd3d8;
+}
+
+::-webkit-scrollbar-thumb:active {
+	background-color: #0099ff;
+}
+
+/* Dark surfaces: the page scrollbar follows the section under the header, inner scrollers follow their section. */
+html[data-surface="dark"]::-webkit-scrollbar-thumb,
+.theme-dark ::-webkit-scrollbar-thumb {
+	background-color: #4a525c;
+}
+
+html[data-surface="dark"]::-webkit-scrollbar-thumb:hover,
+.theme-dark ::-webkit-scrollbar-thumb:hover {
+	background-color: #646e7a;
+}
+
+html[data-surface="dark"]::-webkit-scrollbar-thumb:active,
+.theme-dark ::-webkit-scrollbar-thumb:active {
+	background-color: #0099ff;
+}
+
+/* Chromium ignores ::-webkit-scrollbar once the standard properties are set, so they are limited to Firefox. */
+@supports (-moz-appearance: none) {
+	html {
+		scrollbar-width: thin;
+		scrollbar-color: #b3bbc2 transparent;
+	}
+
+	html[data-surface="dark"],
+	.theme-dark {
+		scrollbar-color: #4a525c transparent;
+	}
+}
+
 ::selection {
 	background: var(--mint);
 	color: var(--ink);

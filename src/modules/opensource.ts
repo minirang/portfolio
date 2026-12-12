@@ -3,72 +3,44 @@ import type { Cleanup, MotionEnv } from "../lib/motion";
 
 const CYCLE_SECONDS = 3.8;
 
-/** `su[+s]picious|even i[-t][+f]` → one element per word with <del>/<ins> for removed and added letters. */
-function renderDiff(diff: string): HTMLElement[] {
-	return diff.split("|").map((word) => {
-		const part = document.createElement("span");
-		part.className = "fixes__part";
-		let last = 0;
-		for (const match of word.matchAll(/\[([+-])([^\]]+)\]/g)) {
-			if (match.index > last) part.append(word.slice(last, match.index));
-			const mark = document.createElement(match[1] === "+" ? "ins" : "del");
-			mark.textContent = match[2] ?? "";
-			part.append(mark);
-			last = match.index + match[0].length;
-		}
-		if (last < word.length) part.append(word.slice(last));
-		return part;
-	});
-}
-
-/** One large "correction" at a time: the stage cycles through the PRs, hovering a PR shows it right away. */
+/** One change at a time on a large stage: it cycles through the PRs, and hovering or focusing a PR shows it right away. */
 export function initOpenSource({ reduced }: MotionEnv): Cleanup {
 	const root = document.querySelector<HTMLElement>("[data-fixes]");
-	const word = root?.querySelector<HTMLElement>("[data-fix-word]");
-	const repo = root?.querySelector<HTMLElement>("[data-fix-repo]");
-	const desc = root?.querySelector<HTMLElement>("[data-fix-desc]");
+	const slides = [...(root?.querySelectorAll<HTMLElement>("[data-fix-slide]") ?? [])];
 	const items = [...(root?.querySelectorAll<HTMLAnchorElement>("[data-fix]") ?? [])];
-	if (!root || !word || !repo || !desc || items.length === 0) return () => {};
+	if (!root || slides.length === 0 || slides.length !== items.length) return () => {};
 
 	const controller = new AbortController();
 	const { signal } = controller;
-	let current = -1;
+	let current = slides.findIndex((slide) => slide.classList.contains("is-active"));
 	let hovering = false;
 	let visible = false;
 	let timeline: gsap.core.Timeline | null = null;
 	let next: gsap.core.Tween | null = null;
 
 	const show = (index: number) => {
-		const item = items[index];
-		if (!item || index === current) return;
+		const slide = slides[index];
+		if (!slide || index === current) return;
 		current = index;
+		slides.forEach((other, i) => other.classList.toggle("is-active", i === index));
 		items.forEach((other, i) => other.classList.toggle("is-active", i === index));
-
-		const repoName = item.querySelector(".pr__repo")?.textContent ?? "";
-		const number = item.querySelector(".pr__num")?.textContent ?? "";
-		const diff = item.dataset.diff;
-		repo.textContent = `${repoName} ${number}`;
-		desc.textContent = diff ? item.dataset.desc ?? "" : "";
-		word.classList.toggle("is-sentence", !diff);
-		word.replaceChildren(...(diff ? renderDiff(diff) : [document.createTextNode(item.dataset.desc ?? "")]));
 
 		timeline?.kill();
 		if (reduced) return;
-		const removed = word.querySelectorAll("del");
-		const added = word.querySelectorAll("ins");
+		const word = slide.querySelector(".fixes__word");
+		const removed = slide.querySelectorAll("del");
+		const added = slide.querySelectorAll("ins");
 		timeline = gsap.timeline();
-		timeline.fromTo(word, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: "expo.out" });
+		if (word) timeline.fromTo(word, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: "expo.out" });
 		if (removed.length) timeline.fromTo(removed, { "--strike": 0 }, { "--strike": 1, duration: 0.45, ease: "power2.inOut", stagger: 0.2 }, 0.45);
-		if (added.length) {
-			timeline.from(added, { width: 0, autoAlpha: 0, duration: 0.6, ease: "expo.out", stagger: 0.2 }, removed.length ? ">-0.1" : 0.5);
-		}
+		if (added.length) timeline.fromTo(added, { autoAlpha: 0, y: -10 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "expo.out", stagger: 0.2 }, removed.length ? ">-0.1" : 0.5);
 	};
 
 	const schedule = () => {
 		next?.kill();
 		if (reduced || hovering || !visible) return;
 		next = gsap.delayedCall(CYCLE_SECONDS, () => {
-			show((current + 1) % items.length);
+			show((current + 1) % slides.length);
 			schedule();
 		});
 	};
@@ -96,17 +68,10 @@ export function initOpenSource({ reduced }: MotionEnv): Cleanup {
 	});
 	observer.observe(root);
 
-	show(Math.max(0, items.findIndex((item) => item.dataset.diff)));
-
 	return () => {
 		controller.abort();
 		observer.disconnect();
-		timeline?.kill();
+		timeline?.revert();
 		next?.kill();
-		gsap.set(word, { clearProps: "all" });
-		items.forEach((item) => item.classList.remove("is-active"));
-		word.replaceChildren();
-		repo.textContent = "";
-		desc.textContent = "";
 	};
 }

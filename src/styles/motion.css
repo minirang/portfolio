@@ -45,7 +45,13 @@
 	stroke: currentColor;
 	stroke-width: 3;
 	stroke-linecap: round;
-	transform: rotate(var(--spin, 0deg));
+	animation: star-spin 6s linear infinite;
+}
+
+@keyframes star-spin {
+	to {
+		transform: rotate(360deg);
+	}
 }
 
 .site-footer__wordmark {

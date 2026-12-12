@@ -45,7 +45,6 @@ export function initMarquee({ reduced }: MotionEnv): Cleanup {
 
 		const render = () => {
 			track.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0)`;
-			track.style.setProperty("--spin", `${(x * 0.5).toFixed(1)}deg`);
 		};
 
 		const tick = (_time: number, deltaMs: number) => {
@@ -75,7 +74,6 @@ export function initMarquee({ reduced }: MotionEnv): Cleanup {
 			resize.disconnect();
 			track.querySelectorAll("[data-marquee-clone]").forEach((clone) => clone.remove());
 			track.style.removeProperty("transform");
-			track.style.removeProperty("--spin");
 		};
 	});
 

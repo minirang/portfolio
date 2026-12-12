@@ -3,19 +3,16 @@ export const MODULE = 7;
 
 export interface GearSpec {
 	teeth: number;
-	label: string;
 	/** Direction from the previous gear's centre, in degrees (SVG angles grow clockwise). */
 	meshAngle?: number;
-	/** Direction of the leader line for the label. */
-	callout: number;
 	variant?: "hatched" | "mint";
 }
 
 export const SPECS: GearSpec[] = [
-	{ teeth: 28, label: "HTML · CSS", callout: 215, variant: "hatched" },
-	{ teeth: 18, label: "JS · TS", meshAngle: -38, callout: 250 },
-	{ teeth: 12, label: "Node", meshAngle: 40, callout: 320, variant: "mint" },
-	{ teeth: 9, label: "Batch", meshAngle: 95, callout: 30 },
+	{ teeth: 28, variant: "hatched" },
+	{ teeth: 18, meshAngle: -38 },
+	{ teeth: 12, meshAngle: 40, variant: "mint" },
+	{ teeth: 9, meshAngle: 95 },
 ];
 
 const ORIGIN = { x: 215, y: 300 };
@@ -126,15 +123,6 @@ export function gearHoles(gear: GearLayout): Array<[number, number, number]> {
 
 export const boreRadius = (gear: GearLayout) => Math.max(6, gear.rootRadius * 0.17);
 
-/** Where a gear's label sits: the end of its leader line. */
-export function calloutPoints(gear: GearLayout) {
-	const a = rad(gear.spec.callout);
-	const dir = Math.cos(a) < 0 ? -1 : 1;
-	const start = { x: gear.cx + (gear.outerRadius + 6) * Math.cos(a), y: gear.cy + (gear.outerRadius + 6) * Math.sin(a) };
-	const elbow = { x: gear.cx + (gear.outerRadius + 30) * Math.cos(a), y: gear.cy + (gear.outerRadius + 30) * Math.sin(a) };
-	return { start, elbow, end: { x: elbow.x + dir * 64, y: elbow.y }, dir };
-}
-
 export interface SvgGearTrain {
 	gears: GearLayout[];
 	rotors: SVGGElement[];
@@ -172,7 +160,6 @@ export function buildSvgGearTrain(svg: SVGSVGElement): SvgGearTrain {
 
 	const gearLayer = el("g", { class: "gears__bodies" }, svg);
 	const annotationLayer = el("g", { class: "gears__annotations" }, svg);
-	const calloutLayer = el("g", { class: "gears__labels" }, svg);
 
 	gears.forEach((gear, index) => {
 		const group = el("g", { class: "gear", transform: `translate(${fmt(gear.cx)} ${fmt(gear.cy)})`, "data-gear": index }, gearLayer);
@@ -193,12 +180,6 @@ export function buildSvgGearTrain(svg: SVGSVGElement): SvgGearTrain {
 		const reach = gear.outerRadius + 14;
 		el("path", { d: `M${-reach},0 H${reach} M0,${-reach} V${reach}`, class: "gear__center" }, marks);
 
-		const { start, elbow, end, dir } = calloutPoints(gear);
-		const callout = el("g", {}, calloutLayer);
-		el("circle", { cx: fmt(start.x), cy: fmt(start.y), r: 2.2, class: "gears__dot" }, callout);
-		el("path", { d: `M${fmt(start.x)},${fmt(start.y)} L${fmt(elbow.x)},${fmt(elbow.y)} H${fmt(end.x)}`, class: "gears__thin" }, callout);
-		const label = el("text", { x: fmt(end.x), y: fmt(end.y - 8), "text-anchor": dir < 0 ? "start" : "end" }, callout);
-		label.textContent = gear.spec.label;
 	});
 
 	const setAngle = (driverDegrees: number) => {
@@ -212,8 +193,8 @@ export function buildSvgGearTrain(svg: SVGSVGElement): SvgGearTrain {
 		gears,
 		rotors,
 		outlines,
-		annotations: [annotationLayer, calloutLayer],
+		annotations: [annotationLayer],
 		setAngle,
-		destroy: () => [defs, gearLayer, annotationLayer, calloutLayer].forEach((node) => node.remove()),
+		destroy: () => [defs, gearLayer, annotationLayer].forEach((node) => node.remove()),
 	};
 }

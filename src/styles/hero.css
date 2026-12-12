@@ -41,22 +41,8 @@
 	z-index: 2;
 }
 
-.hero__status {
-	display: inline-flex;
-	align-items: center;
-	gap: 10px;
-	padding: 7px 14px 7px 12px;
-	border: 1px solid var(--rule-strong);
-	border-radius: 999px;
-	background: var(--paper-raised);
-	font-family: var(--font-mono);
-	font-size: var(--fs-mono);
-	font-weight: 500;
-	color: var(--ink-2);
-}
 
 .hero__title {
-	margin-top: clamp(24px, 4vh, 40px);
 	font-size: var(--fs-display);
 	font-weight: 760;
 	line-height: 1.06;
@@ -73,7 +59,6 @@
 
 .hero__line-inner {
 	display: inline-block;
-	will-change: transform;
 }
 
 .hero__accent {
@@ -147,10 +132,14 @@
 	opacity: 1;
 }
 
-.hero__drawing.is-3d .gears,
-.hero__drawing.is-loading-3d .gears {
-	visibility: hidden;
+.hero__drawing.is-3d .gears {
+	opacity: 0;
 }
+
+.gears__annotations {
+	pointer-events: none;
+}
+
 
 .gears__stage.is-grabbable {
 	cursor: grab;
@@ -160,24 +149,10 @@
 	cursor: grabbing;
 }
 
-.gears3d__label {
-	position: absolute;
-	top: 0;
-	left: 0;
-	margin-top: -24px;
-	font-size: 0.9375rem;
-	font-weight: 650;
-	letter-spacing: -0.01em;
-	color: var(--ink);
-	white-space: nowrap;
-	pointer-events: none;
-}
 
-.gears3d__label[data-side="end"] {
-	translate: -100% 0;
-}
 
 .gears {
+	transition: opacity 0.8s var(--ease-out);
 	width: 100%;
 	height: auto;
 	overflow: visible;
@@ -186,13 +161,6 @@
 	-webkit-user-select: none;
 }
 
-.gears text {
-	font-family: var(--font-sans);
-	font-size: 15px;
-	font-weight: 650;
-	letter-spacing: -0.01em;
-	fill: var(--ink);
-}
 
 .gear__body {
 	stroke: var(--ink);
@@ -218,8 +186,7 @@
 }
 
 .gear__pitch,
-.gear__center,
-.gears__thin {
+.gear__center {
 	fill: none;
 	stroke: var(--ink-3);
 	stroke-width: 0.8px;
@@ -231,14 +198,7 @@
 	stroke-dasharray: 14 4 2 4;
 }
 
-.gears__dot {
-	fill: var(--ink);
-}
 
-.gears__annotations,
-.gears__labels {
-	pointer-events: none;
-}
 
 .gear__rotor {
 	cursor: grab;
@@ -252,25 +212,7 @@
 	stroke-width: 2px;
 }
 
-.gears__hint {
-	display: flex;
-	align-items: center;
-	justify-content: flex-end;
-	gap: 8px;
-	margin-top: 4px;
-	font-family: var(--font-mono);
-	font-size: var(--fs-mono);
-	color: var(--ink-3);
-}
 
-.gears__hint::before {
-	content: "";
-	width: 14px;
-	height: 14px;
-	border: 1px solid currentColor;
-	border-radius: 50%;
-	border-right-color: transparent;
-}
 
 .no-js .hero__drawing {
 	display: none;
@@ -357,14 +299,6 @@
 	.hero__drawing {
 		width: auto;
 		margin-inline: calc(var(--gutter) * -0.6);
-	}
-
-	.gears text {
-		font-size: 20px;
-	}
-
-	.gears__hint {
-		margin-inline: calc(var(--gutter) * 0.6);
 	}
 }
 

@@ -2,8 +2,6 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { Cleanup, MotionEnv } from "../lib/motion";
 
-type Route = "hv" | "vh" | "hvh" | "vhv";
-
 interface Point {
 	x: number;
 	y: number;
@@ -19,7 +17,6 @@ interface Box {
 interface Edge {
 	from: string;
 	to: string;
-	route?: Route;
 	group: SVGGElement;
 	paths: SVGPathElement[];
 	lit: SVGPathElement;
@@ -27,68 +24,64 @@ interface Edge {
 }
 
 const SVG_NS = "http://www.w3.org/2000/svg";
-const ROUTES = new Set<string>(["hv", "vh", "hvh", "vhv"]);
 
 const centerX = (b: Box) => (b.left + b.right) / 2;
 const centerY = (b: Box) => (b.top + b.bottom) / 2;
 const overlap = (a1: number, a2: number, b1: number, b2: number) => Math.min(a2, b2) - Math.max(a1, b1);
 
-/** Orthogonal routing between two boxes: straight when they share a row or column, otherwise an elbow. */
-function routePoints(a: Box, b: Box, hint: Route = "hvh"): Point[] {
+/** True when an axis-aligned segment passes through the inside of a box. */
+function crosses(p: Point, q: Point, box: Box): boolean {
+	const inset = 2;
+	if (p.y === q.y) {
+		return p.y > box.top + inset && p.y < box.bottom - inset && overlap(Math.min(p.x, q.x), Math.max(p.x, q.x), box.left + inset, box.right - inset) > 0;
+	}
+	return p.x > box.left + inset && p.x < box.right - inset && overlap(Math.min(p.y, q.y), Math.max(p.y, q.y), box.top + inset, box.bottom - inset) > 0;
+}
+
+const clear = (points: Point[], obstacles: Box[]) =>
+	points.every((point, i) => {
+		const next = points[i + 1];
+		return !next || obstacles.every((box) => !crosses(point, next, box));
+	});
+
+/**
+ * Orthogonal route between two boxes: straight when they share a row or column,
+ * otherwise the first elbow shape that does not run through another box.
+ */
+function routePoints(a: Box, b: Box, obstacles: Box[]): Point[] {
+	const candidates: Point[][] = [];
 	const sharedY = overlap(a.top, a.bottom, b.top, b.bottom);
 	if (sharedY > 12) {
 		const y = (Math.max(a.top, b.top) + Math.min(a.bottom, b.bottom)) / 2;
-		return a.right <= b.left
-			? [{ x: a.right, y }, { x: b.left, y }]
-			: [{ x: a.left, y }, { x: b.right, y }];
+		candidates.push(a.right <= b.left ? [{ x: a.right, y }, { x: b.left, y }] : [{ x: a.left, y }, { x: b.right, y }]);
 	}
-
 	const sharedX = overlap(a.left, a.right, b.left, b.right);
 	if (sharedX > 12) {
 		const x = (Math.max(a.left, b.left) + Math.min(a.right, b.right)) / 2;
-		return a.bottom <= b.top
-			? [{ x, y: a.bottom }, { x, y: b.top }]
-			: [{ x, y: a.top }, { x, y: b.bottom }];
+		candidates.push(a.bottom <= b.top ? [{ x, y: a.bottom }, { x, y: b.top }] : [{ x, y: a.top }, { x, y: b.bottom }]);
 	}
 
 	const right = centerX(b) > centerX(a);
 	const down = centerY(b) > centerY(a);
-	switch (hint) {
-		case "vh":
-			return [
-				{ x: centerX(a), y: down ? a.bottom : a.top },
-				{ x: centerX(a), y: centerY(b) },
-				{ x: right ? b.left : b.right, y: centerY(b) },
-			];
-		case "hv":
-			return [
-				{ x: right ? a.right : a.left, y: centerY(a) },
-				{ x: centerX(b), y: centerY(a) },
-				{ x: centerX(b), y: down ? b.top : b.bottom },
-			];
-		case "vhv": {
-			const y1 = down ? a.bottom : a.top;
-			const y2 = down ? b.top : b.bottom;
-			const mid = (y1 + y2) / 2;
-			return [
-				{ x: centerX(a), y: y1 },
-				{ x: centerX(a), y: mid },
-				{ x: centerX(b), y: mid },
-				{ x: centerX(b), y: y2 },
-			];
-		}
-		default: {
-			const x1 = right ? a.right : a.left;
-			const x2 = right ? b.left : b.right;
-			const mid = (x1 + x2) / 2;
-			return [
-				{ x: x1, y: centerY(a) },
-				{ x: mid, y: centerY(a) },
-				{ x: mid, y: centerY(b) },
-				{ x: x2, y: centerY(b) },
-			];
-		}
-	}
+	const x1 = right ? a.right : a.left;
+	const x2 = right ? b.left : b.right;
+	const y1 = down ? a.bottom : a.top;
+	const y2 = down ? b.top : b.bottom;
+	const midX = (x1 + x2) / 2;
+	const midY = (y1 + y2) / 2;
+	const hvh = [
+		{ x: x1, y: centerY(a) },
+		{ x: midX, y: centerY(a) },
+		{ x: midX, y: centerY(b) },
+		{ x: x2, y: centerY(b) },
+	];
+	candidates.push(
+		[{ x: centerX(a), y: y1 }, { x: centerX(a), y: centerY(b) }, { x: x2, y: centerY(b) }],
+		[{ x: x1, y: centerY(a) }, { x: centerX(b), y: centerY(a) }, { x: centerX(b), y: y2 }],
+		hvh,
+		[{ x: centerX(a), y: y1 }, { x: centerX(a), y: midY }, { x: centerX(b), y: midY }, { x: centerX(b), y: y2 }],
+	);
+	return candidates.find((points) => clear(points, obstacles)) ?? hvh;
 }
 
 function roundedPath(points: Point[], radius = 12): string {
@@ -138,8 +131,8 @@ export function initSkills({ reduced }: MotionEnv): Cleanup {
 	const edges: Edge[] = [];
 	nodes.forEach((node, id) => {
 		for (const token of (node.dataset.links ?? "").split(/\s+/).filter(Boolean)) {
-			const [to, route] = token.split(":");
-			if (!to || !nodes.has(to)) continue;
+			const to = token;
+			if (!nodes.has(to)) continue;
 			const group = svgEl("g", "wire-group", svg);
 			const base = svgEl("path", "wire", group);
 			const lit = svgEl("path", "wire wire--lit", group);
@@ -150,7 +143,6 @@ export function initSkills({ reduced }: MotionEnv): Cleanup {
 			edges.push({
 				from: id,
 				to,
-				route: route && ROUTES.has(route) ? (route as Route) : undefined,
 				group,
 				paths: [base, lit, flow],
 				lit,
@@ -181,7 +173,11 @@ export function initSkills({ reduced }: MotionEnv): Cleanup {
 			const a = boxOf(edge.from);
 			const b = boxOf(edge.to);
 			if (!a || !b) return;
-			const points = routePoints(a, b, edge.route);
+			const obstacles = [...nodes.keys()]
+				.filter((id) => id !== edge.from && id !== edge.to)
+				.map(boxOf)
+				.filter((box): box is Box => box !== null);
+			const points = routePoints(a, b, obstacles);
 			const d = roundedPath(points);
 			edge.paths.forEach((path) => path.setAttribute("d", d));
 			const ends = [points[0], points[points.length - 1]];
@@ -252,9 +248,10 @@ export function initSkills({ reduced }: MotionEnv): Cleanup {
 			return;
 		}
 
-		// Power flows outward from HTML, one ring of the graph at a time.
-		const depth = new Map<string, number>([["html", 0]]);
-		const queue = ["html"];
+		// Power flows outward from the first skill, one ring of the graph at a time.
+		const origin = [...nodes.keys()][0] ?? "";
+		const depth = new Map<string, number>([[origin, 0]]);
+		const queue = [origin];
 		while (queue.length) {
 			const current = queue.shift() as string;
 			neighbours(current).forEach((next) => {
@@ -265,6 +262,9 @@ export function initSkills({ reduced }: MotionEnv): Cleanup {
 			});
 		}
 
+		nodes.forEach((_, id) => {
+			if (!depth.has(id)) depth.set(id, 0);
+		});
 		const levels = Math.max(...depth.values());
 		const levelBars = [...nodes.values()].map((node) => node.querySelector(".node__level")).filter(Boolean);
 		gsap.set(edges.map((edge) => edge.lit), { strokeDashoffset: 1 });

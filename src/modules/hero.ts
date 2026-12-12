@@ -1,6 +1,6 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { buildSvgGearTrain, calloutPoints, toDriverDelta } from "../lib/gears";
+import { buildSvgGearTrain, toDriverDelta } from "../lib/gears";
 import type { GearScene } from "../lib/gears3d";
 import type { Cleanup, MotionEnv } from "../lib/motion";
 
@@ -13,13 +13,33 @@ function wrapDelta(delta: number): number {
 	return ((((delta + 180) % 360) + 360) % 360) - 180;
 }
 
-function supportsWebGL(): boolean {
-	try {
-		const canvas = document.createElement("canvas");
-		return Boolean(canvas.getContext("webgl2") ?? canvas.getContext("webgl"));
-	} catch {
-		return false;
+let webglSupport: boolean | undefined;
+
+/** The 3D model is skipped without WebGL or when the browser asks to save data. */
+function canUse3D(): boolean {
+	const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+	if (connection?.saveData) return false;
+	if (webglSupport === undefined) {
+		try {
+			const context = document.createElement("canvas").getContext("webgl2");
+			webglSupport = Boolean(context);
+			context?.getExtension("WEBGL_lose_context")?.loseContext();
+		} catch {
+			webglSupport = false;
+		}
 	}
+	return webglSupport;
+}
+
+/** Runs after the page has settled, so the 3D chunk never competes with first paint. */
+function whenIdle(callback: () => void): () => void {
+	// Safari has no requestIdleCallback, even though the DOM types always declare it.
+	if ((window as Partial<Window>).requestIdleCallback) {
+		const id = window.requestIdleCallback(callback, { timeout: 2000 });
+		return () => window.cancelIdleCallback(id);
+	}
+	const id = window.setTimeout(callback, 600);
+	return () => window.clearTimeout(id);
 }
 
 export function initHero({ reduced }: MotionEnv): Cleanup {
@@ -31,15 +51,12 @@ export function initHero({ reduced }: MotionEnv): Cleanup {
 
 	const train = buildSvgGearTrain(svg);
 	const gears = train.gears;
-	const hint = figure.querySelector<HTMLElement>("[data-gears-hint]");
 	const controller = new AbortController();
 	const { signal } = controller;
 	const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-	const webgl = supportsWebGL();
+	const use3D = canUse3D();
 	let scene3d: GearScene | null = null;
 	let disposed = false;
-
-	if (hint && !finePointer) hint.textContent = "톱니를 옆으로 밀어 보세요";
 
 	const state = {
 		scroll: 0,
@@ -207,60 +224,45 @@ export function initHero({ reduced }: MotionEnv): Cleanup {
 			0.35,
 		);
 		if (underline) tl.from(underline, { strokeDashoffset: 1, duration: 1, ease: "power3.inOut" }, 0.9);
-		if (!webgl) {
-			tl.fromTo(
+		tl.fromTo(
 				train.outlines,
 				{ strokeDashoffset: 1, strokeDasharray: 1 },
 				{ strokeDashoffset: 0, duration: 1.8, ease: "power2.inOut", stagger: 0.015, clearProps: "strokeDasharray,strokeDashoffset" },
 				0.2,
 			)
 				.from(train.outlines, { fillOpacity: 0, duration: 1.2, ease: "power2.out", clearProps: "fillOpacity" }, 1.2)
-				.from(train.annotations, { autoAlpha: 0, duration: 1, stagger: 0.2 }, 1.1);
-		}
+			.from(train.annotations, { autoAlpha: 0, duration: 1, stagger: 0.2 }, 1.1);
 	}, hero);
 
-	const labels: HTMLElement[] = [];
-	if (webgl) {
-		figure.classList.add("is-loading-3d");
-		void import("../lib/gears3d")
-			.then(({ createGearScene }) => {
-				if (disposed) return;
-				gears.forEach((gear) => {
-					const label = document.createElement("span");
-					label.className = "gears3d__label";
-					label.setAttribute("aria-hidden", "true");
-					label.textContent = gear.spec.label;
-					label.dataset.side = calloutPoints(gear).dir < 0 ? "start" : "end";
-					labels.push(label);
-					stage.append(label);
-				});
-				scene3d = createGearScene(stage, labels);
-				figure.classList.add("is-3d");
-				const intro = { progress: reduced ? 1 : 0 };
-				scene3d.setIntro(intro.progress);
-				render();
-				if (!reduced) {
-					ctx.add(() => {
-						gsap.to(intro, {
-							progress: 1,
-							duration: 2,
-							delay: 0.15,
-							ease: "power2.out",
-							onUpdate: () => {
-								scene3d?.setIntro(intro.progress);
-								needsRender = true;
-							},
-						});
+	const cancelIdle = use3D
+		? whenIdle(() => {
+				void import("../lib/gears3d")
+					.then(({ createGearScene }) => {
+						if (disposed) return;
+						scene3d = createGearScene(stage);
+						const intro = { progress: reduced ? 1 : 0 };
+						scene3d.setIntro(intro.progress);
+						render();
+						figure.classList.add("is-3d");
+						if (!reduced) {
+							ctx.add(() => {
+								gsap.to(intro, {
+									progress: 1,
+									duration: 1.8,
+									ease: "power2.out",
+									onUpdate: () => {
+										scene3d?.setIntro(intro.progress);
+										needsRender = true;
+									},
+								});
+							});
+						}
+					})
+					.catch(() => {
+						// Without a working WebGL context the flat drawing simply stays.
 					});
-				}
 			})
-			.catch(() => {
-				// Without a working WebGL context the flat drawing stays in place.
-				labels.forEach((label) => label.remove());
-				labels.length = 0;
-			})
-			.finally(() => figure.classList.remove("is-loading-3d"));
-	}
+		: () => {};
 
 	const visibility = new IntersectionObserver(([entry]) => {
 		state.visible = entry?.isIntersecting ?? true;
@@ -272,13 +274,13 @@ export function initHero({ reduced }: MotionEnv): Cleanup {
 
 	return () => {
 		disposed = true;
+		cancelIdle();
 		visibility.disconnect();
 		gsap.ticker.remove(tick);
 		controller.abort();
 		ctx.revert();
 		scene3d?.destroy();
-		labels.forEach((label) => label.remove());
-		figure.classList.remove("is-3d", "is-loading-3d");
+		figure.classList.remove("is-3d");
 		train.destroy();
 		stage.classList.remove("is-dragging", "is-grabbable");
 	};

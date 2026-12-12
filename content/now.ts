@@ -1,0 +1,57 @@
+import type { ActivityContent, NowContent } from "../site/types.ts";
+
+export const activity: ActivityContent = {
+	title: "GitHub 활동",
+	description: "GitHub API에서 불러온 공개 활동 수치와 주로 쓰는 언어입니다.",
+};
+
+export const now: NowContent = {
+	title: "요즘 하고 있는 일",
+	description: "만들고 있는 것, 공부하고 있는 것, 읽고 있는 책입니다.",
+	building: [
+		{
+			name: "Archiver",
+			text: "Python 표준 라이브러리만으로 파일과 폴더를 압축하고 해제하는 프로그램입니다.",
+			progress: 98,
+			language: "Python",
+			repo: "https://github.com/minirang/archiver",
+		},
+		{
+			name: "pipclaw",
+			text: "Claude Code를 OpenClaw처럼 작은 창으로 쓸 수 있게 해 주는 데스크톱 프로그램입니다.",
+			progress: 95,
+			language: "Rust",
+			repo: "https://github.com/minirang/pipclaw",
+		},
+	],
+	learning: {
+		title: "Vite, TypeScript, Python",
+		text: "Fetch와 API를 활용한 학교 정보 웹 앱을 준비하면서, 여러 언어로 동적인 페이지를 만들고 API 연동과 데이터 제공 방식을 공부하고 있습니다.",
+	},
+	reading: [
+		{
+			title: "코딩책과 함께 보는 소프트웨어 개념 사전",
+			author: "김현정",
+			status: "읽는 중",
+			note: "운영체제와 소프트웨어 실행 환경, 웹 아키텍처, 협업에 필요한 기초 CS 용어를 정리한 책입니다.",
+		},
+		{
+			title: "You Don't Know JS Yet",
+			author: "Kyle Simpson",
+			status: "다음 책",
+			note: "스코프와 클로저, 형 변환, 비동기 패턴까지 JavaScript가 실제로 어떻게 동작하는지 깊이 다룹니다.",
+			lang: "en",
+		},
+		{
+			title: "코딩 자율학습 HTML+CSS+자바스크립트",
+			author: "수코딩(김기수)",
+			status: "참고서",
+			note: "시맨틱 마크업, Flexbox와 Grid 레이아웃, DOM 이벤트 처리를 다루는 입문서입니다.",
+		},
+	],
+	quote: {
+		text: "학생으로서 AI 시대 개발자의 미래를 자주 고민합니다. 그래도 결국 말보다 행동이 중요하다고 생각합니다.",
+		source: "“Talk is cheap. Show me the code.” — Linus Torvalds",
+		sourceLang: "en",
+	},
+};

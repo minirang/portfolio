@@ -132,36 +132,7 @@
 	border: 1px solid var(--fg);
 }
 
-.status-dot {
-	position: relative;
-	display: inline-block;
-	width: 8px;
-	height: 8px;
-	border-radius: 50%;
-	background: var(--mint-strong);
-	flex: none;
-}
 
-.status-dot::after {
-	content: "";
-	position: absolute;
-	inset: -4px;
-	border-radius: 50%;
-	border: 1px solid var(--mint-strong);
-	animation: pulse 2.4s var(--ease-out) infinite;
-}
-
-@keyframes pulse {
-	from {
-		transform: scale(0.6);
-		opacity: 1;
-	}
-
-	to {
-		transform: scale(1.8);
-		opacity: 0;
-	}
-}
 
 .motion-switch {
 	display: inline-flex;

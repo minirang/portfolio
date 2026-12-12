@@ -1,8 +1,6 @@
 import { gsap } from "gsap";
 import type { Cleanup, MotionEnv } from "../lib/motion";
 
-const FIRST_YEAR = 2019;
-
 export function initJourney({ reduced }: MotionEnv): Cleanup {
 	const stage = document.querySelector<HTMLElement>("[data-journey]");
 	const track = stage?.querySelector<HTMLElement>("[data-journey-track]");
@@ -10,6 +8,7 @@ export function initJourney({ reduced }: MotionEnv): Cleanup {
 	const yearLabel = stage?.querySelector<HTMLElement>("[data-journey-year]");
 	if (!stage || !track || !ruler || !yearLabel) return () => {};
 
+	const firstYear = Number(yearLabel.textContent) || new Date().getFullYear();
 	const milestones = gsap.utils.toArray<HTMLElement>(".milestone", track);
 	const offsets = milestones.map((item) => Number(item.style.getPropertyValue("--offset")) || 0);
 	const span = Math.max(...offsets);
@@ -47,7 +46,7 @@ export function initJourney({ reduced }: MotionEnv): Cleanup {
 			};
 
 			let currentIndex = -1;
-			let shownYear = FIRST_YEAR;
+			let shownYear = firstYear;
 			const update = (progress: number) => {
 				const position = progress * span;
 				let index = 0;
@@ -58,7 +57,7 @@ export function initJourney({ reduced }: MotionEnv): Cleanup {
 					milestones.forEach((item, i) => item.classList.toggle("is-current", i === index));
 					currentIndex = index;
 				}
-				const year = FIRST_YEAR + Math.min(span, Math.round(position));
+				const year = firstYear + Math.min(span, Math.round(position));
 				if (year !== shownYear) {
 					shownYear = year;
 					yearLabel.textContent = String(year);
@@ -87,7 +86,7 @@ export function initJourney({ reduced }: MotionEnv): Cleanup {
 				document.documentElement.classList.remove("is-journey-pinned");
 				stage.classList.remove("is-horizontal");
 				milestones.forEach((item) => item.classList.remove("is-current"));
-				yearLabel.textContent = String(FIRST_YEAR);
+				yearLabel.textContent = String(firstYear);
 			};
 		},
 	);

@@ -66,7 +66,9 @@ export function initHeader(): Cleanup {
 				if (entry.isIntersecting) underHeader.add(entry.target);
 				else underHeader.delete(entry.target);
 			});
-			header.dataset.over = underHeader.size > 0 ? "dark" : "light";
+			const surface = underHeader.size > 0 ? "dark" : "light";
+			header.dataset.over = surface;
+			root.dataset.surface = surface;
 		},
 		{ rootMargin: "0px 0px -94% 0px" },
 	);
