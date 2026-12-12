@@ -1,0 +1,73 @@
+:root {
+	--paper: #f4f3ef;
+	--paper-raised: #fbfaf7;
+	--paper-sunken: #eae8e1;
+	--ink: #15130f;
+	--ink-2: #48443d;
+	--ink-3: #6b675f;
+	--rule: rgb(21 19 15 / 0.12);
+	--rule-strong: rgb(21 19 15 / 0.26);
+
+	--choco: #16110e;
+	--choco-raised: #201914;
+	--cream: #efe8df;
+	--cream-2: #bdb3a7;
+	--cream-3: #918779;
+	--choco-rule: rgb(239 232 223 / 0.12);
+	--choco-rule-strong: rgb(239 232 223 / 0.26);
+
+	--mint: #74e8b8;
+	--mint-strong: #3fd49a;
+	--mint-ink: #0b7556;
+	--mint-wash: rgb(116 232 184 / 0.2);
+	--amber: #eaa53c;
+	--amber-ink: #8f5605;
+
+	--font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo",
+		"Noto Sans KR", "Malgun Gothic", sans-serif;
+	--font-mono: "JetBrains Mono Variable", "Pretendard Variable", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+	--fs-display: clamp(2.6rem, 1.1rem + 4.4vw, 5.4rem);
+	--fs-h2: clamp(2rem, 1.15rem + 2.7vw, 3.9rem);
+	--fs-h3: clamp(1.3rem, 1.08rem + 0.7vw, 1.75rem);
+	--fs-lead: clamp(1.05rem, 0.98rem + 0.3vw, 1.25rem);
+	--fs-body: 1.0625rem;
+	--fs-small: 0.9375rem;
+	--fs-mono: 0.75rem;
+
+	--container: 1440px;
+	--gutter: clamp(20px, 4.2vw, 64px);
+	--gap: clamp(16px, 2vw, 28px);
+	--section-pad: clamp(96px, 11vw, 184px);
+	--header-h: 64px;
+	--radius: 4px;
+
+	--ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+	--ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+	--bg: var(--paper);
+	--bg-raised: var(--paper-raised);
+	--fg: var(--ink);
+	--fg-2: var(--ink-2);
+	--fg-3: var(--ink-3);
+	--line: var(--rule);
+	--line-strong: var(--rule-strong);
+	--accent: var(--mint-ink);
+	--accent-fill: var(--mint);
+	--signal: var(--amber-ink);
+	--focus: var(--mint-ink);
+}
+
+.theme-dark {
+	--bg: var(--choco);
+	--bg-raised: var(--choco-raised);
+	--fg: var(--cream);
+	--fg-2: var(--cream-2);
+	--fg-3: var(--cream-3);
+	--line: var(--choco-rule);
+	--line-strong: var(--choco-rule-strong);
+	--accent: var(--mint);
+	--accent-fill: var(--mint);
+	--signal: var(--amber);
+	--focus: var(--mint);
+}

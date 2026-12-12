@@ -1,1194 +1,807 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="ko" class="no-js">
 
 <head>
-	<meta charset="UTF-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-	<title>minirang — Portfolio</title>
-	<meta name="description" content="Personal portfolio — about, skills, projects, and what I'm building right now." />
-	<meta property="og:site_name" content="minirang — Portfolio" />
-	<meta property="og:title" content="minirang — Portfolio" />
-	<meta property="og:description"
-		content="Personal portfolio — about, skills, projects, and what I'm building right now." />
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>minirang — 포트폴리오</title>
+	<meta name="description" content="개발자 minirang의 포트폴리오입니다. 웹과 작은 도구를 만들고, 오픈소스 문서 개선에 기여합니다." />
+	<meta name="author" content="minirang" />
+	<meta name="theme-color" content="#f4f3ef" />
+	<link rel="canonical" href="https://minirang.vercel.app/" />
+
+	<meta property="og:site_name" content="minirang" />
+	<meta property="og:title" content="minirang — 포트폴리오" />
+	<meta property="og:description" content="개발자 minirang의 포트폴리오입니다. 웹과 작은 도구를 만들고, 오픈소스 문서 개선에 기여합니다." />
 	<meta property="og:image"
 		content="https://raw.githubusercontent.com/minirang/portfolio/refs/heads/main/public/images/thumbnail.png" />
-	<meta property="og:image:width" content="1200">
-	<meta property="og:image:height" content="630">
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
 	<meta property="og:url" content="https://minirang.vercel.app/" />
 	<meta property="og:type" content="website" />
-	<meta property="og:locale" content="en_US" />
+	<meta property="og:locale" content="ko_KR" />
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:title" content="minirang — Portfolio" />
-	<meta name="twitter:description"
-		content="Personal portfolio — about, skills, projects, and what I'm building right now." />
+	<meta name="twitter:title" content="minirang — 포트폴리오" />
+	<meta name="twitter:description" content="개발자 minirang의 포트폴리오입니다. 웹과 작은 도구를 만들고, 오픈소스 문서 개선에 기여합니다." />
 	<meta name="twitter:image"
 		content="https://raw.githubusercontent.com/minirang/portfolio/refs/heads/main/public/images/thumbnail.png" />
-	<link rel="icon" href="/images/minirang.svg" type="image/svg+xml">
-	<!-- Fonts -->
-	<link rel="preconnect" href="https://fonts.googleapis.com" />
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-	<link
-		href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
-		rel="stylesheet" />
-	<!-- AOS -->
-	<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
-	<!-- Header CSS (external) -->
-	<link rel="stylesheet" href="css/index.css" />
-	<link rel="stylesheet" href="css/header.css" />
+
+	<link rel="icon" href="/images/minirang.svg" type="image/svg+xml" />
+
+	<script>
+		(function () {
+			var root = document.documentElement;
+			var stored = null;
+			try { stored = localStorage.getItem("motion-preference"); } catch (e) { /* storage unavailable */ }
+			var reduced = stored ? stored === "reduced" : window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+			root.classList.replace("no-js", "js");
+			root.dataset.motion = reduced ? "reduced" : "full";
+			setTimeout(function () {
+				if (!root.classList.contains("is-ready")) root.classList.add("is-fallback");
+			}, 4000);
+		})();
+	</script>
+	<link rel="stylesheet" href="/src/styles/main.css" />
+	<script type="module" src="/src/main.ts"></script>
 </head>
 
 <body>
-	<!-- Reusable header mounts here -->
-	<div id="site-header-mount"></div>
+	<a class="skip-link" href="#main">본문으로 건너뛰기</a>
 
-	<main>
-		<!-- =========================================================
-       1. ABOUT  (hero)
-       ========================================================= -->
-		<section class="hero" id="about" data-screen-label="01 About">
-			<div class="hero__glow" aria-hidden="true"></div>
-			<div class="hero__glow hero__glow--2" aria-hidden="true"></div>
+	<header class="site-header" data-header>
+		<div class="site-header__bar">
+			<a class="brand" href="#about" aria-label="minirang, 처음으로 이동">
+				<img class="brand__mark" src="/images/minirang.svg" alt="" width="28" height="29" />
+				<span class="brand__name">minirang</span>
+			</a>
 
-			<!-- Animated background -->
-			<div class="hero__bg" aria-hidden="true">
-				<div class="hero__grid"></div>
-				<div class="hero__particles" id="heroParticles"></div>
-				<svg class="hero__lines" viewBox="0 0 1200 600" preserveAspectRatio="none">
-					<line x1="0" y1="120" x2="1200" y2="380" />
-					<line x1="200" y1="0" x2="800" y2="600" />
-					<line x1="600" y1="0" x2="400" y2="600" />
-					<line x1="900" y1="100" x2="300" y2="500" />
-				</svg>
+			<nav class="site-nav" aria-label="주요 메뉴">
+				<ol class="site-nav__list">
+					<li><a class="site-nav__link" href="#skills" data-nav-link="skills">기술</a></li>
+					<li><a class="site-nav__link" href="#timeline" data-nav-link="timeline">타임라인</a></li>
+					<li><a class="site-nav__link" href="#projects" data-nav-link="projects">프로젝트</a></li>
+					<li><a class="site-nav__link" href="#activity" data-nav-link="activity">활동</a></li>
+					<li><a class="site-nav__link" href="#opensource" data-nav-link="opensource">오픈소스</a></li>
+					<li><a class="site-nav__link" href="#now" data-nav-link="now">요즘</a></li>
+				</ol>
+			</nav>
+
+			<div class="site-header__tools">
+				<button class="motion-switch" type="button" role="switch" aria-checked="true" data-motion-toggle>
+					<span class="motion-switch__label">모션</span>
+					<span class="motion-switch__track" aria-hidden="true"><span
+							class="motion-switch__thumb"></span></span>
+				</button>
+				<a class="button button--small button--solid site-header__cta" href="#contact" data-magnetic>연락하기</a>
+				<button class="menu-button" type="button" aria-expanded="false" aria-controls="mobile-menu"
+					data-menu-open>
+					<span class="menu-button__label">메뉴</span>
+					<span class="menu-button__icon" aria-hidden="true"><span></span><span></span></span>
+				</button>
 			</div>
+		</div>
+		<div class="site-header__progress" aria-hidden="true"><span data-progress-bar></span></div>
+	</header>
 
-			<div class="container hero__inner">
-				<div>
-					<div class="hero__status" data-aos="fade-up">
-						<span class="hero__status-dot"></span>
-						Available for new projects · Seoul, KR
-					</div>
+	<dialog class="mobile-menu" id="mobile-menu" aria-label="전체 메뉴" data-mobile-menu>
+		<div class="mobile-menu__inner">
+			<div class="mobile-menu__top">
+				<span class="eyebrow">메뉴</span>
+				<button class="mobile-menu__close" type="button" data-menu-close>
+					닫기<span class="mobile-menu__close-icon" aria-hidden="true"></span>
+				</button>
+			</div>
+			<nav aria-label="전체 섹션">
+				<ol class="mobile-menu__list">
+					<li><a href="#about" data-nav-link="about"><span aria-hidden="true">01</span>소개</a></li>
+					<li><a href="#skills" data-nav-link="skills"><span aria-hidden="true">02</span>기술</a></li>
+					<li><a href="#timeline" data-nav-link="timeline"><span aria-hidden="true">03</span>타임라인</a></li>
+					<li><a href="#projects" data-nav-link="projects"><span aria-hidden="true">04</span>프로젝트</a></li>
+					<li><a href="#activity" data-nav-link="activity"><span aria-hidden="true">05</span>활동</a></li>
+					<li><a href="#opensource" data-nav-link="opensource"><span aria-hidden="true">06</span>오픈소스</a></li>
+					<li><a href="#now" data-nav-link="now"><span aria-hidden="true">07</span>요즘</a></li>
+					<li><a href="#contact" data-nav-link="contact"><span aria-hidden="true">08</span>연락</a></li>
+				</ol>
+			</nav>
+			<div class="mobile-menu__foot">
+				<button class="motion-switch" type="button" role="switch" aria-checked="true" data-motion-toggle>
+					<span class="motion-switch__label">모션</span>
+					<span class="motion-switch__track" aria-hidden="true"><span
+							class="motion-switch__thumb"></span></span>
+				</button>
+			</div>
+		</div>
+	</dialog>
 
-					<h1 class="hero__title" data-aos="fade-up" data-aos-delay="80">
-						Learning &amp; building<br />
-						<span id="typingTarget"></span><span class="typing-cursor"></span>
-					</h1>
-
-					<p class="hero__sub" data-aos="fade-up" data-aos-delay="160">
-						Hi, I'm <strong style="color: var(--text); font-weight: 500">minirang</strong> — a front-end
-						developer who loves optimizing client logic and building simple, high-impact tools. Leveraging
-						TS and Node, I focus on clean architecture, workflow automation, and seamless user
-						experiences—recently contributing to a small-team website and crafting an esoteric language.
+	<main id="main" tabindex="-1">
+		<section class="hero" id="about" aria-labelledby="hero-title" data-section>
+			<div class="hero__paper" aria-hidden="true"></div>
+			<div class="container hero__grid">
+				<div class="hero__copy">
+					<p class="hero__status" data-hero-intro>
+						<span class="status-dot" aria-hidden="true"></span>새 프로젝트 협업 가능 · 서울
 					</p>
 
-					<div class="hero__actions" data-aos="fade-up" data-aos-delay="220">
-						<a href="#projects" class="btn btn--primary">
-							See projects
-							<span aria-hidden="true">→</span>
-						</a>
-						<a href="#contact" class="btn btn--ghost">Get in touch</a>
+					<h1 class="hero__title" id="hero-title">
+						<span class="hero__line"><span class="hero__line-inner" data-hero-line>새로운 걸 배우고</span></span>
+						<span class="hero__line"><span class="hero__line-inner" data-hero-line><span
+									class="hero__accent">쓸모 있는 걸<svg class="hero__underline" viewBox="0 0 300 14"
+										preserveAspectRatio="none" aria-hidden="true">
+										<path d="M2 9 C 60 3, 120 3, 170 7 S 260 12, 298 5" pathLength="1" />
+									</svg></span></span></span>
+						<span class="hero__line"><span class="hero__line-inner" data-hero-line>만듭니다.</span></span>
+					</h1>
+
+					<p class="hero__lead" data-hero-intro>
+						개발자 <strong>minirang</strong>입니다. 클라이언트 로직을 다듬고, 작지만 효과가 큰 도구를 만드는 일을
+						좋아합니다. TypeScript와 Node.js로 구조를 정리하고 반복 작업을 자동화하는 데 관심이 많습니다. 최근에는 소규모 팀의
+						웹사이트 작업에 참여했고, 점(.)만으로 코드를 쓰는 언어 JeomLang을 만들었습니다.
+					</p>
+
+					<div class="hero__actions" data-hero-intro>
+						<a class="button button--solid" href="#projects" data-magnetic>프로젝트 보기<span class="button__icon"
+								aria-hidden="true">↓</span></a>
+						<a class="button button--line" href="#contact" data-magnetic>연락하기</a>
 					</div>
 				</div>
 
-				<!-- Identity card -->
-				<aside class="hero__card" data-aos="fade-left" data-aos-delay="200">
-					<div class="hero__avatar" id="heroAvatar">
-						<img id="heroAvatarImg" alt="Profile" />
-						<span class="hero__avatar-fallback">MR</span>
+				<figure class="hero__drawing" data-gears>
+					<div class="gears__stage" data-gears-stage>
+						<svg class="gears" viewBox="0 0 600 470" role="img" aria-labelledby="gears-title"
+							data-gears-svg>
+							<title id="gears-title">HTML·CSS, JS·TS, Node, Batch를 뜻하는 네 개의 톱니바퀴가 맞물려 도는 그림</title>
+						</svg>
 					</div>
-					<h3>minirang</h3>
-					<div class="role">// student front-end developer</div>
-
-					<div class="hero__meta">
-						<div class="hero__meta-row">
-							<span>BASED</span>
-							<strong>Seoul, KR</strong>
-						</div>
-						<div class="hero__meta-row">
-							<span>FOCUS</span>
-							<strong>Web · Tooling</strong>
-						</div>
-						<div class="hero__meta-row">
-							<span>STACK</span>
-							<strong>HTML/CSS · JS/TS · Node · Batch</strong>
-						</div>
-						<div class="hero__meta-row">
-							<span>INTEREST</span>
-							<strong>Esolangs · Perf · Automation</strong>
-						</div>
-					</div>
-				</aside>
+					<figcaption class="gears__hint" data-gears-hint>톱니를 드래그해 보세요</figcaption>
+				</figure>
 			</div>
+
+			<a class="hero__scroll" href="#skills">
+				<span class="hero__scroll-line" aria-hidden="true"></span>
+				<span>아래로</span>
+			</a>
 		</section>
 
-		<div class="logo-marquee-wrap" id="logoMarqueeWrap">
-			<div class="logo-marquee" id="logoMarquee">
-				<div class="logo-marquee__track" id="logoTrack">
-					<!-- populated by JS -->
+		<div class="marquee-shell">
+			<div class="marquee" aria-hidden="true" data-marquee data-marquee-speed="70">
+				<div class="marquee__track" data-marquee-track>
+					<span class="marquee__group"><span lang="en">Learning &amp; building</span><svg
+							class="marquee__star" viewBox="0 0 24 24" aria-hidden="true">
+							<path d="M12 2.5v19M3.8 7.25l16.4 9.5M3.8 16.75l16.4-9.5" />
+						</svg><span lang="en">things that challenge &amp; impact</span><svg class="marquee__star"
+							viewBox="0 0 24 24" aria-hidden="true">
+							<path d="M12 2.5v19M3.8 7.25l16.4 9.5M3.8 16.75l16.4-9.5" />
+						</svg></span>
 				</div>
 			</div>
 		</div>
 
-		<!-- =========================================================
-       2. SKILLS  (3D rotating cards)
-       ========================================================= -->
-		<section class="skills" id="skills" data-screen-label="02 Skills">
+		<section class="section theme-dark skills" id="skills" aria-labelledby="skills-title" data-section
+			data-theme="dark">
 			<div class="container">
-				<p class="section-eyebrow" data-aos="fade-up">02 / Skills</p>
-				<h2 class="section-title" data-aos="fade-up" data-aos-delay="60">Tools I reach for.</h2>
-				<p class="section-lead" data-aos="fade-up" data-aos-delay="120">
-					A working selection — not a checklist. Move your cursor over each card.
-				</p>
+				<header class="sheet-head">
+					<p class="sheet-head__index" aria-hidden="true">02</p>
+					<p class="sheet-head__label eyebrow">기술</p>
+					<h2 class="sheet-head__title" id="skills-title" data-reveal="lines">자주 쓰는 기술</h2>
+					<p class="sheet-head__lead" data-reveal>
+						직접 써 본 기술만 모았습니다. 항목을 선택하면 함께 쓰거나 이어서 배운 기술이 표시됩니다.
+					</p>
+				</header>
 
-				<div class="skills__grid">
-					<!-- Each card: name, glyph, level (0–1), years -->
-					<article class="skill-card" data-aos="fade-up" data-aos-delay="0">
-						<div class="skill-card__shine"></div>
-						<div class="skill-card__icon" data-skill="python">
-							<img alt="" /><span class="skill-card__icon-glyph">Py</span>
-						</div>
-						<h3 class="skill-card__name">Python</h3>
-						<div class="skill-card__meta">2 yrs · weekly</div>
-						<div class="skill-card__bar">
-							<div class="skill-card__bar-fill" data-level="0.93"></div>
-						</div>
-					</article>
+				<div class="schematic" data-schematic>
+					<svg class="schematic__wires" aria-hidden="true" data-wires></svg>
 
-					<article class="skill-card" data-aos="fade-up" data-aos-delay="70">
-						<div class="skill-card__shine"></div>
-						<div class="skill-card__icon" data-skill="html">
-							<img alt="" /><span class="skill-card__icon-glyph">&lt;&gt;</span>
-						</div>
-						<h3 class="skill-card__name">HTML</h3>
-						<div class="skill-card__meta">3 yrs · daily</div>
-						<div class="skill-card__bar">
-							<div class="skill-card__bar-fill" data-level="0.87"></div>
-						</div>
-					</article>
+					<div class="schematic__group schematic__group--web" aria-hidden="true"><span>웹</span></div>
+					<div class="schematic__group schematic__group--tool" aria-hidden="true"><span>도구와 자동화</span></div>
 
-					<article class="skill-card" data-aos="fade-up" data-aos-delay="140">
-						<div class="skill-card__shine"></div>
-						<div class="skill-card__icon" data-skill="css">
-							<img alt="" /><span class="skill-card__icon-glyph">{ }</span>
-						</div>
-						<h3 class="skill-card__name">CSS</h3>
-						<div class="skill-card__meta">3 yrs · daily</div>
-						<div class="skill-card__bar">
-							<div class="skill-card__bar-fill" data-level="0.8"></div>
-						</div>
-					</article>
-
-					<article class="skill-card" data-aos="fade-up" data-aos-delay="210">
-						<div class="skill-card__shine"></div>
-						<div class="skill-card__icon" data-skill="javascript">
-							<img alt="" /><span class="skill-card__icon-glyph">JS</span>
-						</div>
-						<h3 class="skill-card__name">JavaScript</h3>
-						<div class="skill-card__meta">3 yrs · daily</div>
-						<div class="skill-card__bar">
-							<div class="skill-card__bar-fill" data-level="0.8"></div>
-						</div>
-					</article>
-
-					<article class="skill-card" data-aos="fade-up" data-aos-delay="35">
-						<div class="skill-card__shine"></div>
-						<div class="skill-card__icon" data-skill="typescript">
-							<img alt="" /><span class="skill-card__icon-glyph">TS</span>
-						</div>
-						<h3 class="skill-card__name">TypeScript</h3>
-						<div class="skill-card__meta">1 yrs · learning</div>
-						<div class="skill-card__bar">
-							<div class="skill-card__bar-fill" data-level="0.6"></div>
-						</div>
-					</article>
-
-					<article class="skill-card" data-aos="fade-up" data-aos-delay="105">
-						<div class="skill-card__shine"></div>
-						<div class="skill-card__icon" data-skill="node">
-							<img alt="" /><span class="skill-card__icon-glyph">N</span>
-						</div>
-						<h3 class="skill-card__name">Node.js</h3>
-						<div class="skill-card__meta">1 yrs · learning</div>
-						<div class="skill-card__bar">
-							<div class="skill-card__bar-fill" data-level="0.45"></div>
-						</div>
-					</article>
-					<article class="skill-card" data-aos="fade-up" data-aos-delay="175">
-						<div class="skill-card__shine"></div>
-						<div class="skill-card__icon" data-skill="powershell">
-							<img alt="" /><span class="skill-card__icon-glyph">PS</span>
-						</div>
-						<h3 class="skill-card__name">PowerShell</h3>
-						<div class="skill-card__meta">1 yrs · learning</div>
-						<div class="skill-card__bar">
-							<div class="skill-card__bar-fill" data-level="0.45"></div>
-						</div>
-					</article>
-
-					<!--
-                        <article class="skill-card" data-aos="fade-up" data-aos-delay="0">
-                            <div class="skill-card__shine"></div>
-                            <div class="skill-card__icon" data-skill="cpp">
-                                <img alt="" /><span class="skill-card__icon-glyph">C++</span>
-                            </div>
-                            <h3 class="skill-card__name">C++</h3>
-                            <div class="skill-card__meta">1 mth · learning</div>
-                            <div class="skill-card__bar">
-                                <div class="skill-card__bar-fill" data-level="0"></div>
-                            </div>
-                        </article>
-                    -->
+					<ul class="schematic__nodes" role="list" aria-label="기술 목록">
+						<li class="node" data-node="html" data-links="css javascript" style="--level: 0.87">
+							<button class="node__body" type="button" aria-pressed="false"
+								aria-describedby="node-html-links">
+								<img class="node__icon" src="/images/skills/HTML.svg" alt="" width="28" height="28" />
+								<span class="node__name">HTML</span>
+								<span class="node__meta">3년 · 매일 사용</span>
+								<span class="node__level" aria-hidden="true"></span>
+								<span class="sr-only">숙련도 87%</span>
+							</button>
+							<span class="sr-only" id="node-html-links">관련 기술: CSS, JavaScript</span>
+						</li>
+						<li class="node" data-node="css" style="--level: 0.8">
+							<button class="node__body" type="button" aria-pressed="false"
+								aria-describedby="node-css-links">
+								<img class="node__icon" src="/images/skills/CSS.svg" alt="" width="28" height="28" />
+								<span class="node__name">CSS</span>
+								<span class="node__meta">3년 · 매일 사용</span>
+								<span class="node__level" aria-hidden="true"></span>
+								<span class="sr-only">숙련도 80%</span>
+							</button>
+							<span class="sr-only" id="node-css-links">관련 기술: HTML</span>
+						</li>
+						<li class="node" data-node="javascript" data-links="typescript node:vh" style="--level: 0.8">
+							<button class="node__body" type="button" aria-pressed="false"
+								aria-describedby="node-javascript-links">
+								<img class="node__icon" src="/images/skills/JavaScript.svg" alt="" width="28"
+									height="28" />
+								<span class="node__name">JavaScript</span>
+								<span class="node__meta">3년 · 매일 사용</span>
+								<span class="node__level" aria-hidden="true"></span>
+								<span class="sr-only">숙련도 80%</span>
+							</button>
+							<span class="sr-only" id="node-javascript-links">관련 기술: HTML, TypeScript, Node.js</span>
+						</li>
+						<li class="node" data-node="typescript" data-links="node" style="--level: 0.6">
+							<button class="node__body" type="button" aria-pressed="false"
+								aria-describedby="node-typescript-links">
+								<img class="node__icon" src="/images/skills/TypeScript.svg" alt="" width="28"
+									height="28" />
+								<span class="node__name">TypeScript</span>
+								<span class="node__meta">1년 · 공부 중</span>
+								<span class="node__level" aria-hidden="true"></span>
+								<span class="sr-only">숙련도 60%</span>
+							</button>
+							<span class="sr-only" id="node-typescript-links">관련 기술: JavaScript, Node.js</span>
+						</li>
+						<li class="node" data-node="node" data-links="bus:hvh" style="--level: 0.45">
+							<button class="node__body" type="button" aria-pressed="false"
+								aria-describedby="node-node-links">
+								<img class="node__icon" src="/images/skills/Node.svg" alt="" width="28" height="28" />
+								<span class="node__name">Node.js</span>
+								<span class="node__meta">1년 · 공부 중</span>
+								<span class="node__level" aria-hidden="true"></span>
+								<span class="sr-only">숙련도 45%</span>
+							</button>
+							<span class="sr-only" id="node-node-links">관련 기술: JavaScript, TypeScript, 자동화</span>
+						</li>
+						<li class="node node--bus" data-node="bus">
+							<button class="node__body" type="button" aria-pressed="false"
+								aria-describedby="node-bus-links">
+								<span class="node__name">자동화</span>
+								<span class="node__meta">반복 작업을 스크립트로</span>
+							</button>
+							<span class="sr-only" id="node-bus-links">관련 기술: Node.js, Python, PowerShell</span>
+						</li>
+						<li class="node" data-node="python" data-links="bus" style="--level: 0.93">
+							<button class="node__body" type="button" aria-pressed="false"
+								aria-describedby="node-python-links">
+								<img class="node__icon" src="/images/skills/Python.svg" alt="" width="28" height="28" />
+								<span class="node__name">Python</span>
+								<span class="node__meta">2년 · 매주 사용</span>
+								<span class="node__level" aria-hidden="true"></span>
+								<span class="sr-only">숙련도 93%</span>
+							</button>
+							<span class="sr-only" id="node-python-links">관련 기술: 자동화</span>
+						</li>
+						<li class="node" data-node="powershell" data-links="bus" style="--level: 0.45">
+							<button class="node__body" type="button" aria-pressed="false"
+								aria-describedby="node-powershell-links">
+								<img class="node__icon" src="/images/skills/PowerShell.svg" alt="" width="28"
+									height="28" />
+								<span class="node__name">PowerShell</span>
+								<span class="node__meta">1년 · 공부 중</span>
+								<span class="node__level" aria-hidden="true"></span>
+								<span class="sr-only">숙련도 45%</span>
+							</button>
+							<span class="sr-only" id="node-powershell-links">관련 기술: 자동화</span>
+						</li>
+					</ul>
 				</div>
+
+				<p class="schematic__legend">
+					<span><i class="legend-swatch legend-swatch--level" aria-hidden="true"></i>막대는 스스로 평가한
+						숙련도입니다.</span>
+				</p>
 			</div>
 		</section>
 
-		<!-- =========================================================
-       3. JOURNEY — How I Started Coding
-       ========================================================= -->
-		<section class="journey" id="journey" data-screen-label="03 Journey">
+		<section class="section timeline" id="timeline" aria-labelledby="timeline-title" data-section>
 			<div class="container">
-				<p class="section-eyebrow" data-aos="fade-up">03 / Journey</p>
-				<h2 class="section-title" data-aos="fade-up" data-aos-delay="60">How it all started.</h2>
-				<p class="section-lead" data-aos="fade-up" data-aos-delay="120">
-					From curiosity to creation — the moments that shaped my path as a developer.
-				</p>
+				<header class="sheet-head">
+					<p class="sheet-head__index" aria-hidden="true">03</p>
+					<p class="sheet-head__label eyebrow">타임라인</p>
+					<h2 class="sheet-head__title" id="timeline-title" data-reveal="lines">지금까지의 과정</h2>
+					<p class="sheet-head__lead" data-reveal>웹사이트가 어떻게 만들어지는지 궁금했던 때부터 지금까지입니다.</p>
+				</header>
+			</div>
 
-				<div class="journey__wrapper">
-					<div class="journey__track">
-
-						<article class="journey-card" data-aos="fade-up" data-aos-delay="0">
-							<div class="journey-card__year">2019</div>
-							<div class="journey-card__body">
-								<h3 class="journey-card__title">Exploring Computers</h3>
-								<p class="journey-card__desc">
-									I became curious about computers and started exploring websites, software, and the
-									internet. As I learned how they worked, that curiosity naturally grew into an
-									interest
-									in programming and web development.
-								</p>
-							</div>
-						</article>
-
-						<article class="journey-card" data-aos="fade-up" data-aos-delay="60">
-							<div class="journey-card__year">2022</div>
-							<div class="journey-card__body">
-								<h3 class="journey-card__title">Discovering Web Development</h3>
-								<p class="journey-card__desc">
-									While exploring Chrome DevTools, I became fascinated by how websites were built. I
-									started learning HTML, CSS, and JavaScript, and realized I wanted to become a web
-									developer.
-								</p>
-							</div>
-						</article>
-
-						<article class="journey-card" data-aos="fade-up" data-aos-delay="120">
-							<div class="journey-card__year">2023</div>
-							<div class="journey-card__body">
-								<h3 class="journey-card__title">Learning the Fundamentals</h3>
-								<p class="journey-card__desc">
-									I began creating simple websites with HTML, CSS, and JavaScript while studying
-									through
-									online resources. Every small project helped me build confidence and strengthen my
-									understanding of web development.
-								</p>
-							</div>
-						</article>
-
-						<article class="journey-card" data-aos="fade-up" data-aos-delay="180">
-							<div class="journey-card__year">2024</div>
-							<div class="journey-card__body">
-								<h3 class="journey-card__title">Building Projects</h3>
-								<p class="journey-card__desc">
-									I shifted my focus from learning concepts to building real projects. Along the way,
-									I learned Python, Git, and GitHub, and improved my problem-solving skills through
-									practical experience and continuous development.
-								</p>
-							</div>
-						</article>
-
-						<article class="journey-card" data-aos="fade-up" data-aos-delay="180">
-							<div class="journey-card__year">2026</div>
-							<div class="journey-card__body">
-								<h3 class="journey-card__title">Expanding Horizons</h3>
-								<p class="journey-card__desc">
-									Focusing on smooth collaboration and thoughtful UI/UX details,
-									ensuring even the smallest interactions delight the user.
-									I am also diving into backend development to better understand
-									the entire architecture and build more robust full-stack projects.
-								</p>
-							</div>
-						</article>
+			<div class="journey__stage" data-journey>
+				<div class="journey__counter" aria-hidden="true">
+					<span class="journey__counter-year" data-journey-year>2019</span>
+				</div>
+				<div class="journey__viewport">
+					<ol class="journey__track" data-journey-track>
+						<li class="milestone" style="--offset: 0" data-reveal>
+							<p class="milestone__year"><time datetime="2019">2019</time></p>
+							<h3 class="milestone__title">컴퓨터에 관심을 갖다</h3>
+							<p class="milestone__text">웹사이트와 프로그램이 어떻게 동작하는지 궁금해서 이것저것 찾아보기 시작했습니다. 그 호기심이 자연스럽게 프로그래밍과
+								웹 개발로 이어졌습니다.</p>
+						</li>
+						<li class="milestone" style="--offset: 3" data-reveal>
+							<p class="milestone__year"><time datetime="2022">2022</time></p>
+							<h3 class="milestone__title">웹 개발을 알게 되다</h3>
+							<p class="milestone__text">Chrome 개발자 도구로 웹사이트의 구조를 들여다보다가 웹 개발에 빠졌습니다. 이때 HTML, CSS,
+								JavaScript를 배우기 시작했고 웹 개발자가 되기로 마음먹었습니다.</p>
+						</li>
+						<li class="milestone" style="--offset: 4" data-reveal>
+							<p class="milestone__year"><time datetime="2023">2023</time></p>
+							<h3 class="milestone__title">기초를 쌓다</h3>
+							<p class="milestone__text">온라인 자료로 공부하며 HTML, CSS, JavaScript로 간단한 웹사이트를 만들었습니다. 작은 결과물이
+								쌓일수록 자신감이 붙었고, 웹이 동작하는 방식도 더 잘 이해하게 됐습니다.</p>
+						</li>
+						<li class="milestone" style="--offset: 5" data-reveal>
+							<p class="milestone__year"><time datetime="2024">2024</time></p>
+							<h3 class="milestone__title">프로젝트를 만들다</h3>
+							<p class="milestone__text">개념 공부에서 벗어나 실제로 쓸 수 있는 프로젝트를 만들기 시작했습니다. 그 과정에서 Python과 Git,
+								GitHub를 익혔고 문제를 직접 해결하는 경험을 쌓았습니다.</p>
+						</li>
+						<li class="milestone" style="--offset: 7" data-reveal>
+							<p class="milestone__year"><time datetime="2026">2026</time></p>
+							<h3 class="milestone__title">시야를 넓히다</h3>
+							<p class="milestone__text">요즘은 원활한 협업과 UI/UX의 작은 디테일에 신경을 많이 씁니다. 전체 구조를 이해하고 더 탄탄한 풀스택
+								프로젝트를 만들기 위해 백엔드도 공부하고 있습니다.</p>
+						</li>
+					</ol>
+					<div class="journey__ruler" aria-hidden="true">
+						<span style="--offset: 0">2019</span>
+						<span style="--offset: 1">2020</span>
+						<span style="--offset: 2">2021</span>
+						<span style="--offset: 3">2022</span>
+						<span style="--offset: 4">2023</span>
+						<span style="--offset: 5">2024</span>
+						<span style="--offset: 6">2025</span>
+						<span style="--offset: 7">2026</span>
 					</div>
 				</div>
 			</div>
 		</section>
 
-		<!-- =========================================================
-       4. IN PROGRESS
-       ========================================================= -->
-		<section class="wip" id="wip" data-screen-label="04 In Progress">
+		<section class="section projects" id="projects" aria-labelledby="projects-title" data-section>
 			<div class="container">
-				<p class="section-eyebrow" data-aos="fade-up">04 / In Progress</p>
-				<h2 class="section-title" data-aos="fade-up" data-aos-delay="60">What's on my desk.</h2>
-				<p class="section-lead" data-aos="fade-up" data-aos-delay="120">
-					Active projects in various stages of done. Updated when I remember to.
-				</p>
+				<header class="sheet-head">
+					<p class="sheet-head__index" aria-hidden="true">04</p>
+					<p class="sheet-head__label eyebrow">프로젝트</p>
+					<h2 class="sheet-head__title" id="projects-title" data-reveal="lines">주요 프로젝트</h2>
+					<p class="sheet-head__lead" data-reveal>
+						직접 만들고 배포한 프로젝트입니다. 만든 이유나 구현 방식이 궁금하면 편하게 연락 주세요.
+					</p>
+				</header>
 
-				<div class="wip__list">
-					<div class="wip-item" data-aos="fade-up">
-						<div class="wip-item__progress">98<span>%</span></div>
-						<div class="wip-item__body">
-							<h3>Archiver</h3>
-							<p>
-								A tiny archiver program that compresses and decompresses files and folder with default
-								Python library. Fast, light and easy to use.
-							</p>
+				<div class="projects__layout" data-projects>
+					<ol class="projects__list">
+						<li class="project" data-project>
+							<figure class="project__figure">
+								<img src="/images/projects/01-960.webp"
+									srcset="/images/projects/01-960.webp 960w, /images/projects/01-1600.webp 1600w"
+									sizes="(min-width: 1100px) 56vw, 100vw" width="1600" height="900" loading="lazy"
+									decoding="async" alt="CuffScript 웹사이트 화면: 언어 소개, 예제 코드, 실행 결과" />
+							</figure>
+							<div class="project__body">
+								<p class="project__meta"><span>01</span><time datetime="2026">2026</time></p>
+								<h3 class="project__title" data-project-title>CuffScript</h3>
+								<p class="project__tagline">게임처럼 쉽고, 깃털처럼 가볍고, 번개처럼 빠른 프로그래밍 언어</p>
+								<dl class="spec">
+									<div>
+										<dt>목적</dt>
+										<dd>문법을 완벽하게 다듬기보다 프로그래밍 자체를 덜 어렵게 느끼도록 만드는 데 집중한 언어입니다.</dd>
+									</div>
+									<div>
+										<dt>특징</dt>
+										<dd>설치 없이 브라우저 IDE에서 바로 실행할 수 있고, 언어 가이드와 레퍼런스를 함께 제공합니다.</dd>
+									</div>
+								</dl>
+								<ul class="tags" aria-label="사용 기술">
+									<li class="tag">C++</li>
+									<li class="tag">Python</li>
+									<li class="tag">CMake</li>
+									<li class="tag">Inno Setup</li>
+									<li class="tag">PowerShell</li>
+								</ul>
+								<p class="project__links">
+									<a class="button button--line" href="https://cuffscript.pages.dev/" target="_blank"
+										rel="noopener noreferrer">사이트 열기<span aria-hidden="true">↗</span><span
+											class="sr-only">(새 창)</span></a>
+								</p>
+							</div>
+						</li>
+						<li class="project" data-project>
+							<figure class="project__figure">
+								<img src="/images/projects/02-960.webp"
+									srcset="/images/projects/02-960.webp 960w, /images/projects/02-1600.webp 1600w"
+									sizes="(min-width: 1100px) 56vw, 100vw" width="1600" height="905" loading="lazy"
+									decoding="async" alt="JeomLang 웹사이트 첫 화면: 점 문자로 쓴 Hello World 예제" />
+							</figure>
+							<div class="project__body">
+								<p class="project__meta"><span>02</span><time datetime="2026">2026</time></p>
+								<h3 class="project__title" data-project-title>JeomLang</h3>
+								<p class="project__tagline">점(.)만으로 코드를 작성하는 난해한 프로그래밍 언어와 웹 플레이그라운드</p>
+								<dl class="spec">
+									<div>
+										<dt>목적</dt>
+										<dd>장난스러운 문법을 통해 언어 설계와 컴파일러·런타임의 동작을 직접 탐구했습니다.</dd>
+									</div>
+									<div>
+										<dt>특징</dt>
+										<dd>점 모양 유니코드 문자 16종만으로 함수, 배열, 딕셔너리, 오류 처리, 파일 시스템을 다루는 스택 VM 기반 언어입니다.</dd>
+									</div>
+								</dl>
+								<ul class="tags" aria-label="사용 기술">
+									<li class="tag">TypeScript</li>
+									<li class="tag">JavaScript</li>
+									<li class="tag">Node.js</li>
+									<li class="tag">Python</li>
+									<li class="tag">Flask</li>
+								</ul>
+								<p class="project__links">
+									<a class="button button--line" href="https://jeomlang.vercel.app/" target="_blank"
+										rel="noopener noreferrer">사이트 열기<span aria-hidden="true">↗</span><span
+											class="sr-only">(새 창)</span></a>
+									<a class="text-link" href="https://github.com/minirang/jeomlang" target="_blank"
+										rel="noopener noreferrer">GitHub<span aria-hidden="true">↗</span><span
+											class="sr-only">(새 창)</span></a>
+								</p>
+							</div>
+						</li>
+						<li class="project" data-project>
+							<figure class="project__figure">
+								<img src="/images/projects/06-960.webp"
+									srcset="/images/projects/06-960.webp 960w, /images/projects/06-1600.webp 1600w"
+									sizes="(min-width: 1100px) 56vw, 100vw" width="1600" height="900" loading="lazy"
+									decoding="async" alt="online-paintboard 화면: 여러 사용자가 함께 그린 로고 낙서가 있는 공유 캔버스" />
+							</figure>
+							<div class="project__body">
+								<p class="project__meta"><span>03</span><time datetime="2026">2026</time></p>
+								<h3 class="project__title" data-project-title>online-paintboard</h3>
+								<p class="project__tagline">여러 사람이 하나의 캔버스에 동시에 그리고 지우는 실시간 그림판</p>
+								<dl class="spec">
+									<div>
+										<dt>목적</dt>
+										<dd>여러 사용자가 같은 캔버스를 공유하며 함께 그림을 그릴 수 있게 만들었습니다.</dd>
+									</div>
+									<div>
+										<dt>특징</dt>
+										<dd>WebSocket으로 그리기와 지우기를 모든 사용자 화면에 실시간으로 동기화합니다.</dd>
+									</div>
+								</dl>
+								<ul class="tags" aria-label="사용 기술">
+									<li class="tag">TypeScript</li>
+									<li class="tag">SCSS</li>
+									<li class="tag">Python</li>
+									<li class="tag">FastAPI</li>
+									<li class="tag">WebSocket</li>
+								</ul>
+								<p class="project__links">
+									<a class="button button--line" href="https://online-paintboard.onrender.com/"
+										target="_blank" rel="noopener noreferrer">사이트 열기<span
+											aria-hidden="true">↗</span><span class="sr-only">(새 창)</span></a>
+									<a class="text-link" href="https://github.com/minirang/online-paintboard"
+										target="_blank" rel="noopener noreferrer">GitHub<span
+											aria-hidden="true">↗</span><span class="sr-only">(새 창)</span></a>
+								</p>
+							</div>
+						</li>
+						<li class="project" data-project>
+							<figure class="project__figure">
+								<img src="/images/projects/05-960.webp"
+									srcset="/images/projects/05-960.webp 960w, /images/projects/05-1600.webp 1600w"
+									sizes="(min-width: 1100px) 56vw, 100vw" width="1600" height="900" loading="lazy"
+									decoding="async" alt="Night View 화면: 보랏빛 하늘의 초승달과 별똥별, 어두운 언덕 실루엣" />
+							</figure>
+							<div class="project__body">
+								<p class="project__meta"><span>04</span><time datetime="2026">2026</time></p>
+								<h3 class="project__title" data-project-title>Night View</h3>
+								<p class="project__tagline">Canvas로 그린 밤 풍경 웹사이트</p>
+								<dl class="spec">
+									<div>
+										<dt>목적</dt>
+										<dd>잔잔한 움직임과 분위기로 오래 바라보고 싶은 밤하늘 한 장면을 만들었습니다.</dd>
+									</div>
+									<div>
+										<dt>특징</dt>
+										<dd>라이브러리 없이 HTML과 JavaScript만으로 Canvas 렌더링과 애니메이션을 구현했습니다.</dd>
+									</div>
+								</dl>
+								<ul class="tags" aria-label="사용 기술">
+									<li class="tag">HTML</li>
+									<li class="tag">JavaScript</li>
+								</ul>
+								<p class="project__links">
+									<a class="button button--line" href="https://night-view.vercel.app/" target="_blank"
+										rel="noopener noreferrer">사이트 열기<span aria-hidden="true">↗</span><span
+											class="sr-only">(새 창)</span></a>
+									<a class="text-link" href="https://github.com/minirang/night-view" target="_blank"
+										rel="noopener noreferrer">GitHub<span aria-hidden="true">↗</span><span
+											class="sr-only">(새 창)</span></a>
+								</p>
+							</div>
+						</li>
+					</ol>
+				</div>
+			</div>
+		</section>
+
+		<section class="section activity" id="activity" aria-labelledby="activity-title" data-section>
+			<div class="container">
+				<header class="sheet-head">
+					<p class="sheet-head__index" aria-hidden="true">05</p>
+					<p class="sheet-head__label eyebrow">활동</p>
+					<h2 class="sheet-head__title" id="activity-title" data-reveal="lines">GitHub 활동</h2>
+					<p class="sheet-head__lead" data-reveal>GitHub API에서 바로 불러온 수치입니다. 접속할 때마다 최신 값으로 바뀝니다.</p>
+				</header>
+
+				<div class="gh" data-github data-user="minirang" aria-busy="true">
+					<dl class="gh__stats">
+						<div class="readout">
+							<dt class="readout__label">공개 저장소</dt>
+							<dd class="readout__value" data-stat="repos">—</dd>
 						</div>
-						<div class="wip-item__bar">
-							<div class="wip-item__bar-fill" style="width: 98%"></div>
+						<div class="readout">
+							<dt class="readout__label">받은 스타</dt>
+							<dd class="readout__value" data-stat="stars">—</dd>
 						</div>
+						<div class="readout">
+							<dt class="readout__label">작성한 PR</dt>
+							<dd class="readout__value" data-stat="prs">—</dd>
+						</div>
+						<div class="readout">
+							<dt class="readout__label">작성한 이슈</dt>
+							<dd class="readout__value" data-stat="issues">—</dd>
+						</div>
+					</dl>
+
+					<div class="langs" data-gh-langs hidden>
+						<p class="eyebrow">주로 쓰는 언어 <span class="langs__note">직접 만든 저장소의 주 언어 기준</span></p>
+						<div class="langs__bar" data-gh-lang-bar></div>
 					</div>
 
-					<div class="wip-item" data-aos="fade-up" data-aos-delay="80">
-						<div class="wip-item__progress">95<span>%</span></div>
-						<div class="wip-item__body">
-							<h3>pipclaw</h3>
-							<p>
-								A desktop program that can make Claude Code like OpenClaw with compact window.
-							</p>
-						</div>
-						<div class="wip-item__bar">
-							<div class="wip-item__bar-fill" style="width: 93%"></div>
-						</div>
+					<div class="gh__foot">
+						<p class="gh__status" data-gh-state="loading" role="status">
+							<span class="gh__dot" aria-hidden="true"></span>
+							<span data-gh-status>GitHub에서 불러오는 중…</span>
+						</p>
+						<a class="button button--small button--line" href="https://github.com/minirang" target="_blank"
+							rel="noopener noreferrer">GitHub 프로필<span class="button__icon"
+								aria-hidden="true">↗</span><span class="sr-only">(새 창)</span></a>
 					</div>
-
-					<div class="wip-item" data-aos="fade-up" data-aos-delay="160">
-						<div class="wip-item__progress">50<span>%</span></div>
-						<div class="wip-item__body">
-							<h3>Personal Portfolio v3</h3>
-							<p>The site you're looking at. Always in progress, adding new features all the time.</p>
-						</div>
-						<div class="wip-item__bar">
-							<div class="wip-item__bar-fill" style="width: 50%"></div>
-						</div>
+					<div class="gh__notice" data-gh-notice hidden>
+						<p class="gh__notice-title" data-gh-notice-title></p>
+						<p class="gh__notice-text" data-gh-notice-text></p>
+						<button class="button button--small button--line" type="button" data-gh-retry hidden>다시
+							불러오기</button>
 					</div>
 				</div>
 			</div>
 		</section>
 
-		<!-- =========================================================
-       5. PROJECTS (shipped)
-       ========================================================= -->
-		<section class="projects" id="projects" data-screen-label="05 Projects">
+		<section class="section theme-dark oss" id="opensource" aria-labelledby="oss-title" data-section
+			data-theme="dark">
 			<div class="container">
-				<p class="section-eyebrow" data-aos="fade-up">05 / Shipped</p>
-				<h2 class="section-title" data-aos="fade-up" data-aos-delay="60">Things I've built.</h2>
-				<p class="section-lead" data-aos="fade-up" data-aos-delay="120">
-					A small selection. Reach out if you want to dig into the why.
-				</p>
+				<header class="sheet-head">
+					<p class="sheet-head__index" aria-hidden="true">06</p>
+					<p class="sheet-head__label eyebrow">오픈소스</p>
+					<h2 class="sheet-head__title" id="oss-title" data-reveal="lines">오픈소스 기여</h2>
+					<p class="sheet-head__lead" data-reveal>문서를 읽다가 발견한 오타와 어색한 문장을 고쳐 보낸 Pull Request입니다.</p>
+				</header>
 
-				<div class="projects__grid">
-					<a href="https://cuffscript.pages.dev/" class="project-card" target="_blank"
-						rel="noopener noreferrer" data-aos="fade-up">
-						<div class="project-card__thumb">
-							<img src="images/projects/01.png" alt="Screenshot of CuffScript playground"
-								class="project-card__thumb-image" loading="lazy">
-							<div class="project-card__thumb-label"><!--[ project shot · 16:10 ]--></div>
-						</div>
-						<div class="project-card__body">
-							<div class="project-card__year">2026</div>
-							<h3 class="project-card__title">
-								CuffScript
-								<span class="arrow">↗</span>
-							</h3>
-							<p class="project-card__desc">
-								A human-friendly programming language that is as easy as a game,<br>as light as a
-								feather,
-								and as fast as a flash.
-							</p>
-							<div class="project-card__stack">
-								<span class="project-card__chip">C++</span>
-								<span class="project-card__chip">Python</span>
-								<span class="project-card__chip">Makefile</span>
-								<span class="project-card__chip">CMake</span>
-								<span class="project-card__chip">PowerShell</span>
-								<span class="project-card__chip">Shell</span>
-								<span class="project-card__chip">Inno Setup</span>
-								<span class="project-card__chip">CuffScript</span>
-							</div>
-						</div>
-					</a>
-
-					<a href="https://jeomlang.vercel.app/" class="project-card" target="_blank"
-						rel="noopener noreferrer" data-aos="fade-up">
-						<div class="project-card__thumb">
-							<img src="images/projects/02.png" alt="Screenshot of JeomLang playground"
-								class="project-card__thumb-image" loading="lazy">
-							<div class="project-card__thumb-label"><!--[ project shot · 16:10 ]--></div>
-						</div>
-						<div class="project-card__body">
-							<div class="project-card__year">2026</div>
-							<h3 class="project-card__title">
-								JeomLang
-								<span class="arrow">↗</span>
-							</h3>
-							<p class="project-card__desc">
-								dot-only esoteric programming language with a playful syntax and browser-based
-								playground.<br>
-								The project explores unique language design, compiler/runtime behavior, and interactive
-								tooling for writing and running code on the web.
-							</p>
-							<div class="project-card__stack">
-								<span class="project-card__chip">HTML</span>
-								<span class="project-card__chip">CSS</span>
-								<span class="project-card__chip">JavaScript</span>
-								<span class="project-card__chip">NodeJS</span>
-								<span class="project-card__chip">TypeScript</span>
-								<span class="project-card__chip">Python</span>
-								<span class="project-card__chip">Flask</span>
-								<span class="project-card__chip">Shell</span>
-								<span class="project-card__chip">PowerShell</span>
-								<span class="project-card__chip">npm</span>
-								<span class="project-card__chip">JeomLang</span>
-							</div>
-						</div>
-					</a>
-
-					<a href="https://online-paintboard.onrender.com/" class="project-card" target="_blank"
-						rel="noopener noreferrer" data-aos="fade-up" data-aos-delay="100">
-						<div class="project-card__thumb">
-							<img src='images/projects/06.png' alt="Screenshot of the paintboard website's canvas"
-								class="project-card__thumb-image" loading="lazy">
-							<div class="project-card__thumb-label"><!--[ project shot · 16:10 ]--></div>
-						</div>
-						<div class="project-card__body">
-							<div class="project-card__year">2026</div>
-							<h3 class="project-card__title">
-								online-paintboard
-								<span class="arrow">↗</span>
-							</h3>
-							<p class="project-card__desc">
-								A real-time multiplayer paintboard that allows multiple users to simultaneously
-								draw and erase on a single shared canvas using WebSocket technology.
-							</p>
-							<div class="project-card__stack">
-								<span class="project-card__chip">HTML</span>
-								<span class="project-card__chip">SCSS</span>
-								<span class="project-card__chip">TypeScript</span>
-								<span class="project-card__chip">Python</span>
-								<span class="project-card__chip">FastAPI</span>
-								<span class="project-card__chip">SQL</span>
-								<span class="project-card__chip">WebSocket</span>
-							</div>
-						</div>
-					</a>
-
-					<a href="https://night-view.vercel.app/" class="project-card" target="_blank"
-						rel="noopener noreferrer" data-aos="fade-up" data-aos-delay="100">
-						<div class="project-card__thumb">
-							<img src='images/projects/05.png' alt="Screenshot of Night View website"
-								class="project-card__thumb-image" loading="lazy">
-							<div class="project-card__thumb-label"><!--[ project shot · 16:10 ]--></div>
-						</div>
-						<div class="project-card__body">
-							<div class="project-card__year">2026</div>
-							<h3 class="project-card__title">
-								Night View
-								<span class="arrow">↗</span>
-							</h3>
-							<p class="project-card__desc">
-								A website that showcases a beautiful canvas-rendered night view with gentle motion and
-								mood.
-							</p>
-							<div class="project-card__stack">
-								<span class="project-card__chip">HTML</span>
-								<span class="project-card__chip">JavaScript</span>
-							</div>
-						</div>
-					</a>
+				<div class="fixes" data-fixes>
+					<div class="fixes__stage" aria-hidden="true">
+						<p class="fixes__word" data-fix-word></p>
+						<p class="fixes__caption"><span class="fixes__repo" data-fix-repo></span><span
+								data-fix-desc></span></p>
+					</div>
+					<ul class="prs" aria-label="기여한 Pull Request">
+						<li><a class="pr" href="https://github.com/firstcontributions/first-contributions/pull/114531"
+								target="_blank" rel="noopener noreferrer" data-fix data-desc="기여자 목록에 이름 추가">
+								<span class="pr__repo">firstcontributions/first-contributions</span><span
+									class="pr__num">#114531</span>
+								<span class="sr-only">: 기여자 목록에 이름 추가 (새 창)</span>
+							</a></li>
+						<li><a class="pr" href="https://github.com/fastify/fastify/pull/6899" target="_blank"
+								rel="noopener noreferrer" data-fix data-desc="README 문법 및 cjs 대소문자 표기 수정">
+								<span class="pr__repo">fastify/fastify</span><span class="pr__num">#6899</span>
+								<span class="sr-only">: README 문법 및 cjs 대소문자 표기 수정 (새 창)</span>
+							</a></li>
+						<li><a class="pr" href="https://github.com/python/cpython/pull/155607" target="_blank"
+								rel="noopener noreferrer" data-fix data-desc="README에 빠진 동사 추가">
+								<span class="pr__repo">python/cpython</span><span class="pr__num">#155607</span>
+								<span class="sr-only">: README에 빠진 동사 추가 (새 창)</span>
+							</a></li>
+						<li><a class="pr" href="https://github.com/nodejs/node/pull/65295" target="_blank"
+								rel="noopener noreferrer" data-fix data-desc="onboarding.md 문법 수정">
+								<span class="pr__repo">nodejs/node</span><span class="pr__num">#65295</span>
+								<span class="sr-only">: onboarding.md 문법 수정 (새 창)</span>
+							</a></li>
+						<li><a class="pr" href="https://github.com/vitejs/vite/pull/23270" target="_blank"
+								rel="noopener noreferrer" data-fix data-desc="문서의 옵션 대소문자 표기 통일 및 문법 수정">
+								<span class="pr__repo">vitejs/vite</span><span class="pr__num">#23270</span>
+								<span class="sr-only">: 문서의 옵션 대소문자 표기 통일 및 문법 수정 (새 창)</span>
+							</a></li>
+						<li><a class="pr" href="https://github.com/jquery/jquery/pull/5903" target="_blank"
+								rel="noopener noreferrer" data-fix data-desc="README의 API 이름 표기 수정"
+								data-diff="XMLH[-TTP][+ttp]Request">
+								<span class="pr__repo">jquery/jquery</span><span class="pr__num">#5903</span>
+								<span class="sr-only">: README의 API 이름 표기 수정 (새 창)</span>
+							</a></li>
+						<li><a class="pr" href="https://github.com/whatwg/html/pull/12769" target="_blank"
+								rel="noopener noreferrer" data-fix data-desc="HTML Standard 문서의 오타 2건 수정"
+								data-diff="su[+s]picious|even i[-t][+f]">
+								<span class="pr__repo">whatwg/html</span><span class="pr__num">#12769</span>
+								<span class="sr-only">: HTML Standard 문서의 오타 2건 수정 (새 창)</span>
+							</a></li>
+						<li><a class="pr" href="https://github.com/w3c/png/pull/580" target="_blank"
+								rel="noopener noreferrer" data-fix data-desc="PNG 명세 문서의 오타 2건 수정"
+								data-diff="dep[+e]nd|specific[+a]lly">
+								<span class="pr__repo">w3c/png</span><span class="pr__num">#580</span>
+								<span class="sr-only">: PNG 명세 문서의 오타 2건 수정 (새 창)</span>
+							</a></li>
+					</ul>
 				</div>
 			</div>
 		</section>
 
-		<!-- =========================================================
-       6. OPEN SOURCE (contributions)
-       ========================================================= -->
-		<section class="projects" id="opensource" data-screen-label="06 Open Source">
+		<section class="section now" id="now" aria-labelledby="now-title" data-section>
 			<div class="container">
-				<p class="section-eyebrow" data-aos="fade-up">06 / Open Source</p>
-				<h2 class="section-title" data-aos="fade-up" data-aos-delay="60">
-					Open source that I contributed.
-				</h2>
-				<p class="section-lead" data-aos="fade-up" data-aos-delay="120">
-					Small fixes, docs, and quality-of-life improvements I’ve helped with while learning in public.
-				</p>
-
-				<div class="projects__grid">
-					<a href="https://github.com/firstcontributions/first-contributions/pull/114531" target="_blank"
-						rel="noopener noreferrer" class="project-card" data-aos="fade-up">
-						<div class="project-card__thumb">
-							<img class="project-card__thumb-image"
-								src="https://raw.githubusercontent.com/firstcontributions/assets/refs/heads/master/preview-image.jpg"
-								alt="First Contributions project thumbnail" loading="lazy">
-							<div class="project-card__thumb-label"><!--[ contribution · add ]--></div>
-						</div>
-						<div class="project-card__body">
-							<div class="project-card__year">2026</div>
-							<h3 class="project-card__title">
-								First Contributions
-								<span class="arrow">↗</span>
-							</h3>
-							<p class="project-card__desc">
-								Added minirang to the contributions list.
-							</p>
-							<div class="project-card__stack">
-								<span class="project-card__chip">Docs</span>
-								<span class="project-card__chip">MarkDown</span>
-								<span class="project-card__chip">Open Source</span>
-							</div>
-						</div>
-					</a>
-
-					<a href="https://github.com/fastify/fastify/pull/6899" target="_blank" rel="noopener noreferrer"
-						class="project-card" data-aos="fade-up">
-						<div class="project-card__thumb">
-							<img class="project-card__thumb-image"
-								src="https://avatars.githubusercontent.com/u/24939410" alt="Fastify project thumbnail"
-								width="200" style="height: auto;" loading="lazy">
-							<div class="project-card__thumb-label"><!--[ contribution · add ]--></div>
-						</div>
-						<div class="project-card__body">
-							<div class="project-card__year">2026</div>
-							<h3 class="project-card__title">
-								Fastify
-								<span class="arrow">↗</span>
-							</h3>
-							<p class="project-card__desc">
-								Fix grammar and cjs capitalization in README.md
-							</p>
-							<div class="project-card__stack">
-								<span class="project-card__chip">Docs</span>
-								<span class="project-card__chip">MarkDown</span>
-								<span class="project-card__chip">README</span>
-								<span class="project-card__chip">Grammar</span>
-								<span class="project-card__chip">Open Source</span>
-							</div>
-						</div>
-					</a>
-
-					<a href="https://github.com/python/cpython/pull/155607" target="_blank" rel="noopener noreferrer"
-						class="project-card" data-aos="fade-up">
-						<div class="project-card__thumb">
-							<img class="project-card__thumb-image"
-								src="https://www.python.org/static/community_logos/python-logo-master-v3-TM.png"
-								alt="cpython project thumbnail" width="200" style="
-            						display: block;
-           							width: 100%;
-            						height: 100%;
-            						object-fit: cover;
-            						object-position: center;
-            						margin: 0;" loading="lazy">
-							<div class="project-card__thumb-label"><!--[ contribution · add ]--></div>
-						</div>
-						<div class="project-card__body">
-							<div class="project-card__year">2026</div>
-							<h3 class="project-card__title">
-								cpython
-								<span class="arrow">↗</span>
-							</h3>
-							<p class="project-card__desc">
-								Add missing verb in README.md
-							</p>
-							<div class="project-card__stack">
-								<span class="project-card__chip">Docs</span>
-								<span class="project-card__chip">MarkDown</span>
-								<span class="project-card__chip">README</span>
-								<span class="project-card__chip">Grammar</span>
-								<span class="project-card__chip">Open Source</span>
-							</div>
-						</div>
-					</a>
-
-					<a href="https://github.com/nodejs/node/pull/65295" target="_blank" rel="noopener noreferrer"
-						class="project-card" data-aos="fade-up">
-						<div class="project-card__thumb">
-							<img class="project-card__thumb-image"
-								src="https://nodejs.org/static/logos/nodejsStackedLight.svg"
-								alt="nodeJS project thumbnail" width="200" style="height: auto;" loading="lazy">
-							<div class="project-card__thumb-label"><!--[ contribution · add ]--></div>
-						</div>
-						<div class="project-card__body">
-							<div class="project-card__year">2026</div>
-							<h3 class="project-card__title">
-								node
-								<span class="arrow">↗</span>
-							</h3>
-							<p class="project-card__desc">
-								Fix grammar in onboarding.md
-							</p>
-							<div class="project-card__stack">
-								<span class="project-card__chip">Docs</span>
-								<span class="project-card__chip">MarkDown</span>
-								<span class="project-card__chip">Grammar</span>
-								<span class="project-card__chip">Open Source</span>
-							</div>
-						</div>
-					</a>
-
-					<a href="https://github.com/vitejs/vite/pull/23270" target="_blank" rel="noopener noreferrer"
-						class="project-card" data-aos="fade-up">
-						<div class="project-card__thumb">
-							<img class="project-card__thumb-image" src="https://vite.dev/assets/vite-light.t8GCa_VF.svg"
-								alt="Vite project thumbnail" width="200" style="height: auto;
-                                object-fit: contain;
-                                object-position: center;
-                                position: absolute;
-                                top: 50%;
-                                left: 50%;
-                                transform: translate(-50%, -50%);" loading="lazy">
-							<div class="project-card__thumb-label"><!--[ contribution · add ]--></div>
-						</div>
-						<div class="project-card__body">
-							<div class="project-card__year">2026</div>
-							<h3 class="project-card__title">
-								vite
-								<span class="arrow">↗</span>
-							</h3>
-							<p class="project-card__desc">
-								Fixes a few obvious documentation issues in the Vite docs, including inconsistent option
-								casing and minor grammar fixes.
-							</p>
-							<div class="project-card__stack">
-								<span class="project-card__chip">Vite</span>
-								<span class="project-card__chip">Docs</span>
-								<span class="project-card__chip">MarkDown</span>
-								<span class="project-card__chip">Grammar</span>
-								<span class="project-card__chip">Open Source</span>
-							</div>
-						</div>
-					</a>
-
-					<a href="https://github.com/jquery/jquery/pull/5903" target="_blank" rel="noopener noreferrer"
-						class="project-card" data-aos="fade-up">
-						<div class="project-card__thumb">
-							<img class="project-card__thumb-image"
-								src="https://brand.jquery.org/resources/jquery-mark-dark.gif"
-								alt="jquery project thumbnail" width="200" style="height: auto;" loading="lazy">
-							<div class="project-card__thumb-label"><!--[ contribution · add ]--></div>
-						</div>
-						<div class="project-card__body">
-							<div class="project-card__year">2026</div>
-							<h3 class="project-card__title">
-								jquery
-								<span class="arrow">↗</span>
-							</h3>
-							<p class="project-card__desc">
-								Fix XMLHTTPRequest into XMLHttpRequest in README.md
-							</p>
-							<div class="project-card__stack">
-								<span class="project-card__chip">jQuery</span>
-								<span class="project-card__chip">Docs</span>
-								<span class="project-card__chip">MarkDown</span>
-								<span class="project-card__chip">Open Source</span>
-							</div>
-						</div>
-					</a>
-
-					<a href="https://github.com/whatwg/html/pull/12769" target="_blank" rel="noopener noreferrer"
-						class="project-card" data-aos="fade-up">
-						<div class="project-card__thumb">
-							<img class="project-card__thumb-image" src="https://resources.whatwg.org/logo.svg"
-								alt="html project thumbnail" width="200" style="
-								height: auto;
-								object-fit: contain;
-        						object-position: center;
-        						position: absolute;
-        						top: 50%;
-        						left: 50%;
-        						transform: translate(-50%, -50%);" loading="lazy">
-							<div class="project-card__thumb-label"><!--[ contribution · add ]--></div>
-						</div>
-						<div class="project-card__body">
-							<div class="project-card__year">2026</div>
-							<h3 class="project-card__title">
-								whatwg/html
-								<span class="arrow">↗</span>
-							</h3>
-							<p class="project-card__desc">
-								Fix 'supicious' into 'suspicious' and fix 'even it' into 'even if'
-							</p>
-							<div class="project-card__stack">
-								<span class="project-card__chip">Docs</span>
-								<span class="project-card__chip">MarkDown</span>
-								<span class="project-card__chip">README</span>
-								<span class="project-card__chip">WHATWG</span>
-								<span class="project-card__chip">HTML Standard</span>
-								<span class="project-card__chip">Grammar</span>
-								<span class="project-card__chip">Open Source</span>
-							</div>
-						</div>
-					</a>
-
-					<a href="https://github.com/w3c/png/pull/580" target="_blank" rel="noopener noreferrer"
-						class="project-card" data-aos="fade-up">
-						<div class="project-card__thumb">
-							<img class="project-card__thumb-image"
-								src="https://avatars.githubusercontent.com/u/379216?s=400" alt="png project thumbnail"
-								width="200" style="height: auto;" loading="lazy">
-							<div class="project-card__thumb-label"><!--[ contribution · add ]--></div>
-						</div>
-						<div class="project-card__body">
-							<div class="project-card__year">2026</div>
-							<h3 class="project-card__title">
-								w3c/png
-								<span class="arrow">↗</span>
-							</h3>
-							<p class="project-card__desc">
-								Fix depnd, specificlly into depend, specifically
-							</p>
-							<div class="project-card__stack">
-								<span class="project-card__chip">w3</span>
-								<span class="project-card__chip">Docs</span>
-								<span class="project-card__chip">MarkDown</span>
-								<span class="project-card__chip">Open Source</span>
-							</div>
-						</div>
-					</a>
-				</div>
-			</div>
-		</section>
-
-		<!-- =========================================================
-       7. ACHIEVEMENTS
-       ========================================================= -->
-		<section class="now" id="achievements" data-screen-label="07 Achievements">
-			<div class="container">
-				<p class="section-eyebrow" data-aos="fade-up">07 / Achievements</p>
-				<h2 class="section-title" data-aos="fade-up" data-aos-delay="60">A few milestones.</h2>
-				<p class="section-lead" data-aos="fade-up" data-aos-delay="120">
-					Selected accomplishments, recognitions, and moments that helped shape my learning path.
-				</p>
+				<header class="sheet-head">
+					<p class="sheet-head__index" aria-hidden="true">07</p>
+					<p class="sheet-head__label eyebrow">요즘</p>
+					<h2 class="sheet-head__title" id="now-title" data-reveal="lines">요즘 하고 있는 일</h2>
+					<p class="sheet-head__lead" data-reveal>만들고 있는 프로그램과 공부하고 있는 것, 읽고 있는 책입니다.</p>
+				</header>
 
 				<div class="now__grid">
-					<!--
-                        <div class="now-card" data-aos="fade-up">
-                            <div class="now-card__media">
-                                <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=900&q=80" alt="Team collaboration and brainstorming at a hackathon" loading="lazy">
-                            </div>
-                            <div class="now-card__label">Award</div>
-                            <h3 class="now-card__title">Hackathon finalist</h3>
-                            <p class="now-card__sub">Short project title</p>
-                            <ul class="now-card__list">
-                                <li>Built a small tool under a tight deadline</li>
-                                <li>Focused on usability and clear workflow</li>
-                            </ul>
-                        </div>
-                    -->
+					<div class="now__block now__block--building">
+						<h3 class="eyebrow">만드는 중</h3>
+						<ol class="jobs">
+							<li class="job" style="--progress: 0.98" data-job data-reveal>
+								<div class="job__info">
+									<h4 class="job__title">Archiver</h4>
+									<p class="job__text">Python 표준 라이브러리만으로 파일과 폴더를 압축하고 해제하는 프로그램입니다. 빠르고 가볍게 쓸 수 있도록
+										만들고 있습니다.</p>
+									<p class="job__links"><span class="tag">Python</span><a class="text-link"
+											href="https://github.com/minirang/archiver" target="_blank"
+											rel="noopener noreferrer">GitHub<span aria-hidden="true">↗</span><span
+												class="sr-only">(새 창)</span></a></p>
+								</div>
+								<div class="gauge" role="progressbar" aria-valuemin="0" aria-valuemax="100"
+									aria-valuenow="98" aria-label="Archiver 진행률">
+									<span class="gauge__value" data-gauge-value>98</span><span
+										class="gauge__unit">%</span>
+									<span class="gauge__scale" aria-hidden="true"><span
+											class="gauge__fill"></span></span>
+								</div>
+							</li>
+							<li class="job" style="--progress: 0.95" data-job data-reveal>
+								<div class="job__info">
+									<h4 class="job__title">pipclaw</h4>
+									<p class="job__text">Claude Code를 OpenClaw처럼 작은 창으로 쓸 수 있게 해 주는 데스크톱 프로그램입니다.</p>
+									<p class="job__links"><span class="tag">Rust</span><a class="text-link"
+											href="https://github.com/minirang/pipclaw" target="_blank"
+											rel="noopener noreferrer">GitHub<span aria-hidden="true">↗</span><span
+												class="sr-only">(새 창)</span></a></p>
+								</div>
+								<div class="gauge" role="progressbar" aria-valuemin="0" aria-valuemax="100"
+									aria-valuenow="95" aria-label="pipclaw 진행률">
+									<span class="gauge__value" data-gauge-value>95</span><span
+										class="gauge__unit">%</span>
+									<span class="gauge__scale" aria-hidden="true"><span
+											class="gauge__fill"></span></span>
+								</div>
+							</li>
+						</ol>
+					</div>
 
-					<div class="now-card" data-aos="fade-up" data-aos-delay="100">
-						<div class="now-card__media">
-							<img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=900&q=80"
-								alt="Team collaboration and brainstorming at a hackathon" loading="lazy">
+					<div class="now__block now__block--learning" data-reveal>
+						<h3 class="eyebrow">공부하는 중</h3>
+						<p class="now__title">Vite, TypeScript, Python</p>
+						<p class="now__text">Fetch와 API를 활용한 학교 정보 웹 앱을 준비하면서, 여러 언어로 동적인 페이지를 만들고 API 연동과 데이터 제공 방식을
+							공부하고 있습니다.</p>
+					</div>
+
+					<div class="now__block now__block--reading shelf" data-shelf>
+						<h3 class="eyebrow" id="shelf-label">읽는 중</h3>
+						<div class="shelf__body">
+							<div class="shelf__spines" role="tablist" aria-labelledby="shelf-label" data-shelf-tabs>
+								<button class="spine" type="button" role="tab" id="book-tab-1" aria-controls="book-1"
+									aria-selected="true" style="--spine: #15130f; --spine-ink: #f4f3ef">
+									<span class="spine__title">코딩책과 함께 보는 소프트웨어 개념 사전</span>
+									<span class="spine__status">읽는 중</span>
+								</button>
+								<button class="spine" type="button" role="tab" id="book-tab-2" aria-controls="book-2"
+									aria-selected="false" tabindex="-1" style="--spine: #eaa53c; --spine-ink: #15130f">
+									<span class="spine__title" lang="en">You Don't Know JS Yet</span>
+									<span class="spine__status">다음 책</span>
+								</button>
+								<button class="spine" type="button" role="tab" id="book-tab-3" aria-controls="book-3"
+									aria-selected="false" tabindex="-1" style="--spine: #74e8b8; --spine-ink: #15130f">
+									<span class="spine__title">코딩 자율학습 HTML+CSS+자바스크립트</span>
+									<span class="spine__status">참고서</span>
+								</button>
+							</div>
+							<div class="book" id="book-1" role="tabpanel" aria-labelledby="book-tab-1" tabindex="0">
+								<p class="book__status">읽는 중</p>
+								<h4 class="book__title">코딩책과 함께 보는 소프트웨어 개념 사전</h4>
+								<p class="book__author">김현정</p>
+								<p class="book__note">운영체제와 소프트웨어 실행 환경, 웹 아키텍처, 협업에 필요한 기초 CS 용어를 정리한 책입니다.</p>
+							</div>
+							<div class="book" id="book-2" role="tabpanel" aria-labelledby="book-tab-2" tabindex="0">
+								<p class="book__status">다음 책</p>
+								<h4 class="book__title" lang="en">You Don't Know JS Yet</h4>
+								<p class="book__author">Kyle Simpson</p>
+								<p class="book__note">스코프와 클로저, 형 변환, 비동기 패턴까지 JavaScript가 실제로 어떻게 동작하는지 깊이 다룹니다.</p>
+							</div>
+							<div class="book" id="book-3" role="tabpanel" aria-labelledby="book-tab-3" tabindex="0">
+								<p class="book__status">참고서</p>
+								<h4 class="book__title">코딩 자율학습 HTML+CSS+자바스크립트</h4>
+								<p class="book__author">수코딩(김기수)</p>
+								<p class="book__note">시맨틱 마크업, Flexbox와 Grid 레이아웃, DOM 이벤트 처리를 다루는 입문서입니다.</p>
+							</div>
 						</div>
-						<div class="now-card__label">Recognition</div>
-						<h3 class="now-card__title">Open-source contributor</h3>
-						<p class="now-card__sub">Multiple helpful fixes and docs</p>
-						<ul class="now-card__list">
-							<li>Improved onboarding and contributor guidance</li>
-							<li>Helped fix small but meaningful issues</li>
-						</ul>
 					</div>
 
-					<div class="now-card" data-aos="fade-up" data-aos-delay="200">
-						<div class="now-card__media">
-							<img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=900&q=80"
-								alt="Personal projects and experiments" loading="lazy">
-						</div>
-						<div class="now-card__label">Milestone</div>
-						<h3 class="now-card__title">Built and shipped</h3>
-						<p class="now-card__sub">Personal tools and experiments</p>
-						<ul class="now-card__list">
-							<li>Turned ideas into working projects</li>
-							<li>Kept improving after feedback and testing</li>
-						</ul>
-					</div>
-				</div>
-			</div>
-		</section>
-
-		<!-- =========================================================
-       8. BOOKS I'M READING
-       ========================================================= -->
-		<section class="now" id="books" data-screen-label="08 Books">
-			<div class="container">
-				<p class="section-eyebrow" data-aos="fade-up">08 / Reading</p>
-				<h2 class="section-title" data-aos="fade-up" data-aos-delay="60">Books I’m reading.</h2>
-				<p class="section-lead" data-aos="fade-up" data-aos-delay="120">
-					Development books and references that help me think more clearly about systems, product, and code.
-				</p>
-
-				<div class="now__grid">
-					<div class="now-card" data-aos="fade-up">
-						<div class="now-card__media">
-							<img src="https://image.yes24.com/goods/76105167/XL"
-								alt="Stack of books and notes for deep reading" loading="lazy">
-						</div>
-						<div class="now-card__label">Currently reading</div>
-						<h3 class="now-card__title">코딩책과 함께 보는 소프트웨어 개념 사전</h3>
-						<p class="now-card__sub">김현정</p>
-						<ul class="now-card__list">
-							<li>Core OS concepts and software execution environments</li>
-							<li>High-level overview of web architecture and IT ecosystems</li>
-							<li>Fundamental CS terminology for effective team collaboration</li>
-						</ul>
-					</div>
-
-					<div class="now-card" data-aos="fade-up" data-aos-delay="100">
-						<div class="now-card__media">
-							<img src="https://image.yes24.com/goods/124396125/XL"
-								alt="Stack of books and notes for deep reading" loading="lazy">
-						</div>
-						<div class="now-card__label">Next up</div>
-						<h3 class="now-card__title">You Don't Know JS Yet</h3>
-						<p class="now-card__sub">Kyle Simpson</p>
-						<ul class="now-card__list">
-							<li>Deep dive into JavaScript engine mechanics: Scopes, Closures, and Hoisting</li>
-							<li>Type systems, explicit/implicit coercion, and value mutation</li>
-							<li>Asynchronous programming patterns and predictable code execution</li>
-						</ul>
-					</div>
-
-					<div class="now-card" data-aos="fade-up" data-aos-delay="200">
-						<div class="now-card__media">
-							<img src="https://gimg.gilbut.co.kr/book/BN003377/rn_view_BN003377.jpg"
-								alt="Stack of books and notes for deep reading" loading="lazy">
-						</div>
-						<div class="now-card__label">Reference</div>
-						<h3 class="now-card__title">코딩 자율학습 HTML+CSS+자바스크립트</h3>
-						<p class="now-card__sub">수코딩(김기수)</p>
-						<ul class="now-card__list">
-							<li>Semantic markup and web standards for accessibility</li>
-							<li>Modern layout systems using CSS Flexbox and Grid</li>
-							<li>Dynamic DOM manipulation and client-side event handling</li>
-						</ul>
-					</div>
-				</div>
-			</div>
-		</section>
-
-		<!-- =========================================================
-       9. NOW  (the dig-curated section: a snapshot of life)
-       ========================================================= -->
-		<section class="now" id="now" data-screen-label="09 Now">
-			<div class="container">
-				<p class="section-eyebrow" data-aos="fade-up">09 / Now</p>
-				<h2 class="section-title" data-aos="fade-up" data-aos-delay="60">A snapshot of right now.</h2>
-				<p class="section-lead" data-aos="fade-up" data-aos-delay="120">
-					A quick look into what I'm diving into right now — tracking my journey, learning new stacks, and
-					finding my rhythm as a developer.
-				</p>
-
-				<div class="now__grid">
-					<div class="now-card" data-aos="fade-up">
-						<div class="now-card__label">Learning</div>
-						<h3 class="now-card__title">Vite, TS &amp; Python Ecosystems</h3>
-						<p class="now-card__sub">Exploring full-stack tech and multi-language web dev</p>
-						<ul class="now-card__list">
-							<li>Going to Building a school info web app using Fetch and APIs</li>
-							<li>Experimenting with different languages to build dynamic pages</li>
-							<li>Deepening my understanding of API integration and data serving</li>
-						</ul>
-					</div>
-
-					<div class="now-card" data-aos="fade-up" data-aos-delay="100">
-						<div class="now-card__label">Listening</div>
-						<h3 class="now-card__title">On repeat this month</h3>
-						<p class="now-card__sub">Keeping my focus while coding and debugging</p>
-						<ul class="now-card__list">
-							<li>Classical piano music for deep focus</li>
-							<li>Mellow and calming pop playlists</li>
-							<li>Immersive lo-fi tracks on loop</li>
-						</ul>
-					</div>
-
-					<div class="now-card" data-aos="fade-up" data-aos-delay="200">
-						<div class="now-card__label">Thinking</div>
-						<blockquote class="now-card__quote">
-							"As a student, I often wonder about the future of developers in the AI era. But in the end,
-							actions speak louder than words."
-							<footer class="now-card__quote-author">— Linus Torvalds, "Talk is cheap. Show me the code."
-							</footer>
+					<figure class="now__block now__block--quote" data-reveal>
+						<blockquote class="quote">
+							<p>학생으로서 AI 시대 개발자의 미래를 자주 고민합니다. 그래도 결국 말보다 행동이 중요하다고 생각합니다.</p>
 						</blockquote>
-					</div>
+						<figcaption class="quote__cite"><span lang="en">“Talk is cheap. Show me the code.”</span> —
+							Linus Torvalds</figcaption>
+					</figure>
 				</div>
 			</div>
 		</section>
 
-		<!-- =========================================================
-       10. GITHUB STATS
-       ========================================================= -->
-		<section class="ghstats" id="github" data-screen-label="10 GitHub">
+		<section class="section theme-dark contact" id="contact" aria-labelledby="contact-title" data-section
+			data-theme="dark">
 			<div class="container">
-				<p class="section-eyebrow" data-aos="fade-up">10 / GitHub</p>
-				<h2 class="section-title" data-aos="fade-up" data-aos-delay="60">Activity, by the numbers.</h2>
-				<p class="section-lead" data-aos="fade-up" data-aos-delay="120">
-					A quick snapshot of my <code
-						style="font-family: &quot;JetBrains Mono&quot;, monospace; color: var(--accent)">GitHub activity</code>:
-					issues opened, pull requests authored, repositories contributed to, and total stars earned across
-					public projects.
-				</p>
-
-				<div class="ghstats__grid" data-gh-user="minirang">
-					<div class="ghstat-card" data-aos="fade-up">
-						<div class="ghstat-card__icon" aria-hidden="true">
-							<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
-								stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-								<circle cx="12" cy="12" r="9"></circle>
-								<circle cx="12" cy="12" r="2.5"></circle>
-							</svg>
-						</div>
-						<div class="ghstat-card__label">Issues</div>
-						<div class="ghstat-card__value" data-stat="issues">—</div>
-						<div class="ghstat-card__sub">opened by me, all time</div>
+				<header class="sheet-head">
+					<p class="sheet-head__index" aria-hidden="true">08</p>
+					<p class="sheet-head__label eyebrow">연락</p>
+				</header>
+				<div class="contact__grid">
+					<div class="contact__intro">
+						<h2 class="contact__title" id="contact-title" data-reveal="lines">좋은 것을<br />같이 만들어요.</h2>
+						<p class="contact__lead" data-reveal>프리랜스, 정규직, 주말 협업 모두 열려 있습니다. 보통 24시간 안에 답장합니다.</p>
 					</div>
 
-					<div class="ghstat-card" data-aos="fade-up" data-aos-delay="60">
-						<div class="ghstat-card__icon" aria-hidden="true">
-							<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
-								stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-								<circle cx="6" cy="6" r="2.5"></circle>
-								<circle cx="6" cy="18" r="2.5"></circle>
-								<circle cx="18" cy="18" r="2.5"></circle>
-								<path d="M6 8.5v7"></path>
-								<path d="M6 8.5c0 4 4 4 6 4h4"></path>
-							</svg>
-						</div>
-						<div class="ghstat-card__label">Pull Requests</div>
-						<div class="ghstat-card__value" data-stat="prs">—</div>
-						<div class="ghstat-card__sub">authored, all time</div>
-					</div>
-
-					<div class="ghstat-card" data-aos="fade-up" data-aos-delay="120">
-						<div class="ghstat-card__icon" aria-hidden="true">
-							<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
-								stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-								<path d="M12 3l2.7 5.5 6.1.9-4.4 4.3 1 6-5.4-2.8-5.4 2.8 1-6L3.2 9.4l6.1-.9z"></path>
-							</svg>
-						</div>
-						<div class="ghstat-card__label">Stars Earned</div>
-						<div class="ghstat-card__value" data-stat="stars">—</div>
-						<div class="ghstat-card__sub">across all repos</div>
-					</div>
-
-					<div class="ghstat-card" data-aos="fade-up" data-aos-delay="180">
-						<div class="ghstat-card__icon" aria-hidden="true">
-							<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
-								stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-								<path d="M4 5h7l2 2h7v12H4z"></path>
-								<path d="M4 9h16"></path>
-							</svg>
-						</div>
-						<div class="ghstat-card__label">Public Repos</div>
-						<div class="ghstat-card__value" data-stat="repos">—</div>
-						<div class="ghstat-card__sub">currently public</div>
-					</div>
+					<ul class="channels">
+						<li class="channel" data-reveal>
+							<span class="channel__key">이메일</span>
+							<a class="channel__value"
+								href="mailto:minseong130502@gmail.com">minseong130502@gmail.com</a>
+							<button class="button button--small button--line channel__action" type="button"
+								data-copy="minseong130502@gmail.com"><span data-copy-label>복사</span></button>
+						</li>
+						<li class="channel" data-reveal>
+							<span class="channel__key">GitHub</span>
+							<a class="channel__value" href="https://github.com/minirang" target="_blank"
+								rel="noopener noreferrer">
+								<img class="channel__avatar" src="https://github.com/minirang.png?size=96" alt=""
+									width="32" height="32" loading="lazy" decoding="async" />minirang<span
+									class="sr-only">(새 창)</span>
+							</a>
+							<span class="channel__arrow" aria-hidden="true">↗</span>
+						</li>
+						<li class="channel" data-reveal>
+							<span class="channel__key">npm</span>
+							<a class="channel__value" href="https://npmjs.com/~minirang" target="_blank"
+								rel="noopener noreferrer">~minirang<span class="sr-only">(새 창)</span></a>
+							<span class="channel__arrow" aria-hidden="true">↗</span>
+						</li>
+					</ul>
 				</div>
-
-				<p class="ghstats__note" data-aos="fade-up">
-					<span class="ghstats__dot"></span>
-					<span data-stat="status">loading from github.com/minirang…</span>
-				</p>
-
-				<!-- Friendly error/empty state (hidden by default, shown on API fail) -->
-				<div class="ghstats__empty" id="ghEmpty" style="display: none" data-aos="fade-up">
-					<div class="ghstats__empty-icon">
-						<svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-							<!-- Cute duck/octocat-style mascot -->
-							<circle cx="40" cy="32" r="22" fill="currentColor" opacity="0.12" />
-							<!-- body -->
-							<ellipse cx="40" cy="50" rx="18" ry="14" fill="currentColor" opacity="0.18" />
-							<!-- head -->
-							<circle cx="40" cy="30" r="16" fill="currentColor" opacity="0.3" />
-							<!-- eyes -->
-							<circle cx="34" cy="27" r="3" fill="currentColor" opacity="0.9" />
-							<circle cx="46" cy="27" r="3" fill="currentColor" opacity="0.9" />
-							<circle cx="35" cy="26" r="1" fill="white" opacity="0.8" />
-							<circle cx="47" cy="26" r="1" fill="white" opacity="0.8" />
-							<!-- beak -->
-							<path d="M37 34 Q40 37 43 34" stroke="currentColor" stroke-width="2.5"
-								stroke-linecap="round" opacity="0.7" />
-							<!-- ears/tentacles -->
-							<path d="M26 20 Q20 10 24 6 Q28 12 26 20Z" fill="currentColor" opacity="0.25" />
-							<path d="M54 20 Q60 10 56 6 Q52 12 54 20Z" fill="currentColor" opacity="0.25" />
-							<!-- arms -->
-							<path d="M24 48 Q16 54 18 62" stroke="currentColor" stroke-width="3" stroke-linecap="round"
-								opacity="0.3" />
-							<path d="M56 48 Q64 54 62 62" stroke="currentColor" stroke-width="3" stroke-linecap="round"
-								opacity="0.3" />
-						</svg>
-					</div>
-					<div>
-						<h4 id="ghEmptyTitle">GitHub API에 연결할 수 없어요</h4>
-						<p id="ghEmptyMsg">
-							rate limit이거나 네트워크 문제일 수 있어요. 잠시 뒤 다시 시도하거나 GitHub에서 직접
-							확인해보세요.
-						</p>
-					</div>
-					<a id="ghEmptyBtn" href="https://github.com/minirang" target="_blank" rel="noopener"
-						class="btn btn--ghost">
-						GitHub 프로필 보기
-						<span aria-hidden="true">↗</span>
-					</a>
-				</div>
-
-				<!-- Laptop carousel + mascot -->
-				<div class="gh-stage" data-aos="fade-up" data-aos-delay="120">
-					<!-- Laptop frame with project screenshots carousel -->
-					<div class="laptop" id="ghLaptop">
-						<div class="laptop__lid">
-							<div class="laptop__cam"></div>
-							<div class="laptop__screen">
-								<div class="carousel" id="ghCarousel">
-									<!-- Slides populated by JS from images/projects/ -->
-								</div>
-								<!-- Controls overlay -->
-								<div class="carousel__chrome">
-									<button class="carousel__btn" id="carouselPrev" aria-label="Previous">
-										<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"
-											stroke-linecap="round">
-											<path d="M8 2L4 6l4 4" />
-										</svg>
-									</button>
-									<div class="carousel__dots" id="carouselDots"></div>
-									<button class="carousel__btn" id="carouselPlayPause" aria-label="Pause/Play">
-										<svg id="carouselPauseIcon" viewBox="0 0 12 12" fill="currentColor">
-											<rect x="2" y="2" width="3" height="8" rx="1" />
-											<rect x="7" y="2" width="3" height="8" rx="1" />
-										</svg>
-										<svg id="carouselPlayIcon" viewBox="0 0 12 12" fill="currentColor"
-											style="display: none">
-											<path d="M3 2l7 4-7 4V2z" />
-										</svg>
-									</button>
-									<button class="carousel__btn" id="carouselNext" aria-label="Next">
-										<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"
-											stroke-linecap="round">
-											<path d="M4 2l4 4-4 4" />
-										</svg>
-									</button>
-								</div>
-							</div>
-						</div>
-						<div class="laptop__base"></div>
-					</div>
-				</div>
-			</div>
-		</section>
-
-		<!-- =========================================================
-       11. CONTACT
-       ========================================================= -->
-		<section class="contact" id="contact" data-screen-label="11 Contact">
-			<div class="container">
-				<div class="contact__panel" data-aos="fade-up">
-					<div>
-						<p class="section-eyebrow">11 / Contact</p>
-						<h2 class="contact__heading">
-							Let's build<br />
-							<em>something good.</em>
-						</h2>
-						<p class="contact__sub">
-							Open to freelance, full-time, and the occasional weekend collab. Replies usually within
-							24h.
-						</p>
-					</div>
-
-					<div class="contact__channels">
-						<a class="contact__github" href="https://github.com/minirang" target="_blank" rel="noopener"
-							data-gh-user="minirang">
-							<img class="contact__github-avatar" src="https://github.com/minirang.png?size=120"
-								alt="GitHub avatar" loading="lazy" width="56" height="56" />
-							<span class="contact__github-body">
-								<span class="contact__github-key">GITHUB</span>
-								<span class="contact__github-name">minirang</span>
-							</span>
-							<span class="contact__github-arrow" aria-hidden="true">↗</span>
-						</a>
-
-						<a class="contact__channel" href="mailto:minseong130502@gmail.com">
-							<span class="contact__channel-key">EMAIL</span>
-							<span class="contact__channel-val">minseong130502@gmail.com</span>
-							<span class="contact__channel-arrow" aria-hidden="true">↗</span>
-						</a>
-						<a class="contact__channel" href="https://npmjs.com/~minirang" target="_blank" rel="noopener">
-							<span class="contact__channel-key">npm</span>
-							<span class="contact__channel-val">minirang</span>
-							<span class="contact__channel-arrow" aria-hidden="true">↗</span>
-						</a>
-					</div>
-				</div>
+				<p class="sr-only" aria-live="polite" data-copy-status></p>
 			</div>
 		</section>
 	</main>
 
-	<!-- Motion toggle (pause/play all animations) -->
-	<button class="motion-toggle" id="motionToggle" aria-label="애니메이션 정지/재생">
-		<span class="motion-toggle__label" id="motionLabel">정지</span>
-		<svg id="motionPauseIcon" viewBox="0 0 16 16" fill="currentColor">
-			<rect x="3" y="2" width="4" height="12" rx="1.5" />
-			<rect x="9" y="2" width="4" height="12" rx="1.5" />
-		</svg>
-		<svg id="motionPlayIcon" viewBox="0 0 16 16" fill="currentColor" style="display: none">
-			<path d="M4 2.5l10 5.5-10 5.5V2.5z" />
-		</svg>
-	</button>
-
-	<footer class="site-footer">
-		<div class="container site-footer__inner">
-			<div class="site-footer__left">
-				<div class="site-footer__name">minirang</div>
-				<p>Building small, useful web experiences with clear logic and a polished feel.</p>
-			</div>
-
-			<div class="site-footer__details">
-				<a href="mailto:minseong130502@gmail.com">minseong130502@gmail.com</a>
-				<span>Seoul, KR</span>
-				<span>Available for new projects</span>
-			</div>
+	<footer class="site-footer theme-dark" data-theme="dark">
+		<div class="container site-footer__row">
+			<p class="site-footer__tagline">깔끔한 로직과 다듬어진 화면으로, 작지만 쓸모 있는 웹을 만듭니다.</p>
+			<a class="text-link site-footer__top" href="#about">맨 위로<span aria-hidden="true">↑</span></a>
 		</div>
-
+		<p class="site-footer__wordmark" aria-hidden="true" data-wordmark>minirang</p>
 		<div class="container site-footer__bottom">
-			<span>© 2026 minirang · all rights reserved</span>
-		</div>
-
-		<div class="container site-footer__bottom">
-			<span>Built with HTML, CSS, and JS</span>
+			<p>© 2026 minirang</p>
+			<p>HTML · CSS · TypeScript · Vite</p>
 		</div>
 	</footer>
-
-	<!-- AOS lib -->
-	<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
-	<script>
-		AOS.init({
-			easing: 'ease-out-cubic'
-		});
-	</script>
-	<!-- Lenis lib -->
-	<script src="https://unpkg.com/lenis@1.3.14/dist/lenis.min.js"></script>
-	<script>
-		const lenis = new Lenis()
-		function raf(time) {
-			lenis.raf(time)
-			requestAnimationFrame(raf)
-		}
-		requestAnimationFrame(raf)
-	</script>
-	<!-- Header (loads header.html + behavior + injects header.css) -->
-	<script src="./js/header.js" data-active="home"></script>
-
-	<!-- Page behavior (inlined) -->
-	<script type="module" src="./js/main.js"></script>
-	<script type="module" src="./js/typing.js"></script>
-	<script type="module" src="./js/journey.js"></script>
 </body>
 
 </html>

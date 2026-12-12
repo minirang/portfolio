@@ -1,0 +1,96 @@
+import { gsap } from "gsap";
+import type { Cleanup, MotionEnv } from "../lib/motion";
+
+const FIRST_YEAR = 2019;
+
+export function initJourney({ reduced }: MotionEnv): Cleanup {
+	const stage = document.querySelector<HTMLElement>("[data-journey]");
+	const track = stage?.querySelector<HTMLElement>("[data-journey-track]");
+	const ruler = stage?.querySelector<HTMLElement>(".journey__ruler");
+	const yearLabel = stage?.querySelector<HTMLElement>("[data-journey-year]");
+	if (!stage || !track || !ruler || !yearLabel) return () => {};
+
+	const milestones = gsap.utils.toArray<HTMLElement>(".milestone", track);
+	const offsets = milestones.map((item) => Number(item.style.getPropertyValue("--offset")) || 0);
+	const span = Math.max(...offsets);
+
+	const mm = gsap.matchMedia();
+
+	mm.add(
+		{
+			wide: "(min-width: 1024px) and (min-height: 620px)",
+			narrow: "(max-width: 1023px), (max-height: 619px)",
+		},
+		(context) => {
+			const { wide } = context.conditions as { wide: boolean };
+
+			if (!wide || reduced) {
+				if (!reduced) {
+					gsap.fromTo(
+						track,
+						{ "--journey-progress": 0 },
+						{
+							"--journey-progress": 1,
+							ease: "none",
+							scrollTrigger: { trigger: track, start: "top 75%", end: "bottom 60%", scrub: true },
+						},
+					);
+				}
+				return;
+			}
+
+			stage.classList.add("is-horizontal");
+			const distance = () => {
+				const first = milestones[0];
+				const last = milestones[milestones.length - 1];
+				return first && last ? last.offsetLeft - first.offsetLeft : 0;
+			};
+
+			let currentIndex = -1;
+			let shownYear = FIRST_YEAR;
+			const update = (progress: number) => {
+				const position = progress * span;
+				let index = 0;
+				offsets.forEach((offset, i) => {
+					if (offset <= position + 0.5) index = i;
+				});
+				if (index !== currentIndex) {
+					milestones.forEach((item, i) => item.classList.toggle("is-current", i === index));
+					currentIndex = index;
+				}
+				const year = FIRST_YEAR + Math.min(span, Math.round(position));
+				if (year !== shownYear) {
+					shownYear = year;
+					yearLabel.textContent = String(year);
+				}
+			};
+
+			update(0);
+			gsap.set(milestones, { autoAlpha: 1, y: 0 });
+
+			gsap.to([track, ruler], {
+				x: () => -distance(),
+				ease: "none",
+				scrollTrigger: {
+					trigger: stage,
+					start: "top top",
+					end: () => `+=${Math.round(distance() * 1.15)}`,
+					pin: true,
+					scrub: 0.6,
+					invalidateOnRefresh: true,
+					onToggle: (self) => document.documentElement.classList.toggle("is-journey-pinned", self.isActive),
+					onUpdate: (self) => update(self.progress),
+				},
+			});
+
+			return () => {
+				document.documentElement.classList.remove("is-journey-pinned");
+				stage.classList.remove("is-horizontal");
+				milestones.forEach((item) => item.classList.remove("is-current"));
+				yearLabel.textContent = String(FIRST_YEAR);
+			};
+		},
+	);
+
+	return () => mm.revert();
+}

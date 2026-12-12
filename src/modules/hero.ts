@@ -1,0 +1,285 @@
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { buildSvgGearTrain, calloutPoints, toDriverDelta } from "../lib/gears";
+import type { GearScene } from "../lib/gears3d";
+import type { Cleanup, MotionEnv } from "../lib/motion";
+
+const IDLE_SPEED = 5;
+const SCROLL_TURN = 220;
+/** Degrees per second of extra spin for each px/s of scroll velocity: the gears behave like a flywheel. */
+const FLYWHEEL = 0.12;
+
+function wrapDelta(delta: number): number {
+	return ((((delta + 180) % 360) + 360) % 360) - 180;
+}
+
+function supportsWebGL(): boolean {
+	try {
+		const canvas = document.createElement("canvas");
+		return Boolean(canvas.getContext("webgl2") ?? canvas.getContext("webgl"));
+	} catch {
+		return false;
+	}
+}
+
+export function initHero({ reduced }: MotionEnv): Cleanup {
+	const figure = document.querySelector<HTMLElement>("[data-gears]");
+	const stage = figure?.querySelector<HTMLElement>("[data-gears-stage]");
+	const svg = document.querySelector<SVGSVGElement>("[data-gears-svg]");
+	const hero = document.querySelector<HTMLElement>("#about");
+	if (!figure || !stage || !svg || !hero) return () => {};
+
+	const train = buildSvgGearTrain(svg);
+	const gears = train.gears;
+	const hint = figure.querySelector<HTMLElement>("[data-gears-hint]");
+	const controller = new AbortController();
+	const { signal } = controller;
+	const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+	const webgl = supportsWebGL();
+	let scene3d: GearScene | null = null;
+	let disposed = false;
+
+	if (hint && !finePointer) hint.textContent = "톱니를 옆으로 밀어 보세요";
+
+	const state = {
+		scroll: 0,
+		scrollProgress: 0,
+		drag: 0,
+		idle: 0,
+		velocity: 0,
+		boost: 0,
+		visible: true,
+		dragging: false,
+		tiltX: 0,
+		tiltY: 0,
+		targetX: 0,
+		targetY: 0,
+	};
+	let needsRender = true;
+
+	const render = () => {
+		const angle = state.scroll + state.drag + state.idle;
+		if (scene3d) {
+			scene3d.setAngle(angle);
+			scene3d.setTilt(state.tiltX, state.tiltY);
+			scene3d.setScroll(state.scrollProgress);
+			scene3d.render();
+		} else {
+			train.setAngle(angle);
+		}
+		needsRender = false;
+	};
+
+	const tick = (_time: number, deltaMs: number) => {
+		if (!state.visible) return;
+		const dt = Math.min(deltaMs, 64) / 1000;
+		if (!state.dragging) {
+			if (Math.abs(state.velocity) > 0.5) {
+				state.drag += state.velocity * dt;
+				state.velocity *= Math.pow(0.05, dt);
+				needsRender = true;
+			} else {
+				state.velocity = 0;
+			}
+			if (!reduced) {
+				state.idle += (IDLE_SPEED + state.boost) * dt;
+				state.boost *= Math.pow(0.08, dt);
+				needsRender = true;
+			}
+		}
+		if (!reduced) {
+			const ease = Math.min(1, dt * 4);
+			state.tiltX += (state.targetX - state.tiltX) * ease;
+			state.tiltY += (state.targetY - state.tiltY) * ease;
+		}
+		if (needsRender) render();
+	};
+
+	const pickGear = (event: PointerEvent): number => {
+		if (scene3d) return scene3d.pick(event.clientX, event.clientY);
+		const target = (event.target as Element).closest<SVGGElement>("[data-gear]");
+		return target ? Number(target.dataset.gear ?? -1) : -1;
+	};
+
+	const centreOf = (index: number) => {
+		if (scene3d) return scene3d.screenCenter(index);
+		const gear = gears[index];
+		const matrix = svg.getScreenCTM();
+		const point = new DOMPoint(gear?.cx ?? 0, gear?.cy ?? 0);
+		return matrix ? point.matrixTransform(matrix) : point;
+	};
+
+	const angleTo = (event: PointerEvent, index: number) => {
+		const centre = centreOf(index);
+		return (Math.atan2(event.clientY - centre.y, event.clientX - centre.x) * 180) / Math.PI;
+	};
+
+	let activeGear = 0;
+	let lastAngle = 0;
+	let lastTime = 0;
+
+	stage.addEventListener(
+		"pointerdown",
+		(event) => {
+			if (event.button !== 0) return;
+			const index = pickGear(event);
+			if (index < 0) return;
+			activeGear = index;
+			state.dragging = true;
+			state.velocity = 0;
+			lastAngle = angleTo(event, index);
+			lastTime = event.timeStamp;
+			stage.setPointerCapture(event.pointerId);
+			stage.classList.add("is-dragging");
+		},
+		{ signal },
+	);
+
+	stage.addEventListener(
+		"pointermove",
+		(event) => {
+			if (!state.dragging) {
+				if (scene3d && finePointer) stage.classList.toggle("is-grabbable", pickGear(event) >= 0);
+				return;
+			}
+			const angle = angleTo(event, activeGear);
+			const delta = toDriverDelta(gears, activeGear, wrapDelta(angle - lastAngle));
+			const elapsed = Math.max(event.timeStamp - lastTime, 1) / 1000;
+			state.drag += delta;
+			state.velocity = gsap.utils.clamp(-720, 720, delta / elapsed);
+			lastAngle = angle;
+			lastTime = event.timeStamp;
+			needsRender = true;
+		},
+		{ signal },
+	);
+
+	const endDrag = (event: PointerEvent) => {
+		if (!state.dragging) return;
+		state.dragging = false;
+		if (event.timeStamp - lastTime > 80) state.velocity = 0;
+		stage.classList.remove("is-dragging");
+		if (stage.hasPointerCapture(event.pointerId)) stage.releasePointerCapture(event.pointerId);
+	};
+	stage.addEventListener("pointerup", endDrag, { signal });
+	stage.addEventListener("pointercancel", endDrag, { signal });
+
+	if (!reduced && finePointer) {
+		hero.addEventListener(
+			"pointermove",
+			(event) => {
+				const rect = figure.getBoundingClientRect();
+				state.targetX = gsap.utils.clamp(-1, 1, ((event.clientX - rect.left) / rect.width) * 2 - 1);
+				state.targetY = gsap.utils.clamp(-1, 1, ((event.clientY - rect.top) / rect.height) * 2 - 1);
+				needsRender = true;
+			},
+			{ signal },
+		);
+	}
+
+	const ctx = gsap.context(() => {
+		ScrollTrigger.create({
+			trigger: hero,
+			start: "top top",
+			end: "bottom top",
+			onUpdate: (self) => {
+				if (reduced) return;
+				state.scroll = self.progress * SCROLL_TURN;
+				state.scrollProgress = self.progress;
+				state.boost = gsap.utils.clamp(-360, 360, self.getVelocity() * FLYWHEEL);
+				needsRender = true;
+			},
+		});
+
+		if (reduced) return;
+
+		const lines = gsap.utils.toArray<HTMLElement>("[data-hero-line]");
+		const intro = gsap.utils.toArray<HTMLElement>("[data-hero-intro]");
+		const underline = hero.querySelector(".hero__underline path");
+
+		// Set visibility outside the timeline so a revert restores the untouched inline styles.
+		gsap.set(lines, { autoAlpha: 1 });
+		const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
+		tl.from(lines, { yPercent: 115, duration: 1.3, stagger: 0.09 }, 0.1).fromTo(
+			intro,
+			{ autoAlpha: 0, y: 24 },
+			{ autoAlpha: 1, y: 0, duration: 1.1, stagger: 0.08 },
+			0.35,
+		);
+		if (underline) tl.from(underline, { strokeDashoffset: 1, duration: 1, ease: "power3.inOut" }, 0.9);
+		if (!webgl) {
+			tl.fromTo(
+				train.outlines,
+				{ strokeDashoffset: 1, strokeDasharray: 1 },
+				{ strokeDashoffset: 0, duration: 1.8, ease: "power2.inOut", stagger: 0.015, clearProps: "strokeDasharray,strokeDashoffset" },
+				0.2,
+			)
+				.from(train.outlines, { fillOpacity: 0, duration: 1.2, ease: "power2.out", clearProps: "fillOpacity" }, 1.2)
+				.from(train.annotations, { autoAlpha: 0, duration: 1, stagger: 0.2 }, 1.1);
+		}
+	}, hero);
+
+	const labels: HTMLElement[] = [];
+	if (webgl) {
+		figure.classList.add("is-loading-3d");
+		void import("../lib/gears3d")
+			.then(({ createGearScene }) => {
+				if (disposed) return;
+				gears.forEach((gear) => {
+					const label = document.createElement("span");
+					label.className = "gears3d__label";
+					label.setAttribute("aria-hidden", "true");
+					label.textContent = gear.spec.label;
+					label.dataset.side = calloutPoints(gear).dir < 0 ? "start" : "end";
+					labels.push(label);
+					stage.append(label);
+				});
+				scene3d = createGearScene(stage, labels);
+				figure.classList.add("is-3d");
+				const intro = { progress: reduced ? 1 : 0 };
+				scene3d.setIntro(intro.progress);
+				render();
+				if (!reduced) {
+					ctx.add(() => {
+						gsap.to(intro, {
+							progress: 1,
+							duration: 2,
+							delay: 0.15,
+							ease: "power2.out",
+							onUpdate: () => {
+								scene3d?.setIntro(intro.progress);
+								needsRender = true;
+							},
+						});
+					});
+				}
+			})
+			.catch(() => {
+				// Without a working WebGL context the flat drawing stays in place.
+				labels.forEach((label) => label.remove());
+				labels.length = 0;
+			})
+			.finally(() => figure.classList.remove("is-loading-3d"));
+	}
+
+	const visibility = new IntersectionObserver(([entry]) => {
+		state.visible = entry?.isIntersecting ?? true;
+	});
+	visibility.observe(figure);
+
+	gsap.ticker.add(tick);
+	render();
+
+	return () => {
+		disposed = true;
+		visibility.disconnect();
+		gsap.ticker.remove(tick);
+		controller.abort();
+		ctx.revert();
+		scene3d?.destroy();
+		labels.forEach((label) => label.remove());
+		figure.classList.remove("is-3d", "is-loading-3d");
+		train.destroy();
+		stage.classList.remove("is-dragging", "is-grabbable");
+	};
+}

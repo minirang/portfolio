@@ -1,0 +1,89 @@
+.container {
+	width: 100%;
+	max-width: var(--container);
+	margin-inline: auto;
+	padding-inline: var(--gutter);
+}
+
+.section {
+	position: relative;
+	padding-block: var(--section-pad);
+	background: var(--bg);
+	color: var(--fg);
+}
+
+.theme-dark {
+	background: var(--bg);
+	color: var(--fg);
+	color-scheme: dark;
+}
+
+.theme-dark ::selection {
+	background: var(--mint);
+	color: var(--choco);
+}
+
+/* Drawing-sheet header: index numeral, label rule, title and lead on an asymmetric grid. */
+.sheet-head {
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	column-gap: var(--gap);
+	row-gap: 20px;
+	align-items: end;
+	margin-bottom: clamp(56px, 7vw, 112px);
+}
+
+.sheet-head__index {
+	grid-column: 1 / span 2;
+	grid-row: 1 / span 2;
+	align-self: start;
+	font-family: var(--font-mono);
+	font-size: clamp(3rem, 2rem + 3.5vw, 6rem);
+	font-weight: 300;
+	line-height: 0.8;
+	letter-spacing: -0.06em;
+	color: transparent;
+	-webkit-text-stroke: 1px var(--line-strong);
+	user-select: none;
+}
+
+.sheet-head__label {
+	grid-column: 3 / -1;
+	padding-bottom: 14px;
+	border-bottom: 1px solid var(--line-strong);
+}
+
+.sheet-head__title {
+	grid-column: 3 / span 6;
+	font-size: var(--fs-h2);
+	letter-spacing: -0.045em;
+	line-height: 1.1;
+}
+
+.sheet-head__lead {
+	grid-column: 9 / -1;
+	align-self: end;
+	color: var(--fg-2);
+	font-size: var(--fs-small);
+	line-height: 1.75;
+	max-width: 38ch;
+}
+
+@media (max-width: 960px) {
+	.sheet-head__index {
+		grid-column: 1 / -1;
+		grid-row: auto;
+		font-size: 3rem;
+	}
+
+	.sheet-head__label,
+	.sheet-head__title,
+	.sheet-head__lead {
+		grid-column: 1 / -1;
+	}
+
+	.sheet-head__lead {
+		max-width: 46ch;
+		font-size: var(--fs-body);
+	}
+}
