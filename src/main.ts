@@ -61,6 +61,11 @@ function mountMotion(reduced: boolean): void {
 }
 
 function boot(): void {
+	// The page is built once; the year in the footer follows the visitor's clock.
+	document.querySelectorAll("[data-year]").forEach((year) => {
+		year.textContent = String(new Date().getFullYear());
+	});
+
 	for (const init of [initHeader, initShelf, initContact, initGitHub]) {
 		try {
 			init();

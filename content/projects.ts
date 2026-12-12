@@ -2,7 +2,7 @@ import type { ProjectsContent } from "../site/types.ts";
 
 export const projects: ProjectsContent = {
 	title: "주요 프로젝트",
-	intro: "프로그래밍 언어 설계부터 실시간 협업 도구, 캔버스 그래픽까지 궁금했던 주제를 직접 만들어 보며 배웠습니다.",
+	intro: "프로그래밍 언어 설계부터 실시간 협업 도구, 데스크톱 프로그램, 캔버스 그래픽까지 궁금했던 주제를 직접 만들어 보며 배웠습니다.",
 	items: [
 		{
 			name: "CuffScript",
@@ -38,6 +38,17 @@ export const projects: ProjectsContent = {
 			imageAlt: "online-paintboard 화면: 여러 사용자가 함께 그린 로고 낙서가 있는 공유 캔버스",
 			site: "https://online-paintboard.onrender.com/",
 			repo: "https://github.com/minirang/online-paintboard",
+		},
+		{
+			name: "pipclaw",
+			year: 2026,
+			summary: "화면 구석의 작은 창에 한 줄만 입력하면 Claude Code가 PC를 보고 일을 처리해 주는 데스크톱 프로그램",
+			purpose: "Claude Desktop을 열지 않고도 일을 맡기고 진행 상황과 결과를 바로 볼 수 있도록, 항상 위에 떠 있는 입력창 하나로 만들었습니다.",
+			feature: "실행 파일 하나가 창, 도구 호출을 검사하는 보안 훅, 화면 제어 MCP 서버 역할을 함께 하며 위험한 동작은 막거나 승인을 받습니다.",
+			tags: ["Rust", "egui", "MCP", "Claude Code"],
+			image: "pipclaw.png",
+			imageAlt: "pipclaw 화면: 화면 구석에 떠 있는 작은 입력창",
+			repo: "https://github.com/minirang/pipclaw",
 		},
 		{
 			name: "Night View",

@@ -7,7 +7,7 @@ export const activity: ActivityContent = {
 
 export const now: NowContent = {
 	title: "요즘 하고 있는 일",
-	intro: "작은 데스크톱 도구를 마무리하면서, 풀스택 프로젝트에 필요한 기반을 공부하고 있습니다.",
+	intro: "작은 도구들을 마무리하면서, 풀스택 프로젝트에 필요한 기반을 공부하고 있습니다.",
 	building: [
 		{
 			name: "Archiver",
@@ -17,11 +17,11 @@ export const now: NowContent = {
 			repo: "https://github.com/minirang/archiver",
 		},
 		{
-			name: "pipclaw",
-			text: "Claude Code를 OpenClaw처럼 작은 창으로 쓸 수 있게 해 주는 데스크톱 프로그램입니다.",
-			progress: 95,
-			language: "Rust",
-			repo: "https://github.com/minirang/pipclaw",
+			name: "github-settings-exporter",
+			text: "GitHub 저장소의 설정 페이지를 차례로 열어 현재 설정값을 TXT와 JSON으로 정리해 주는 Chrome 확장 프로그램입니다.",
+			progress: 90,
+			language: "JavaScript",
+			repo: "https://github.com/minirang/github-settings-exporter",
 		},
 	],
 	learning: {

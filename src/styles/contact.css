@@ -133,6 +133,10 @@
 	color: var(--fg);
 }
 
+.site-footer__copy {
+	font-family: var(--font-sans);
+}
+
 .site-footer__bottom {
 	display: flex;
 	flex-wrap: wrap;

@@ -85,7 +85,8 @@ export interface Project {
 	image: string;
 	/** What the screenshot shows, for screen readers. */
 	imageAlt: string;
-	site: string;
+	/** Live site. Leave out for programs you download; at least one of site and repo is needed. */
+	site?: string;
 	repo?: string;
 }
 

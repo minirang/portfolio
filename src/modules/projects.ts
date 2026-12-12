@@ -13,7 +13,7 @@ function buildViewer(projects: HTMLElement[]) {
 		<div class="viewer__wrap">
 			<div class="viewer__frame">
 				<div class="viewer__scan"></div>
-				<span class="viewer__label">사이트 열기 ↗</span>
+				<span class="viewer__label" data-viewer-label></span>
 			</div>
 			<span class="viewer__crop viewer__crop--tl"></span>
 			<span class="viewer__crop viewer__crop--tr"></span>
@@ -68,6 +68,7 @@ export function initProjects({ reduced }: MotionEnv): Cleanup {
 		const { viewer, frame, scan, slides } = buildViewer(projects);
 		const indexLabel = viewer.querySelector<HTMLElement>("[data-viewer-index]");
 		const titleLabel = viewer.querySelector<HTMLElement>("[data-viewer-title]");
+		const openLabel = viewer.querySelector<HTMLElement>("[data-viewer-label]");
 		const total = viewer.querySelector<HTMLElement>("[data-viewer-total]");
 		if (total) total.textContent = String(projects.length).padStart(2, "0");
 		layout.prepend(viewer);
@@ -102,6 +103,7 @@ export function initProjects({ reduced }: MotionEnv): Cleanup {
 			projects.forEach((project, i) => project.classList.toggle("is-current", i === index));
 			if (indexLabel) indexLabel.textContent = String(index + 1).padStart(2, "0");
 			if (titleLabel) titleLabel.textContent = projects[index]?.querySelector("[data-project-title]")?.textContent ?? "";
+			if (openLabel) openLabel.textContent = projects[index]?.querySelector<HTMLElement>("[data-open-label]")?.dataset.openLabel ?? "";
 			if (!next) return;
 
 			gsap.killTweensOf([...slides, scan]);

@@ -1,4 +1,5 @@
 import { projects } from "../../content/projects.ts";
+import type { Project } from "../types.ts";
 import { external, html, pad } from "../html.ts";
 import { sheetHead } from "./chrome.ts";
 
@@ -10,6 +11,20 @@ export interface ImageInfo {
 }
 
 export type ImageResolver = (file: string) => ImageInfo;
+
+/** The first link is the main button and is also what the large preview opens. */
+function links(project: Project) {
+	const all = [
+		project.site ? { href: project.site, label: "사이트 열기" } : null,
+		project.repo ? { href: project.repo, label: "GitHub" } : null,
+	].filter((link) => link !== null);
+	if (all.length === 0) throw new Error(`content/projects.ts: "${project.name}"에 site나 repo 중 하나는 있어야 합니다.`);
+	return all.map(({ href, label }, i) =>
+		i === 0
+			? html`<a class="button button--line" href="${href}" target="_blank" rel="noopener noreferrer" data-open-label="${label} ↗">${external(label)}</a>`
+			: html`<a class="text-link" href="${href}" target="_blank" rel="noopener noreferrer">${external(label)}</a>`,
+	);
+}
 
 export function projectsSection(image: ImageResolver) {
 	const items = projects.items.map((project, index) => {
@@ -27,10 +42,7 @@ export function projectsSection(image: ImageResolver) {
 			<div><dt>특징</dt><dd>${project.feature}</dd></div>
 		</dl>
 		<ul class="tags" aria-label="사용 기술">${project.tags.map((tag) => html`<li class="tag">${tag}</li>`)}</ul>
-		<p class="project__links">
-			<a class="button button--line" href="${project.site}" target="_blank" rel="noopener noreferrer">${external("사이트 열기")}</a>
-			${project.repo ? html`<a class="text-link" href="${project.repo}" target="_blank" rel="noopener noreferrer">${external("GitHub")}</a>` : ""}
-		</p>
+		<p class="project__links">${links(project)}</p>
 	</div>
 </li>`;
 	});
