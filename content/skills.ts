@@ -2,7 +2,6 @@ import type { SkillsContent } from "../site/types.ts";
 
 export const skills: SkillsContent = {
 	title: "자주 쓰는 기술",
-	description: "직접 써 본 기술을 함께 쓰거나 이어서 배운 순서대로 이어 두었습니다.",
 	groups: {
 		web: "웹",
 		tool: "도구와 자동화",
@@ -31,5 +30,4 @@ export const skills: SkillsContent = {
 			"python     powershell",
 		],
 	},
-	legend: "막대는 스스로 평가한 숙련도입니다.",
 };

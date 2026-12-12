@@ -238,31 +238,8 @@
 	}
 }
 
-.schematic__legend {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 12px 32px;
-	margin-top: 40px;
-	padding-top: 16px;
-	border-top: 1px solid var(--line);
-	font-family: var(--font-mono);
-	font-size: var(--fs-mono);
-	color: var(--fg-3);
-}
 
-.schematic__legend span {
-	display: inline-flex;
-	align-items: center;
-	gap: 10px;
-}
 
-.legend-swatch {
-	display: inline-block;
-	width: 24px;
-	height: 6px;
-	background: var(--mint);
-	mask: repeating-linear-gradient(90deg, #000 0 4px, transparent 4px 6px);
-}
 
 @media (max-width: 860px) {
 	.schematic {

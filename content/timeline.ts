@@ -2,7 +2,6 @@ import type { TimelineContent } from "../site/types.ts";
 
 export const timeline: TimelineContent = {
 	title: "지금까지의 과정",
-	description: "웹사이트가 어떻게 만들어지는지 궁금했던 때부터 지금까지입니다.",
 	items: [
 		{
 			year: 2019,

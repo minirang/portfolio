@@ -25,6 +25,15 @@
 	letter-spacing: -0.06em;
 }
 
+.contact__title {
+	perspective: 700px;
+}
+
+.headline__char {
+	display: inline-block;
+	backface-visibility: hidden;
+}
+
 .contact__lead {
 	max-width: 30em;
 	margin-top: 32px;

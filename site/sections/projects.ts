@@ -37,7 +37,7 @@ export function projectsSection(image: ImageResolver) {
 
 	return html`<section class="section projects" id="projects" aria-labelledby="projects-title" data-section>
 	<div class="container">
-		${sheetHead("projects", "프로젝트", projects.title, projects.description)}
+		${sheetHead("projects", "프로젝트", projects.title)}
 		<div class="projects__layout" data-projects><ol class="projects__list">${items}</ol></div>
 	</div>
 </section>`;

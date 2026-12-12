@@ -47,7 +47,6 @@ export interface Skill {
 
 export interface SkillsContent {
 	title: string;
-	description: string;
 	/** Group key → label shown on the dashed box. */
 	groups: Record<string, string>;
 	items: Skill[];
@@ -56,7 +55,6 @@ export interface SkillsContent {
 	 * `desktop` is used above 860px, `mobile` below.
 	 */
 	layout: { desktop: string[]; mobile: string[] };
-	legend: string;
 }
 
 export interface Milestone {
@@ -67,7 +65,6 @@ export interface Milestone {
 
 export interface TimelineContent {
 	title: string;
-	description: string;
 	items: Milestone[];
 }
 
@@ -90,7 +87,6 @@ export interface Project {
 
 export interface ProjectsContent {
 	title: string;
-	description: string;
 	items: Project[];
 }
 
@@ -113,7 +109,6 @@ export interface Contribution {
 
 export interface OpenSourceContent {
 	title: string;
-	description: string;
 	items: Contribution[];
 }
 
@@ -129,7 +124,6 @@ export interface Book {
 
 export interface NowContent {
 	title: string;
-	description: string;
 	building: Array<{ name: string; text: string; progress: number; language: string; repo: string }>;
 	learning: { title: string; text: string };
 	reading: Book[];
@@ -138,5 +132,4 @@ export interface NowContent {
 
 export interface ActivityContent {
 	title: string;
-	description: string;
 }

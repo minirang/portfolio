@@ -45,7 +45,7 @@ export function nowSection() {
 
 	return html`<section class="section now" id="now" aria-labelledby="now-title" data-section>
 	<div class="container">
-		${sheetHead("now", "요즘", now.title, now.description)}
+		${sheetHead("now", "요즘", now.title)}
 		<div class="now__grid">
 			<div class="now__block now__block--building">
 				<h3 class="eyebrow">만드는 중</h3>

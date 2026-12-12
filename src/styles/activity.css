@@ -114,11 +114,6 @@
 	margin-top: clamp(48px, 6vw, 80px);
 }
 
-.langs__note {
-	margin-left: 6px;
-	color: var(--ink-3);
-	letter-spacing: 0;
-}
 
 .langs__bar {
 	display: flex;

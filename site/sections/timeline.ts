@@ -9,7 +9,7 @@ export function timelineSection() {
 	const years = Array.from({ length: last - first + 1 }, (_, i) => first + i);
 
 	return html`<section class="section timeline" id="timeline" aria-labelledby="timeline-title" data-section>
-	<div class="container">${sheetHead("timeline", "타임라인", timeline.title, timeline.description)}</div>
+	<div class="container">${sheetHead("timeline", "타임라인", timeline.title)}</div>
 	<div class="journey__stage" data-journey>
 		<div class="journey__counter" aria-hidden="true"><span class="journey__counter-year" data-journey-year>${first}</span></div>
 		<div class="journey__viewport">

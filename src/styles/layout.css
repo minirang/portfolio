@@ -54,20 +54,12 @@
 }
 
 .sheet-head__title {
-	grid-column: 3 / span 6;
+	grid-column: 3 / -1;
 	font-size: var(--fs-h2);
 	letter-spacing: -0.045em;
 	line-height: 1.1;
 }
 
-.sheet-head__lead {
-	grid-column: 9 / -1;
-	align-self: end;
-	color: var(--fg-2);
-	font-size: var(--fs-small);
-	line-height: 1.75;
-	max-width: 38ch;
-}
 
 @media (max-width: 960px) {
 	.sheet-head__index {
@@ -77,13 +69,7 @@
 	}
 
 	.sheet-head__label,
-	.sheet-head__title,
-	.sheet-head__lead {
+	.sheet-head__title {
 		grid-column: 1 / -1;
-	}
-
-	.sheet-head__lead {
-		max-width: 46ch;
-		font-size: var(--fs-body);
 	}
 }

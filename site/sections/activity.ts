@@ -13,7 +13,7 @@ const STATS = [
 export function activitySection() {
 	return html`<section class="section activity" id="activity" aria-labelledby="activity-title" data-section>
 	<div class="container">
-		${sheetHead("activity", "활동", activity.title, activity.description)}
+		${sheetHead("activity", "활동", activity.title)}
 		<div class="gh" data-github data-user="${profile.contact.github}" aria-busy="true">
 			<dl class="gh__stats">
 				${STATS.map(
@@ -21,7 +21,7 @@ export function activitySection() {
 				)}
 			</dl>
 			<div class="langs" data-gh-langs hidden>
-				<p class="eyebrow">주로 쓰는 언어 <span class="langs__note">직접 만든 저장소의 주 언어 기준</span></p>
+				<p class="eyebrow">주로 쓰는 언어</p>
 				<div class="langs__bar" data-gh-lang-bar></div>
 			</div>
 			<div class="gh__foot">

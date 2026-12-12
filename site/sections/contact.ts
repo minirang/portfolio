@@ -13,7 +13,7 @@ export function contactSection() {
 		</header>
 		<div class="contact__grid">
 			<div class="contact__intro">
-				<h2 class="contact__title" id="contact-title" data-reveal="lines">${contact.title.map((line, i) => (i === 0 ? line : html`<br />${line}`))}</h2>
+				<h2 class="contact__title" id="contact-title" data-headline>${contact.title.map((line, i) => (i === 0 ? line : html`<br />${line}`))}</h2>
 				<p class="contact__lead" data-reveal>${contact.text}</p>
 			</div>
 			<ul class="channels">

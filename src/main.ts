@@ -6,6 +6,7 @@ import type { Cleanup, MotionEnv } from "./lib/motion";
 import { initContact } from "./modules/contact";
 import { initGitHub } from "./modules/github";
 import { initHeader } from "./modules/header";
+import { initHeadline } from "./modules/headline";
 import { initHero } from "./modules/hero";
 import { initJourney } from "./modules/journey";
 import { initMagnetic } from "./modules/magnetic";
@@ -35,6 +36,7 @@ const motionModules: Array<(env: MotionEnv) => Cleanup> = [
 	initMagnetic,
 	initWordmark,
 	initScenes,
+	initHeadline,
 	initReveal,
 ];
 

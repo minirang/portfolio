@@ -2,7 +2,6 @@ import type { OpenSourceContent } from "../site/types.ts";
 
 export const openSource: OpenSourceContent = {
 	title: "오픈소스 기여",
-	description: "기여한 오픈소스 프로젝트의 Pull Request와 실제로 바뀐 부분입니다.",
 	items: [
 		{
 			repo: "firstcontributions/first-contributions",

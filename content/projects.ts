@@ -2,7 +2,6 @@ import type { ProjectsContent } from "../site/types.ts";
 
 export const projects: ProjectsContent = {
 	title: "주요 프로젝트",
-	description: "직접 만들고 배포한 프로젝트입니다.",
 	items: [
 		{
 			name: "CuffScript",
