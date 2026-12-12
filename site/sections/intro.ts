@@ -35,7 +35,6 @@ export function hero() {
 			</div>
 		</div>
 	</div>
-	<a class="hero__scroll" href="#skills"><span class="hero__scroll-line" aria-hidden="true"></span><span class="sr-only">다음 섹션으로</span></a>
 </section>
 
 <div class="marquee-shell">

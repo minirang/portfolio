@@ -60,37 +60,6 @@
 	color: var(--ink-3);
 }
 
-.gh__dot {
-	width: 8px;
-	height: 8px;
-	border-radius: 50%;
-	background: var(--amber);
-	flex: none;
-}
-
-.gh__status[data-gh-state="loading"] .gh__dot {
-	animation: blink 1s steps(2, jump-none) infinite;
-}
-
-.gh__status[data-gh-state="live"] .gh__dot {
-	background: var(--mint-strong);
-}
-
-.gh__status[data-gh-state="cached"] .gh__dot {
-	background: transparent;
-	border: 1.5px solid var(--mint-ink);
-}
-
-.gh__status[data-gh-state="error"] .gh__dot {
-	background: #c2410c;
-}
-
-@keyframes blink {
-	50% {
-		opacity: 0.2;
-	}
-}
-
 .gh__notice {
 	display: grid;
 	gap: 6px;

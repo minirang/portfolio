@@ -25,7 +25,7 @@ export function activitySection() {
 				<div class="langs__bar" data-gh-lang-bar></div>
 			</div>
 			<div class="gh__foot">
-				<p class="gh__status" data-gh-state="loading" role="status"><span class="gh__dot" aria-hidden="true"></span><span data-gh-status>GitHub에서 불러오는 중…</span></p>
+				<p class="gh__status" data-gh-state="loading" role="status"><span data-gh-status>GitHub에서 불러오는 중…</span></p>
 				<a class="button button--small button--line" href="https://github.com/${profile.contact.github}" target="_blank" rel="noopener noreferrer">${external("GitHub 프로필")}</a>
 			</div>
 			<div class="gh__notice" data-gh-notice hidden>
