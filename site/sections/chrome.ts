@@ -84,6 +84,7 @@ export function footer() {
 	<p class="site-footer__wordmark" aria-hidden="true" data-wordmark>${profile.name}</p>
 	<div class="container site-footer__bottom">
 		<p><span class="site-footer__copy">©</span> <span data-year>${new Date().getFullYear()}</span> ${profile.name}</p>
+		<p lang="en">Built with TypeScript &amp; Vite</p>
 	</div>
 </footer>`;
 }

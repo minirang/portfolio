@@ -12,7 +12,7 @@ export const timeline: TimelineContent = {
 		{
 			year: 2022,
 			title: "웹 개발을 알게 되다",
-			text: "Chrome 개발자 도구로 웹사이트의 구조를 들여다보다가 웹 개발에 빠졌습니다. 이때 HTML, CSS, JavaScript를 배우기 시작했고 웹 개발자가 되기로 마음먹었습니다.",
+			text: "Chrome 개발자 도구로 웹사이트의 구조를 들여다보다가 웹 개발에 빠졌습니다. 이때 HTML, CSS, JavaScript를 배우기 시작했고 개발자가 되기로 마음먹었습니다.",
 		},
 		{
 			year: 2023,

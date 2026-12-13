@@ -33,15 +33,21 @@ export function initMarquee({ reduced }: MotionEnv): Cleanup {
 
 		const fill = () => {
 			track.querySelectorAll("[data-marquee-clone]").forEach((clone) => clone.remove());
-			groupWidth = group.getBoundingClientRect().width;
-			const copies = groupWidth > 0 ? Math.ceil((band.clientWidth * 2) / groupWidth) : 0;
+			// offsetWidth ignores the band's own scale and rotation, which would make each loop a few pixels off.
+			const width = group.offsetWidth;
+			const copies = width > 0 ? Math.ceil((band.clientWidth * 2) / width) + 1 : 0;
 			for (let i = 0; i < copies; i++) {
 				const clone = group.cloneNode(true) as HTMLElement;
 				clone.setAttribute("data-marquee-clone", "");
 				track.append(clone);
 			}
+			// One loop is the distance from a group to its copy, gap included, so the seam lands exactly in place.
+			const first = track.querySelector<HTMLElement>("[data-marquee-clone]");
+			groupWidth = first ? first.offsetLeft - group.offsetLeft : width;
+			x = gsap.utils.wrap(-groupWidth, 0, x);
 		};
 		fill();
+		void document.fonts.ready.then(fill);
 
 		const render = () => {
 			track.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0)`;
