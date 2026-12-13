@@ -74,10 +74,10 @@ export function initPortal({ reduced }: MotionEnv): Cleanup {
 				scrollTrigger: {
 					trigger: portal,
 					start: "top top",
-					end: "+=140%",
+					end: "+=240%",
 					pin: true,
 					anticipatePin: 1,
-					scrub: 0.8,
+					scrub: 1,
 					invalidateOnRefresh: true,
 					onUpdate: (self) => covered(self.progress),
 					onLeave: () => covered(1),
