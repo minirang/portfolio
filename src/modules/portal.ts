@@ -5,9 +5,12 @@ import type { Cleanup, MotionEnv } from "../lib/motion";
 
 /** How far the stage is magnified by the time the screen is covered. */
 const ZOOM = 3.4;
-/** Degrees the driving gear turns while the portal rises into view and while it is held. */
+/** Degrees the driving gear turns while the portal rises into view, and how far it coasts once held. */
 const TURN_IN = 160;
-const TURN_HELD = 620;
+const TURN_HELD = 120;
+/** Share of the held part over which the train coasts to a stop. */
+const COAST = 0.55;
+const coast = gsap.parseEase("power2.out");
 
 export function initPortal({ reduced }: MotionEnv): Cleanup {
 	const portal = document.querySelector<HTMLElement>("[data-portal]");
@@ -46,8 +49,8 @@ export function initPortal({ reduced }: MotionEnv): Cleanup {
 	let held = 0;
 	let angle = Number.NaN;
 	const turn = () => {
-		// The train stops once the mint disc takes over; redrawing the magnified SVG there is wasted work.
-		const next = entered * TURN_IN + Math.min(held, 0.5) * TURN_HELD;
+		// The train keeps the speed it came in with, then coasts to a stop as the mint disc takes over.
+		const next = entered * TURN_IN + coast(Math.min(held / COAST, 1)) * TURN_HELD;
 		if (Math.abs(next - angle) < 0.2) return;
 		angle = next;
 		train.setAngle(next);
@@ -100,15 +103,15 @@ export function initPortal({ reduced }: MotionEnv): Cleanup {
 					y: () => stage.offsetHeight / 2 - hub().y,
 					scale: ZOOM,
 					ease: "power2.inOut",
-					duration: 0.72,
+					duration: 0.8,
 				},
 				0,
 			)
 			// The focus narrows to the mint gear: construction lines go first, then the rest of the train fades into the paper.
 			.to(train.annotations, { autoAlpha: 0, duration: 0.1 }, 0.36)
 			.to(svg.querySelectorAll(".gear:not(.gear--mint)"), { autoAlpha: 0, ease: "power1.in", duration: 0.2 }, 0.46)
-			.fromTo(ring, { scale: boreScale }, { scale: 1, ease: "power3.in", duration: 0.5 }, 0.4)
-			.fromTo(disc, { scale: boreScale }, { scale: 1, ease: "power3.in", duration: 0.5 }, 0.5);
+			.fromTo(ring, { scale: boreScale }, { scale: 1, ease: "power2.inOut", duration: 0.5 }, 0.44)
+			.fromTo(disc, { scale: boreScale }, { scale: 1, ease: "power2.inOut", duration: 0.48 }, 0.52);
 	});
 
 	return () => {

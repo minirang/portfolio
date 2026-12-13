@@ -15,7 +15,7 @@ export const skills: SkillsContent = {
 		{ id: "node", name: "Node.js", icon: "Node.svg", note: "1년 · 공부 중", level: 45, group: "web", links: ["automation"] },
 		{ id: "automation", name: "자동화", note: "반복 작업을 스크립트로", group: "tool" },
 		{ id: "python", name: "Python", icon: "Python.svg", note: "2년 · 매주 사용", level: 93, group: "tool", links: ["automation", "cpp"] },
-		{ id: "cpp", name: "C++", icon: "CPP.svg", note: "3개월 · 공부 중", level: 30, group: "tool" },
+		{ id: "cpp", name: "C++", icon: "CPP.svg", note: "3개월 · 공부 중", level: 20, group: "tool" },
 		{ id: "powershell", name: "PowerShell", icon: "PowerShell.svg", note: "6개월 · 공부 중", level: 45, group: "tool", links: ["automation"] },
 	],
 	layout: {
