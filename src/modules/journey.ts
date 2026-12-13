@@ -31,7 +31,7 @@ export function initJourney({ reduced }: MotionEnv): Cleanup {
 						{
 							"--journey-progress": 1,
 							ease: "none",
-							scrollTrigger: { trigger: track, start: "top 75%", end: "bottom 60%", scrub: true },
+							scrollTrigger: { trigger: track, start: "top 75%", end: "bottom 60%", scrub: 0.3 },
 						},
 					);
 				}
@@ -75,6 +75,8 @@ export function initJourney({ reduced }: MotionEnv): Cleanup {
 					start: "top top",
 					end: () => `+=${Math.round(distance() * 1.15)}`,
 					pin: true,
+					// Pins a frame early on fast flicks so the stage does not visibly jump into place.
+					anticipatePin: 1,
 					scrub: 0.6,
 					invalidateOnRefresh: true,
 					onToggle: (self) => document.documentElement.classList.toggle("is-journey-pinned", self.isActive),

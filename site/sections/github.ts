@@ -17,18 +17,20 @@ export function githubPanel() {
 					([key, label]) => html`<div class="readout"><dt class="readout__label">${label}</dt><dd class="readout__value" data-stat="${key}">—</dd></div>`,
 				)}
 			</dl>
-			<div class="langs" data-gh-langs hidden>
-				<p class="eyebrow">주로 쓰는 언어</p>
-				<div class="langs__bar" data-gh-lang-bar></div>
+			<div class="gh__slot">
+				<div class="langs" data-gh-langs hidden>
+					<p class="eyebrow">주로 쓰는 언어</p>
+					<div class="langs__bar" data-gh-lang-bar></div>
+				</div>
+				<div class="gh__notice" data-gh-notice hidden>
+					<p class="gh__notice-title" data-gh-notice-title></p>
+					<p class="gh__notice-text" data-gh-notice-text></p>
+					<button class="button button--small button--line" type="button" data-gh-retry hidden>다시 불러오기</button>
+				</div>
 			</div>
 			<div class="gh__foot">
 				<p class="gh__status" data-gh-state="loading" role="status"><span data-gh-status>GitHub에서 불러오는 중…</span></p>
 				<a class="button button--small button--line" href="https://github.com/${profile.contact.github}" target="_blank" rel="noopener noreferrer">${external("GitHub 프로필")}</a>
-			</div>
-			<div class="gh__notice" data-gh-notice hidden>
-				<p class="gh__notice-title" data-gh-notice-title></p>
-				<p class="gh__notice-text" data-gh-notice-text></p>
-				<button class="button button--small button--line" type="button" data-gh-retry hidden>다시 불러오기</button>
 			</div>
 		</div>`;
 }

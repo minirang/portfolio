@@ -88,7 +88,7 @@ export function initProjects({ reduced }: MotionEnv): Cleanup {
 					y: 0,
 					scale: 1,
 					ease: "none",
-					scrollTrigger: { trigger: layout, start: "top 90%", end: "top 20%", scrub: true },
+					scrollTrigger: { trigger: layout, start: "top 90%", end: "top 20%", scrub: 0.3 },
 				},
 			);
 		}

@@ -165,3 +165,24 @@
 .gh__title {
 	margin-bottom: 20px;
 }
+
+/* The language bar and the notice share one slot whose space is kept from the start,
+   so nothing below moves when the data (or an error) arrives late. */
+.gh__slot {
+	display: grid;
+	margin-top: clamp(48px, 6vw, 80px);
+}
+
+.gh__slot > * {
+	grid-area: 1 / 1;
+	margin-top: 0;
+}
+
+.gh__slot > .langs[hidden] {
+	display: block !important;
+	visibility: hidden;
+}
+
+.gh__slot > .gh__notice {
+	align-self: start;
+}

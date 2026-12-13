@@ -18,22 +18,21 @@ export function initScenes({ reduced }: MotionEnv): Cleanup {
 				{
 					"--open": 1,
 					ease: "none",
-					scrollTrigger: { trigger: section, start: "top bottom", end: "top 25%", scrub: true },
+					scrollTrigger: { trigger: section, start: "top bottom", end: "top 25%", scrub: 0.3 },
 				},
 			);
 		});
 
 		const hero = document.querySelector<HTMLElement>("#about");
 		if (hero) {
-			const exit = { trigger: hero, start: "top top", end: "bottom top", scrub: true };
-			gsap.to(".hero__copy", { yPercent: -12, ease: "none", scrollTrigger: exit });
+			const exit = { trigger: hero, start: "top top", end: "bottom top", scrub: 0.3 };
 			gsap.to(".hero__drawing", { yPercent: 14, scale: 0.94, ease: "none", scrollTrigger: exit });
 		}
 	});
 
 	mm.add("(min-width: 0px)", () => {
 		// Leaving the hero, the headline turns back into a draft: the ink drains out of the letters until only their
-		// outlines remain, then each line slides back up into its mask, the reverse of how it came in.
+		// outlines remain, then the outlines fade where they stand.
 		const hero = document.querySelector<HTMLElement>("#about");
 		const title = hero?.querySelector<HTMLElement>(".hero__title");
 		if (hero && title) {
@@ -43,10 +42,10 @@ export function initScenes({ reduced }: MotionEnv): Cleanup {
 				.fromTo(title, { "--outline": "0px" }, { "--outline": "1.2px", ease: "none", duration: 0.15, immediateRender: false }, 0)
 				.to(inks, { color: "rgb(0 0 0 / 0)", ease: "power1.in", duration: 0.4 }, 0.05)
 				.fromTo(
-					title.querySelectorAll("[data-hero-line]"),
-					{ yPercent: 0 },
-					{ yPercent: -115, ease: "power3.in", duration: 0.5, stagger: 0.08, immediateRender: false },
-					0.42,
+					title.querySelectorAll(".hero__line"),
+					{ opacity: 1 },
+					{ opacity: 0, ease: "power1.in", duration: 0.45, stagger: 0.06, immediateRender: false },
+					0.45,
 				)
 				.fromTo(
 					hero.querySelectorAll(".hero__underline path"),
@@ -79,7 +78,7 @@ export function initScenes({ reduced }: MotionEnv): Cleanup {
 				{
 					yPercent: -30,
 					ease: "none",
-					scrollTrigger: { trigger: index.parentElement, start: "top bottom", end: "bottom top", scrub: true },
+					scrollTrigger: { trigger: index.parentElement, start: "top bottom", end: "bottom top", scrub: 0.3 },
 				},
 			);
 		});
@@ -92,7 +91,7 @@ export function initScenes({ reduced }: MotionEnv): Cleanup {
 				{
 					yPercent: 0,
 					ease: "none",
-					scrollTrigger: { trigger: wordmark.parentElement, start: "top bottom", end: "bottom bottom", scrub: true },
+					scrollTrigger: { trigger: wordmark.parentElement, start: "top bottom", end: "bottom bottom", scrub: 0.3 },
 				},
 			);
 		}

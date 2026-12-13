@@ -76,6 +76,7 @@ export function initPortal({ reduced }: MotionEnv): Cleanup {
 					start: "top top",
 					end: "+=140%",
 					pin: true,
+					anticipatePin: 1,
 					scrub: 0.8,
 					invalidateOnRefresh: true,
 					onUpdate: (self) => covered(self.progress),
