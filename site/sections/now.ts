@@ -57,7 +57,7 @@ export function nowSection() {
 				<p class="now__text">${now.learning.text}</p>
 			</div>
 			<div class="now__block now__block--reading shelf" data-shelf>
-				<h3 class="eyebrow" id="shelf-label">읽는 중</h3>
+				<h3 class="eyebrow" id="shelf-label">읽는 책</h3>
 				<div class="shelf__body">
 					<div class="shelf__spines" role="tablist" aria-labelledby="shelf-label">${spines}</div>
 					${panels}

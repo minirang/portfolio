@@ -8,7 +8,7 @@ import { setLenis } from "../lib/scroll";
 export function initSmoothScroll({ reduced }: MotionEnv): Cleanup {
 	if (reduced || !window.matchMedia("(pointer: fine)").matches) return () => {};
 
-	const lenis = new Lenis({ lerp: 0.085, smoothWheel: true });
+	const lenis = new Lenis({ lerp: 0.075, wheelMultiplier: 0.9, smoothWheel: true });
 	setLenis(lenis);
 	lenis.on("scroll", () => ScrollTrigger.update());
 

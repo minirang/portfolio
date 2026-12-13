@@ -67,6 +67,8 @@ export function initHero({ reduced }: MotionEnv): Cleanup {
 		boost: 0,
 		visible: true,
 		dragging: false,
+		/** The dark disc covers the hero: nothing to draw. */
+		covered: false,
 		tiltX: 0,
 		tiltY: 0,
 		targetX: 0,
@@ -88,7 +90,7 @@ export function initHero({ reduced }: MotionEnv): Cleanup {
 	};
 
 	const tick = (_time: number, deltaMs: number) => {
-		if (!state.visible) return;
+		if (!state.visible || state.covered) return;
 		const dt = Math.min(deltaMs, 64) / 1000;
 		if (!state.dragging) {
 			if (Math.abs(state.velocity) > 0.5) {
@@ -195,19 +197,6 @@ export function initHero({ reduced }: MotionEnv): Cleanup {
 	}
 
 	const ctx = gsap.context(() => {
-		ScrollTrigger.create({
-			trigger: hero,
-			start: "top top",
-			end: "bottom top",
-			onUpdate: (self) => {
-				if (reduced) return;
-				state.scroll = self.progress * SCROLL_TURN;
-				state.scrollProgress = self.progress;
-				state.boost = gsap.utils.clamp(-360, 360, self.getVelocity() * FLYWHEEL);
-				needsRender = true;
-			},
-		});
-
 		if (reduced) return;
 
 		const lines = gsap.utils.toArray<HTMLElement>("[data-hero-line]");
@@ -233,6 +222,103 @@ export function initHero({ reduced }: MotionEnv): Cleanup {
 				.from(train.outlines, { fillOpacity: 0, duration: 1.2, ease: "power2.out", clearProps: "fillOpacity" }, 1.2)
 			.from(train.annotations, { autoAlpha: 0, duration: 1, stagger: 0.2 }, 1.1);
 	}, hero);
+
+	const exit = reduced ? null : gsap.matchMedia();
+	const spin = (progress: number, velocity: number, turn: number, depth: number) => {
+		state.scroll = progress * turn;
+		state.scrollProgress = progress * depth;
+		state.boost = gsap.utils.clamp(-360, 360, velocity * FLYWHEEL);
+		needsRender = true;
+	};
+
+	// Single column: the headline lines drift apart while the gears roll on with the scroll.
+	exit?.add("(max-width: 1099px)", () => {
+		const range = { trigger: hero, start: "top top", end: "bottom top", scrub: true, invalidateOnRefresh: true };
+		ScrollTrigger.create({ ...range, scrub: false, onUpdate: (self) => spin(self.progress, self.getVelocity(), SCROLL_TURN, 1) });
+		gsap.utils.toArray<HTMLElement>(".hero__line", hero).forEach((line, i) => {
+			gsap.to(line, { x: () => (i % 2 === 0 ? -1 : 1) * window.innerWidth * 0.18, ease: "power1.in", scrollTrigger: range });
+		});
+		gsap.to(".hero__drawing", { yPercent: 14, scale: 0.94, ease: "none", scrollTrigger: range });
+	});
+
+	// Two columns: the hero holds still while the camera dives into the mint gear and its hub opens onto the dark sheet below.
+	exit?.add("(min-width: 1100px)", () => {
+		const copy = hero.querySelector<HTMLElement>(".hero__copy");
+		const ring = hero.querySelector<HTMLElement>(".hero__ring");
+		const iris = hero.querySelector<HTMLElement>(".hero__iris");
+		const surface = hero.querySelector<HTMLElement>(".hero__surface");
+		const mint = Math.max(0, gears.findIndex((gear) => gear.spec.variant === "mint"));
+		if (!copy || !ring || !iris) return;
+
+		/** Layout offset of an element inside the hero; offsetLeft/Top ignore transforms, so this holds mid-animation. */
+		const offsetIn = (element: HTMLElement) => {
+			let x = 0;
+			let y = 0;
+			for (let node: HTMLElement | null = element; node && node !== hero; node = node.offsetParent as HTMLElement | null) {
+				x += node.offsetLeft;
+				y += node.offsetTop;
+			}
+			return { x, y };
+		};
+		/** Where the mint gear's hub sits in the hero's own coordinates, from the 3D model when it is shown. */
+		const hub = () => {
+			const point = centreOf(mint);
+			const box = figure.getBoundingClientRect();
+			const unscale = figure.offsetWidth / Math.max(box.width, 1);
+			const origin = offsetIn(figure);
+			return { x: origin.x + (point.x - box.left) * unscale, y: origin.y + (point.y - box.top) * unscale };
+		};
+		const centre = () => ({ x: hero.clientWidth / 2, y: window.innerHeight / 2 });
+		const disc = { xPercent: -50, yPercent: -50, x: () => centre().x, y: () => centre().y };
+
+		const tl = gsap.timeline({
+			defaults: { ease: "none" },
+			scrollTrigger: {
+				trigger: hero,
+				start: "top top",
+				end: "+=140%",
+				pin: true,
+				scrub: 0.8,
+				invalidateOnRefresh: true,
+				onUpdate: (self) => {
+					spin(self.progress, self.getVelocity(), SCROLL_TURN * 2.6, 0.3);
+					state.covered = self.progress > 0.985;
+					hero.classList.toggle("is-covered", state.covered);
+					surface?.classList.toggle("is-on", self.progress > 0.9);
+				},
+			},
+		});
+		tl.to(
+			gsap.utils.toArray<HTMLElement>(".hero__line", hero),
+			{ x: (i: number) => (i % 2 === 0 ? -1 : 1) * hero.clientWidth * 0.32, ease: "power2.in", duration: 0.26, stagger: 0.02 },
+			0,
+		)
+			.to(copy, { autoAlpha: 0, duration: 0.16, ease: "power1.in" }, 0.08)
+			.to(
+				figure,
+				{
+					transformOrigin: () => {
+						const point = hub();
+						const box = offsetIn(figure);
+						return `${point.x - box.x}px ${point.y - box.y}px`;
+					},
+					x: () => centre().x - hub().x,
+					y: () => centre().y - hub().y,
+					scale: 2.8,
+					ease: "power2.inOut",
+					duration: 0.72,
+				},
+				0,
+			)
+			.fromTo(ring, { ...disc, scale: 0 }, { ...disc, scale: 1, ease: "power3.in", duration: 0.48 }, 0.42)
+			.fromTo(iris, { ...disc, scale: 0 }, { ...disc, scale: 1, ease: "power3.in", duration: 0.5 }, 0.5);
+
+		return () => {
+			state.covered = false;
+			hero.classList.remove("is-covered");
+			surface?.classList.remove("is-on");
+		};
+	});
 
 	const cancelIdle = use3D
 		? whenIdle(() => {
@@ -260,6 +346,8 @@ export function initHero({ reduced }: MotionEnv): Cleanup {
 										scene3d?.setIntro(intro.progress);
 										needsRender = true;
 									},
+									// The scroll transition aims at the 3D gear, which sits slightly apart from the flat drawing.
+									onComplete: () => ScrollTrigger.refresh(),
 								});
 							});
 						}
@@ -285,6 +373,7 @@ export function initHero({ reduced }: MotionEnv): Cleanup {
 		gsap.ticker.remove(tick);
 		controller.abort();
 		ctx.revert();
+		exit?.revert();
 		scene3d?.destroy();
 		figure.classList.remove("is-3d");
 		train.destroy();

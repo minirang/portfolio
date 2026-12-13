@@ -2,7 +2,7 @@ import type { SkillsContent } from "../site/types.ts";
 
 export const skills: SkillsContent = {
 	title: "자주 쓰는 기술",
-	intro: "웹 화면을 만드는 HTML, CSS, JavaScript를 가장 오래 써 왔고, 요즘은 TypeScript와 Node.js로 범위를 넓히고 있습니다. 반복되는 일은 Python과 PowerShell 스크립트로 자동화합니다.",
+	intro: "웹 화면을 만드는 HTML, CSS, JavaScript를 가장 오래 써 왔고, 요즘은 TypeScript와 Node.js까지 범위를 넓히는 중입니다. 반복되는 일은 Python과 PowerShell 스크립트로 자동화합니다.",
 	groups: {
 		web: "웹",
 		tool: "도구와 자동화",

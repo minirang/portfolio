@@ -289,7 +289,7 @@ export function initSkills({ reduced }: MotionEnv): Cleanup {
 
 		ScrollTrigger.create({
 			trigger: schematic,
-			start: "top 72%",
+			start: "top 62%",
 			once: true,
 			onEnter: () => tl.play(),
 		});

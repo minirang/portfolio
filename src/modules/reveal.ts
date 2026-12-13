@@ -28,10 +28,10 @@ export function initReveal({ reduced }: MotionEnv): Cleanup {
 					gsap.set(heading, { autoAlpha: 1 });
 					tween = gsap.from(self.lines, {
 						yPercent: 110,
-						duration: 1.2,
+						duration: 1.4,
 						ease: "expo.out",
-						stagger: 0.08,
-						scrollTrigger: { trigger: heading, start: "top 88%", once: true },
+						stagger: 0.1,
+						scrollTrigger: { trigger: heading, start: "top 84%", once: true },
 					});
 					if (progress > 0) tween.progress(1);
 				},
@@ -39,13 +39,13 @@ export function initReveal({ reduced }: MotionEnv): Cleanup {
 		});
 
 		ScrollTrigger.batch(blocks, {
-			start: "top 90%",
+			start: "top 84%",
 			once: true,
 			onEnter: (batch) =>
 				gsap.fromTo(
 					batch,
 					{ autoAlpha: 0, y: 28 },
-					{ autoAlpha: 1, y: 0, duration: 1, ease: "power3.out", stagger: 0.08, overwrite: true },
+					{ autoAlpha: 1, y: 0, duration: 1.3, ease: "power3.out", stagger: 0.12, overwrite: true },
 				),
 		});
 	});

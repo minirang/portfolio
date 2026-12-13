@@ -1,7 +1,7 @@
 import { gsap } from "gsap";
 import type { Cleanup, MotionEnv } from "../lib/motion";
 
-const CYCLE_SECONDS = 3.8;
+const CYCLE_SECONDS = 4.6;
 
 /** One change at a time on a large stage: it cycles through the PRs, and hovering or focusing a PR shows it right away. */
 export function initOpenSource({ reduced }: MotionEnv): Cleanup {

@@ -218,6 +218,49 @@
 	display: none;
 }
 
+/* Leaving the hero: a mint ring and a dark disc open out of the mint gear's hub. Moved only by transform. */
+.hero__ring,
+.hero__iris {
+	position: absolute;
+	top: 0;
+	left: 0;
+	z-index: 4;
+	width: 150vmax;
+	height: 150vmax;
+	border-radius: 50%;
+	transform: scale(0);
+	pointer-events: none;
+}
+
+.hero__ring {
+	background: var(--mint);
+}
+
+.hero__iris {
+	background: var(--choco);
+}
+
+/* Fully covered: a flat dark sheet, so the scaled drawing and the large discs stop costing anything. */
+.hero.is-covered {
+	background: var(--choco);
+}
+
+.hero.is-covered > :not(.hero__surface) {
+	visibility: hidden;
+}
+
+/* Tells the header it sits over a dark surface once the disc has covered the hero. */
+.hero__surface {
+	display: none;
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+
+.hero__surface.is-on {
+	display: block;
+}
+
 @media (max-width: 1099px) {
 	.hero__grid {
 		min-height: 0;

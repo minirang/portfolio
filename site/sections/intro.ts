@@ -35,6 +35,9 @@ export function hero() {
 			</div>
 		</div>
 	</div>
+	<span class="hero__ring" aria-hidden="true"></span>
+	<span class="hero__iris" aria-hidden="true"></span>
+	<span class="hero__surface" aria-hidden="true" data-theme="dark"></span>
 </section>
 
 <div class="marquee-shell">

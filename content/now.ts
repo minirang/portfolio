@@ -26,7 +26,7 @@ export const now: NowContent = {
 	],
 	learning: {
 		title: "Vite, TypeScript, Python",
-		text: "Fetch와 API를 활용한 학교 정보 웹 앱을 준비하면서, 여러 언어로 동적인 페이지를 만들고 API 연동과 데이터 제공 방식을 공부하고 있습니다.",
+		text: "Fetch와 API로 학교 정보를 보여 주는 웹 앱을 준비하고 있습니다. 동적인 페이지를 만들면서 API를 연동하고 데이터를 제공하는 방식을 공부하는 중입니다.",
 	},
 	reading: [
 		{
@@ -50,7 +50,7 @@ export const now: NowContent = {
 		},
 	],
 	quote: {
-		text: "학생으로서 AI 시대 개발자의 미래를 자주 고민합니다. 그래도 결국 말보다 행동이 중요하다고 생각합니다.",
+		text: "AI 시대에 개발자로 산다는 게 어떤 의미인지 자주 고민합니다. 그래도 결국 중요한 건 말보다 직접 만들어 보는 일이라고 생각합니다.",
 		source: "“Talk is cheap. Show me the code.” — Linus Torvalds",
 		sourceLang: "en",
 	},

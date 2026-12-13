@@ -18,12 +18,12 @@ export function initWorkbench({ reduced }: MotionEnv): Cleanup {
 
 			ScrollTrigger.create({
 				trigger: job,
-				start: "top 82%",
+				start: "top 75%",
 				once: true,
 				onEnter: () => {
 					gsap.to(counter, {
 						shown: target,
-						duration: 1.6,
+						duration: 2.4,
 						ease: "power3.out",
 						onUpdate: () => {
 							gauge.style.setProperty("--shown", counter.shown.toFixed(4));

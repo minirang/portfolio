@@ -138,6 +138,21 @@ export function initGitHub(): Cleanup {
 	const controller = new AbortController();
 	let rendered = false;
 
+	// Numbers count up once the section is actually on screen, not when the data happens to arrive.
+	let seenObserver: IntersectionObserver | undefined;
+	const seen = new Promise<void>((resolve) => {
+		seenObserver = new IntersectionObserver(
+			(entries) => {
+				if (!entries.some((entry) => entry.isIntersecting)) return;
+				seenObserver?.disconnect();
+				resolve();
+			},
+			{ rootMargin: "0px 0px -30% 0px" },
+		);
+		seenObserver.observe(root);
+	});
+	controller.signal.addEventListener("abort", () => seenObserver?.disconnect());
+
 	const setState = (state: State, message: string) => {
 		statusRow?.setAttribute("data-gh-state", state);
 		if (status) status.textContent = message;
@@ -164,14 +179,17 @@ export function initGitHub(): Cleanup {
 			return;
 		}
 		const counter = { value: 0 };
-		gsap.to(counter, {
-			value,
-			duration: 1.4,
-			ease: "power3.out",
-			onUpdate: () => {
-				target.textContent = numberFormat.format(Math.round(counter.value));
-			},
-		});
+		target.textContent = "0";
+		void seen.then(() =>
+			gsap.to(counter, {
+				value,
+				duration: 2.2,
+				ease: "power3.out",
+				onUpdate: () => {
+					target.textContent = numberFormat.format(Math.round(counter.value));
+				},
+			}),
+		);
 	};
 
 	const renderLanguages = (languages: Language[]) => {
@@ -196,7 +214,8 @@ export function initGitHub(): Cleanup {
 		langBar.replaceChildren(...segments);
 		langs.hidden = false;
 		if (!rendered && !prefersReducedMotion()) {
-			gsap.from(segments, { scaleX: 0, transformOrigin: "left center", duration: 1.2, ease: "expo.out", stagger: 0.08 });
+			gsap.set(segments, { scaleX: 0, transformOrigin: "left center" });
+			void seen.then(() => gsap.to(segments, { scaleX: 1, duration: 1.6, ease: "expo.out", stagger: 0.12, delay: 0.3 }));
 		}
 	};
 
