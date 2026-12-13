@@ -4,10 +4,10 @@ import { sheetHead } from "./chrome.ts";
 
 /** Spine colours, used in order and repeated for longer shelves: [background, text]. */
 const SPINES = [
-	["#15130f", "#f4f3ef"],
+	["#131614", "#f0f2ef"],
 	["#eaa53c", "#15130f"],
 	["#74e8b8", "#15130f"],
-	["#fbfaf7", "#15130f"],
+	["#f9faf8", "#131614"],
 ] as const;
 
 export function nowSection() {

@@ -30,8 +30,8 @@ import type { GearLayout } from "./gears";
 
 const DEPTH = 18;
 const INK = 0x15130f;
-const PAPER = 0xf3f0e8;
-const PAPER_SIDE = 0xdcd6ca;
+const PAPER = 0xf1f3f0;
+const PAPER_SIDE = 0xd3d9d3;
 const MINT = 0x74e8b8;
 const MINT_SIDE = 0x4cc896;
 
@@ -62,7 +62,7 @@ function hatchTexture(): CanvasTexture {
 	canvas.height = size;
 	const ctx = canvas.getContext("2d");
 	if (ctx) {
-		ctx.fillStyle = "#f3f0e8";
+		ctx.fillStyle = "#f1f3f0";
 		ctx.fillRect(0, 0, size, size);
 		ctx.strokeStyle = "rgba(21, 19, 15, 0.55)";
 		ctx.lineWidth = 3;

@@ -1,7 +1,7 @@
 import { gsap } from "gsap";
 import type { Cleanup, MotionEnv } from "../lib/motion";
 
-/** Page-level scroll choreography: dark sections open up from a card, the headline breaks apart and the band swings level. */
+/** Page-level scroll choreography: dark sections open up from a card, the headline folds away and the band swings level. */
 export function initScenes({ reduced }: MotionEnv): Cleanup {
 	if (reduced) return () => {};
 
@@ -32,16 +32,21 @@ export function initScenes({ reduced }: MotionEnv): Cleanup {
 	});
 
 	mm.add("(min-width: 0px)", () => {
-		// The headline breaks apart as the hero leaves: alternate lines slide out to opposite sides.
+		// The headline folds away like drafting sheets flipped over a binder, line by line, and the underline is erased.
 		const hero = document.querySelector<HTMLElement>("#about");
 		if (hero) {
-			gsap.utils.toArray<HTMLElement>(".hero__line").forEach((line, i) => {
-				gsap.to(line, {
-					x: () => (i % 2 === 0 ? -1 : 1) * window.innerWidth * 0.18,
-					ease: "power1.in",
-					scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true, invalidateOnRefresh: true },
-				});
-			});
+			const lines = gsap.utils.toArray<HTMLElement>(".hero__line", hero);
+			const range = { trigger: hero, start: "top top", end: "45% top", scrub: 0.5 };
+			gsap
+				.timeline({ defaults: { ease: "power2.in" }, scrollTrigger: range })
+				.to(lines, { rotationX: 82, yPercent: -18, opacity: 0, transformOrigin: "50% 0%", transformPerspective: 700, duration: 0.6, stagger: 0.14 }, 0)
+				.fromTo(
+					hero.querySelectorAll(".hero__underline path"),
+					{ strokeDashoffset: 0 },
+					// Not rendered up front, so the intro can still draw the underline in.
+					{ strokeDashoffset: -1, ease: "power1.inOut", duration: 0.35, immediateRender: false },
+					0,
+				);
 		}
 
 		// The band comes in steeply tilted and oversized, then swings level as it crosses the screen.

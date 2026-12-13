@@ -155,7 +155,7 @@ export function buildSvgGearTrain(svg: SVGSVGElement): SvgGearTrain {
 		{ id: "gear-hatch", patternUnits: "userSpaceOnUse", width: 7, height: 7, patternTransform: "rotate(45)" },
 		defs,
 	);
-	el("rect", { width: 7, height: 7, fill: "#fbfaf7" }, pattern);
+	el("rect", { width: 7, height: 7, fill: "#f9faf8" }, pattern);
 	el("line", { x1: 0, y1: 0, x2: 0, y2: 7, stroke: "#15130f", "stroke-width": 1, opacity: 0.5 }, pattern);
 
 	const gearLayer = el("g", { class: "gears__bodies" }, svg);

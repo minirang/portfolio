@@ -1,12 +1,12 @@
 :root {
-	--paper: #f4f3ef;
-	--paper-raised: #fbfaf7;
-	--paper-sunken: #eae8e1;
-	--ink: #15130f;
-	--ink-2: #48443d;
-	--ink-3: #6b675f;
-	--rule: rgb(21 19 15 / 0.12);
-	--rule-strong: rgb(21 19 15 / 0.26);
+	--paper: #f0f2ef;
+	--paper-raised: #f9faf8;
+	--paper-sunken: #e3e7e2;
+	--ink: #131614;
+	--ink-2: #434944;
+	--ink-3: #646c66;
+	--rule: rgb(19 22 20 / 0.12);
+	--rule-strong: rgb(19 22 20 / 0.26);
 
 	--choco: #16110e;
 	--choco-raised: #201914;
