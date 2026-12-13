@@ -111,7 +111,7 @@ async function fetchSnapshot(user: string, signal: AbortSignal): Promise<Snapsho
 
 const numberFormat = new Intl.NumberFormat("ko-KR");
 const relativeFormat = new Intl.RelativeTimeFormat("ko", { numeric: "auto" });
-const timeFormat = new Intl.DateTimeFormat("ko-KR", { hour: "2-digit", minute: "2-digit" });
+const timeFormat = new Intl.DateTimeFormat("ko-KR", { hour: "numeric", minute: "2-digit" });
 
 function relativeTime(timestamp: number): string {
 	const diff = timestamp - Date.now();
@@ -238,7 +238,7 @@ export function initGitHub(): Cleanup {
 		const cached = readJSON<Snapshot>(CACHE_KEY);
 		if (cached && Date.now() - cached.savedAt < FRESH_FOR) {
 			render(cached);
-			setState("cached", `GitHub API 데이터 · ${relativeTime(cached.savedAt)} 업데이트`);
+			setState("cached", `${relativeTime(cached.savedAt)} 불러온 GitHub 수치`);
 			return;
 		}
 
@@ -246,7 +246,7 @@ export function initGitHub(): Cleanup {
 		if (blockedUntil > Date.now()) {
 			if (cached) {
 				render(cached);
-				setState("cached", `마지막으로 불러온 데이터 · ${relativeTime(cached.savedAt)} 업데이트`);
+				setState("cached", `연결이 안 되어 ${relativeTime(cached.savedAt)} 불러온 수치를 보여 줍니다`);
 			} else {
 				setState("error", "GitHub API 요청 한도를 초과했습니다.");
 			}
@@ -268,7 +268,7 @@ export function initGitHub(): Cleanup {
 			const snapshot = await fetchSnapshot(user, signal);
 			writeJSON(CACHE_KEY, snapshot);
 			render(snapshot);
-			setState("live", `GitHub API 실시간 데이터 · ${timeFormat.format(snapshot.savedAt)} 기준`);
+			setState("live", `${timeFormat.format(snapshot.savedAt)}에 불러온 GitHub 수치`);
 			if (snapshot.issues === null || snapshot.prs === null) {
 				showNotice("일부 수치를 불러오지 못했습니다", "검색 API 한도 때문에 PR과 이슈 수가 비어 있을 수 있습니다. 잠시 후 다시 시도해 주세요.", true);
 			}
@@ -278,7 +278,7 @@ export function initGitHub(): Cleanup {
 
 			if (cached) {
 				render(cached);
-				setState("cached", `마지막으로 불러온 데이터 · ${relativeTime(cached.savedAt)} 업데이트`);
+				setState("cached", `연결이 안 되어 ${relativeTime(cached.savedAt)} 불러온 수치를 보여 줍니다`);
 			} else {
 				setState("error", "데이터를 불러오지 못했습니다.");
 			}

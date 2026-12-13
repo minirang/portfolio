@@ -38,8 +38,7 @@ export function projectsSection(image: ImageResolver) {
 		<h3 class="project__title" data-project-title>${project.name}</h3>
 		<p class="project__tagline">${project.summary}</p>
 		<dl class="spec">
-			<div><dt>목적</dt><dd>${project.purpose}</dd></div>
-			<div><dt>특징</dt><dd>${project.feature}</dd></div>
+			${project.highlights.map((item) => html`<div><dt>${item.label}</dt><dd>${item.text}</dd></div>`)}
 		</dl>
 		<ul class="tags" aria-label="사용 기술">${project.tags.map((tag) => html`<li class="tag">${tag}</li>`)}</ul>
 		<p class="project__links">${links(project)}</p>

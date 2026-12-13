@@ -1,5 +1,6 @@
 import { openSource } from "../../content/opensource.ts";
 import { diff, html } from "../html.ts";
+import { githubPanel } from "./github.ts";
 import { sheetHead } from "./chrome.ts";
 
 /** Long excerpts switch to a smaller size so they still fit on one or two lines. */
@@ -27,6 +28,7 @@ export function openSourceSection() {
 			<div class="fixes__stage" aria-hidden="true">${slides}</div>
 			<ul class="prs" aria-label="기여한 Pull Request">${pills}</ul>
 		</div>
+		${githubPanel()}
 	</div>
 </section>`;
 }

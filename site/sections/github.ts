@@ -1,7 +1,5 @@
-import { activity } from "../../content/now.ts";
 import { profile } from "../../content/profile.ts";
 import { external, html } from "../html.ts";
-import { sheetHead } from "./chrome.ts";
 
 const STATS = [
 	["repos", "공개 저장소"],
@@ -10,11 +8,10 @@ const STATS = [
 	["issues", "작성한 이슈"],
 ] as const;
 
-export function activitySection() {
-	return html`<section class="section activity" id="activity" aria-labelledby="activity-title" data-section>
-	<div class="container">
-		${sheetHead("activity", "활동", activity.title, activity.intro)}
-		<div class="gh" data-github data-user="${profile.contact.github}" aria-busy="true">
+/** Live GitHub numbers, shown under the open source contributions. */
+export function githubPanel() {
+	return html`<div class="gh" data-github data-user="${profile.contact.github}" aria-busy="true">
+			<h3 class="eyebrow gh__title">GitHub</h3>
 			<dl class="gh__stats">
 				${STATS.map(
 					([key, label]) => html`<div class="readout"><dt class="readout__label">${label}</dt><dd class="readout__value" data-stat="${key}">—</dd></div>`,
@@ -33,7 +30,5 @@ export function activitySection() {
 				<p class="gh__notice-text" data-gh-notice-text></p>
 				<button class="button button--small button--line" type="button" data-gh-retry hidden>다시 불러오기</button>
 			</div>
-		</div>
-	</div>
-</section>`;
+		</div>`;
 }

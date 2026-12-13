@@ -12,6 +12,7 @@ import { initJourney } from "./modules/journey";
 import { initMagnetic } from "./modules/magnetic";
 import { initMarquee } from "./modules/marquee";
 import { initOpenSource } from "./modules/opensource";
+import { initPortal } from "./modules/portal";
 import { initProjects } from "./modules/projects";
 import { initReveal } from "./modules/reveal";
 import { initScenes } from "./modules/scenes";
@@ -31,6 +32,7 @@ const motionModules: Array<(env: MotionEnv) => Cleanup> = [
 	initJourney,
 	initWorkbench,
 	initProjects,
+	initPortal,
 	initOpenSource,
 	initMarquee,
 	initMagnetic,

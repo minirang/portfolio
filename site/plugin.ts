@@ -6,12 +6,12 @@ import { profile } from "../content/profile.ts";
 import { projects } from "../content/projects.ts";
 import { html, toString } from "./html.ts";
 import type { Raw } from "./html.ts";
-import { activitySection } from "./sections/activity.ts";
 import { footer, header } from "./sections/chrome.ts";
 import { contactSection } from "./sections/contact.ts";
 import { hero } from "./sections/intro.ts";
 import { nowSection } from "./sections/now.ts";
 import { openSourceSection } from "./sections/opensource.ts";
+import { portal } from "./sections/portal.ts";
 import { projectsSection } from "./sections/projects.ts";
 import type { ImageInfo } from "./sections/projects.ts";
 import { skillsSection } from "./sections/skills.ts";
@@ -94,7 +94,7 @@ export function portfolio(): Plugin {
 		const parts: Record<string, Raw> = {
 			head: head(),
 			header: header(),
-			main: html`${hero()}${skillsSection()}${timelineSection()}${projectsSection((file) => images.get(file) ?? { src: "", width: 0, height: 0 })}${activitySection()}${openSourceSection()}${nowSection()}${contactSection()}`,
+			main: html`${hero()}${skillsSection()}${timelineSection()}${projectsSection((file) => images.get(file) ?? { src: "", width: 0, height: 0 })}${portal()}${openSourceSection()}${nowSection()}${contactSection()}`,
 			footer: footer(),
 		};
 		return page.replace(/<!--\s*render:(\w+)\s*-->/g, (_, name: string) => {

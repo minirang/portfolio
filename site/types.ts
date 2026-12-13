@@ -77,8 +77,8 @@ export interface Project {
 	year: number;
 	/** One-line summary under the name. */
 	summary: string;
-	purpose: string;
-	feature: string;
+	/** Two or three things that were hard and how they were solved. `label` is a short heading. */
+	highlights: Array<{ label: string; text: string }>;
 	/** Up to five technologies keep the card readable. */
 	tags: string[];
 	/** File name inside public/images/projects. Any size works; it is resized when the site is built. */
@@ -139,10 +139,4 @@ export interface NowContent {
 	learning: { title: string; text: string };
 	reading: Book[];
 	quote: { text: string; source: string; sourceLang?: string };
-}
-
-export interface ActivityContent {
-	title: string;
-	/** One or two sentences under the section title. */
-	intro: string;
 }

@@ -1,11 +1,7 @@
-.activity {
-	background: var(--paper-sunken);
-}
-
 .gh__stats {
 	display: grid;
 	grid-template-columns: repeat(4, minmax(0, 1fr));
-	border-top: 1px solid var(--ink);
+	border-top: 1px solid var(--fg-3);
 }
 
 .readout {
@@ -17,14 +13,14 @@
 
 .readout + .readout {
 	padding-left: clamp(12px, 2vw, 24px);
-	border-left: 1px solid var(--rule-strong);
+	border-left: 1px solid var(--line-strong);
 }
 
 .readout__label {
 	font-family: var(--font-mono);
 	font-size: var(--fs-mono);
 	font-weight: 500;
-	color: var(--ink-3);
+	color: var(--fg-3);
 }
 
 .readout__value {
@@ -39,7 +35,7 @@
 .gh[aria-busy="true"] .readout__value {
 	width: 2.4ch;
 	color: transparent;
-	background: linear-gradient(90deg, var(--rule) 30%, var(--paper) 50%, var(--rule) 70%) 0 0 / 300% 100%;
+	background: linear-gradient(90deg, var(--line) 30%, var(--bg-raised) 50%, var(--line) 70%) 0 0 / 300% 100%;
 	border-radius: 2px;
 	animation: skeleton 1.4s linear infinite;
 }
@@ -57,7 +53,7 @@
 	margin-top: 20px;
 	font-family: var(--font-mono);
 	font-size: var(--fs-mono);
-	color: var(--ink-3);
+	color: var(--fg-3);
 }
 
 .gh__notice {
@@ -65,8 +61,8 @@
 	gap: 6px;
 	margin-top: 20px;
 	padding: 20px 22px;
-	border: 1px dashed var(--rule-strong);
-	background: var(--paper);
+	border: 1px dashed var(--line-strong);
+	background: var(--bg-raised);
 }
 
 .gh__notice-title {
@@ -76,7 +72,7 @@
 
 .gh__notice-text {
 	font-size: var(--fs-small);
-	color: var(--ink-2);
+	color: var(--fg-2);
 }
 
 .langs {
@@ -98,16 +94,16 @@
 	min-width: 0;
 	flex-basis: 0;
 	padding: 12px 14px;
-	border: 1px solid var(--ink);
+	border: 1px solid var(--line-strong);
 	overflow: hidden;
-	color: var(--ink);
-	background: var(--paper);
+	color: var(--fg);
+	background: var(--bg-raised);
 }
 
-.langs__segment:nth-child(1) { background: var(--mint); }
-.langs__segment:nth-child(2) { background: var(--ink); color: var(--paper); }
-.langs__segment:nth-child(3) { background: var(--amber); }
-.langs__segment:nth-child(4) { background: var(--paper-raised); }
+.langs__segment:nth-child(1) { background: var(--mint); color: var(--choco); }
+.langs__segment:nth-child(2) { background: var(--fg); color: var(--bg); }
+.langs__segment:nth-child(3) { background: var(--amber); color: var(--choco); }
+.langs__segment:nth-child(4) { background: var(--line-strong); }
 .langs__segment:nth-child(5) { background: transparent; border-style: dashed; }
 
 .langs__name {
@@ -160,4 +156,12 @@
 	.langs__name {
 		font-size: 0.75rem;
 	}
+}
+
+.gh {
+	margin-top: clamp(80px, 10vw, 144px);
+}
+
+.gh__title {
+	margin-bottom: 20px;
 }

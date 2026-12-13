@@ -12,7 +12,6 @@ export const SECTIONS: SectionLink[] = [
 	{ id: "skills", label: "기술" },
 	{ id: "timeline", label: "타임라인" },
 	{ id: "projects", label: "프로젝트" },
-	{ id: "activity", label: "활동" },
 	{ id: "opensource", label: "오픈소스" },
 	{ id: "now", label: "요즘" },
 	{ id: "contact", label: "연락" },
@@ -85,7 +84,6 @@ export function footer() {
 	<p class="site-footer__wordmark" aria-hidden="true" data-wordmark>${profile.name}</p>
 	<div class="container site-footer__bottom">
 		<p><span class="site-footer__copy">©</span> <span data-year>${new Date().getFullYear()}</span> ${profile.name}</p>
-		<p>HTML · CSS · TypeScript · Vite</p>
 	</div>
 </footer>`;
 }

@@ -1,0 +1,97 @@
+/* Bridge between the projects sheet and the dark sheet below (see src/modules/portal.ts). */
+.portal {
+	display: none;
+	position: relative;
+	height: 100svh;
+	overflow: clip;
+	contain: layout paint;
+	background: var(--paper);
+}
+
+html.js[data-motion="full"]:not(.is-fallback) .portal {
+	display: block;
+}
+
+.portal__paper {
+	position: absolute;
+	inset: 0;
+	background-image:
+		linear-gradient(rgb(21 19 15 / 0.075) 1px, transparent 1px),
+		linear-gradient(90deg, rgb(21 19 15 / 0.075) 1px, transparent 1px),
+		linear-gradient(rgb(21 19 15 / 0.035) 1px, transparent 1px),
+		linear-gradient(90deg, rgb(21 19 15 / 0.035) 1px, transparent 1px);
+	background-size:
+		120px 120px,
+		120px 120px,
+		24px 24px,
+		24px 24px;
+	background-position: center;
+	mask-image: radial-gradient(circle at 50% 50%, #000 10%, transparent 62%);
+}
+
+/* Centred without transforms: GSAP owns the transform of the stage. */
+.portal__stage {
+	position: absolute;
+	inset: 0;
+	width: min(88vw, 1040px, 118svh);
+	aspect-ratio: 600 / 470;
+	height: auto;
+	margin: auto;
+}
+
+.portal__gears {
+	pointer-events: none;
+}
+
+/* The mint gear's bore is drawn in the disc's colour: the disc grows out of it. */
+.portal__gears .gear--mint .gear__rotor > circle:last-child {
+	fill: var(--choco);
+}
+
+/* Both discs start exactly on the gear's bore, so the hub itself appears to open. */
+.portal__ring,
+.portal__disc {
+	position: absolute;
+	top: var(--hub-y, 50%);
+	left: var(--hub-x, 50%);
+	width: calc(var(--portal-r, 600px) * 2);
+	height: calc(var(--portal-r, 600px) * 2);
+	margin: calc(var(--portal-r, 600px) * -1) 0 0 calc(var(--portal-r, 600px) * -1);
+	border-radius: 50%;
+	transform: scale(0);
+	pointer-events: none;
+}
+
+.portal__ring {
+	background: var(--mint);
+}
+
+.portal__disc {
+	background: var(--choco);
+}
+
+.portal__surface {
+	display: none;
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+
+.portal__surface.is-on {
+	display: block;
+}
+
+/* Fully covered: a flat dark block, so the scaled gear and the discs stop costing anything. */
+.portal.is-covered {
+	background: var(--choco);
+}
+
+.portal.is-covered > :not(.portal__surface) {
+	visibility: hidden;
+}
+
+/* The pin spacer can end on a fractional pixel; the dark sheet below overlaps it so no light seam shows. */
+.portal + .section::before,
+.pin-spacer:has(> .portal) + .section::before {
+	top: -2px;
+}

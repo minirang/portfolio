@@ -1,9 +1,4 @@
-import type { ActivityContent, NowContent } from "../site/types.ts";
-
-export const activity: ActivityContent = {
-	title: "GitHub 활동",
-	intro: "만든 것은 되도록 공개 저장소에 올리고, 다른 저장소에도 이슈와 Pull Request로 참여합니다.",
-};
+import type { NowContent } from "../site/types.ts";
 
 export const now: NowContent = {
 	title: "요즘 하고 있는 일",
@@ -51,7 +46,7 @@ export const now: NowContent = {
 	],
 	quote: {
 		text: "AI 시대에 개발자로 산다는 게 어떤 의미인지 자주 고민합니다. 그래도 결국 중요한 건 말보다 직접 만들어 보는 일이라고 생각합니다.",
-		source: "“Talk is cheap. Show me the code.” — Linus Torvalds",
+		source: "Linus Torvalds, “Talk is cheap. Show me the code.”",
 		sourceLang: "en",
 	},
 };

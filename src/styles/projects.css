@@ -62,7 +62,7 @@
 
 .spec > div {
 	display: grid;
-	grid-template-columns: 52px 1fr;
+	grid-template-columns: 72px 1fr;
 	gap: 12px;
 	padding-block: 12px;
 	border-bottom: 1px solid var(--rule);

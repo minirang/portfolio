@@ -1,0 +1,121 @@
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { boreRadius, buildSvgGearTrain } from "../lib/gears";
+import type { Cleanup, MotionEnv } from "../lib/motion";
+
+/** How far the stage is magnified by the time the screen is covered. */
+const ZOOM = 3.4;
+/** Degrees the driving gear turns while the portal rises into view and while it is held. */
+const TURN_IN = 160;
+const TURN_HELD = 620;
+
+export function initPortal({ reduced }: MotionEnv): Cleanup {
+	const portal = document.querySelector<HTMLElement>("[data-portal]");
+	const stage = portal?.querySelector<HTMLElement>("[data-portal-stage]");
+	const svg = portal?.querySelector<SVGSVGElement>("[data-portal-gears]");
+	const ring = portal?.querySelector<HTMLElement>("[data-portal-ring]");
+	const disc = portal?.querySelector<HTMLElement>("[data-portal-disc]");
+	const surface = portal?.querySelector<HTMLElement>("[data-portal-surface]");
+	if (reduced || !portal || !stage || !svg || !ring || !disc) return () => {};
+
+	const train = buildSvgGearTrain(svg);
+	// The hero drawing already defines the hatch pattern; a second copy would only duplicate its id.
+	svg.querySelector("defs")?.remove();
+	const mint = train.gears.find((gear) => gear.spec.variant === "mint") ?? train.gears[0];
+	if (!mint) return () => train.destroy();
+	const view = svg.viewBox.baseVal;
+
+	/** Stage pixels per viewBox unit; offsetWidth ignores the stage's own transform. */
+	const unit = () => stage.offsetWidth / view.width;
+	const hub = () => ({ x: (mint.cx - view.x) * unit(), y: (mint.cy - view.y) * unit() });
+	/** Disc radius inside the stage, large enough to cover the screen once the stage is magnified. */
+	const radius = () => (Math.hypot(window.innerWidth, window.innerHeight) / 2 / ZOOM) * 1.05;
+	/** Scales at which a disc exactly covers the mint gear's bore and its teeth. */
+	const boreScale = () => (boreRadius(mint) * unit()) / radius();
+	const coverScale = () => (mint.outerRadius * unit()) / radius();
+	const place = () => {
+		const point = hub();
+		stage.style.setProperty("--portal-r", `${radius().toFixed(1)}px`);
+		stage.style.setProperty("--hub-x", `${point.x.toFixed(1)}px`);
+		stage.style.setProperty("--hub-y", `${point.y.toFixed(1)}px`);
+	};
+	place();
+	ScrollTrigger.addEventListener("refreshInit", place);
+
+	let entered = 0;
+	let held = 0;
+	let angle = Number.NaN;
+	const turn = () => {
+		// The train stops once the mint disc takes over; redrawing the magnified SVG there is wasted work.
+		const next = entered * TURN_IN + Math.min(held, 0.5) * TURN_HELD;
+		if (Math.abs(next - angle) < 0.2) return;
+		angle = next;
+		train.setAngle(next);
+	};
+	const covered = (progress: number) => {
+		portal.classList.toggle("is-covered", progress > 0.99);
+		surface?.classList.toggle("is-on", progress > 0.9);
+	};
+
+	const ctx = gsap.context(() => {
+		// The train is already turning while it rises into view.
+		ScrollTrigger.create({
+			trigger: portal,
+			start: "top bottom",
+			end: "top top",
+			onUpdate: (self) => {
+				entered = self.progress;
+				turn();
+			},
+		});
+
+		const timeline = gsap.timeline({
+				defaults: { ease: "none" },
+				scrollTrigger: {
+					trigger: portal,
+					start: "top top",
+					end: "+=140%",
+					pin: true,
+					scrub: 0.8,
+					invalidateOnRefresh: true,
+					onUpdate: (self) => covered(self.progress),
+					onLeave: () => covered(1),
+					onLeaveBack: () => covered(0),
+				},
+				onUpdate: () => {
+					held = timeline.progress();
+					turn();
+					// Once the mint disc has swallowed the gear's teeth the drawing is out of sight; stop drawing it.
+					svg.style.visibility = Number(gsap.getProperty(ring, "scale")) >= coverScale() ? "hidden" : "";
+				},
+			});
+		timeline
+			// The mint gear slides to the centre of the screen while the camera closes in on it.
+			.to(
+				stage,
+				{
+					transformOrigin: () => `${hub().x}px ${hub().y}px`,
+					x: () => stage.offsetWidth / 2 - hub().x,
+					y: () => stage.offsetHeight / 2 - hub().y,
+					scale: ZOOM,
+					ease: "power2.inOut",
+					duration: 0.72,
+				},
+				0,
+			)
+			// The focus narrows to the mint gear: construction lines go first, then the rest of the train fades into the paper.
+			.to(train.annotations, { autoAlpha: 0, duration: 0.1 }, 0.36)
+			.to(svg.querySelectorAll(".gear:not(.gear--mint)"), { autoAlpha: 0, ease: "power1.in", duration: 0.2 }, 0.46)
+			.fromTo(ring, { scale: boreScale }, { scale: 1, ease: "power3.in", duration: 0.5 }, 0.4)
+			.fromTo(disc, { scale: boreScale }, { scale: 1, ease: "power3.in", duration: 0.5 }, 0.5);
+	});
+
+	return () => {
+		ScrollTrigger.removeEventListener("refreshInit", place);
+		ctx.revert();
+		svg.style.removeProperty("visibility");
+		train.destroy();
+		portal.classList.remove("is-covered");
+		surface?.classList.remove("is-on");
+	};
+}
