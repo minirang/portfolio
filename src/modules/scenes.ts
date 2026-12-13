@@ -1,7 +1,7 @@
 import { gsap } from "gsap";
 import type { Cleanup, MotionEnv } from "../lib/motion";
 
-/** Page-level scroll choreography: dark sections open up from a card, the headline folds away and the band swings level. */
+/** Page-level scroll choreography: dark sections open up from a card, the headline turns back into a draft and the band swings level. */
 export function initScenes({ reduced }: MotionEnv): Cleanup {
 	if (reduced) return () => {};
 
@@ -32,20 +32,28 @@ export function initScenes({ reduced }: MotionEnv): Cleanup {
 	});
 
 	mm.add("(min-width: 0px)", () => {
-		// The headline folds away like drafting sheets flipped over a binder, line by line, and the underline is erased.
+		// Leaving the hero, the headline turns back into a draft: the ink drains out of the letters until only their
+		// outlines remain, then each line slides back up into its mask, the reverse of how it came in.
 		const hero = document.querySelector<HTMLElement>("#about");
-		if (hero) {
-			const lines = gsap.utils.toArray<HTMLElement>(".hero__line", hero);
-			const range = { trigger: hero, start: "top top", end: "45% top", scrub: 0.5 };
+		const title = hero?.querySelector<HTMLElement>(".hero__title");
+		if (hero && title) {
+			const inks = [...title.querySelectorAll<HTMLElement>("[data-hero-line], .hero__accent")];
 			gsap
-				.timeline({ defaults: { ease: "power2.in" }, scrollTrigger: range })
-				.to(lines, { rotationX: 82, yPercent: -18, opacity: 0, transformOrigin: "50% 0%", transformPerspective: 700, duration: 0.6, stagger: 0.14 }, 0)
+				.timeline({ scrollTrigger: { trigger: hero, start: "top top", end: "55% top", scrub: 0.5 } })
+				.fromTo(title, { "--outline": "0px" }, { "--outline": "1.2px", ease: "none", duration: 0.15, immediateRender: false }, 0)
+				.to(inks, { color: "rgb(0 0 0 / 0)", ease: "power1.in", duration: 0.4 }, 0.05)
+				.fromTo(
+					title.querySelectorAll("[data-hero-line]"),
+					{ yPercent: 0 },
+					{ yPercent: -115, ease: "power3.in", duration: 0.5, stagger: 0.08, immediateRender: false },
+					0.42,
+				)
 				.fromTo(
 					hero.querySelectorAll(".hero__underline path"),
 					{ strokeDashoffset: 0 },
 					// Not rendered up front, so the intro can still draw the underline in.
-					{ strokeDashoffset: -1, ease: "power1.inOut", duration: 0.35, immediateRender: false },
-					0,
+					{ strokeDashoffset: -1, ease: "power1.inOut", duration: 0.3, immediateRender: false },
+					0.1,
 				);
 		}
 

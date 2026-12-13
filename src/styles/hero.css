@@ -59,12 +59,15 @@
 
 .hero__line-inner {
 	display: inline-block;
+	/* Outline that stays when the ink drains out on scroll (see scenes.ts). */
+	-webkit-text-stroke: var(--outline, 0px) var(--ink);
 }
 
 .hero__accent {
 	position: relative;
 	display: inline-block;
 	color: var(--mint-ink);
+	-webkit-text-stroke-color: var(--mint-ink);
 }
 
 .hero__underline {
