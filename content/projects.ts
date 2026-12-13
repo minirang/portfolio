@@ -9,7 +9,7 @@ export const projects: ProjectsContent = {
 			year: 2026,
 			summary: "게임처럼 쉽고, 깃털처럼 가볍고, 번개처럼 빠른 프로그래밍 언어",
 			highlights: [
-				{ label: "엔진", text: "렉서와 파서, 바이트코드 컴파일러, 인터프리터, 정규식 엔진까지 C++17로 직접 구현했습니다." },
+				{ label: "엔진", text: "렉서와 파서, 바이트코드 컴파일러, 인터프리터, 정규식 엔진까지 C++17로 구현했습니다." },
 				{ label: "실행 환경", text: "같은 엔진을 CLI와 C++ 임베딩, WebAssembly로 빌드해 브라우저 IDE에서도 설치 없이 돌아갑니다." },
 				{ label: "검증", text: "GitHub Actions에서 빌드와 REPL 테스트, 새니타이저 검사를 돌려 메모리 오류를 미리 잡습니다." },
 			],
@@ -54,7 +54,7 @@ export const projects: ProjectsContent = {
 			summary: "화면 구석의 작은 창에 한 줄만 입력하면 Claude Code가 PC를 보고 일을 처리해 주는 데스크톱 프로그램",
 			highlights: [
 				{ label: "구조", text: "실행 파일 하나가 창과 Claude Code 보안 훅, 화면 제어 MCP 서버를 모두 맡아 사용자 설정을 건드리지 않습니다." },
-				{ label: "안전장치", text: "모든 도구 호출을 규칙으로 검사해 위험한 동작은 막고 애매한 동작은 승인을 받으며, Ctrl+Alt+Q로 언제든 멈춥니다." },
+				{ label: "안전장치", text: "모든 도구 호출을 규칙으로 검사해 위험한 동작은 막고 주의가 필요한 동작은 승인을 받으며, Ctrl+Alt+Q로 언제든 멈춥니다." },
 				{ label: "반응 속도", text: "입력하는 동안 Claude를 미리 띄워 두어 답이 나오기까지 기다리는 시간을 줄였습니다." },
 			],
 			tags: ["Rust", "egui", "MCP", "Claude Code"],
