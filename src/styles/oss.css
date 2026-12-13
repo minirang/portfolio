@@ -7,9 +7,9 @@
 
 .fixes__stage {
 	grid-column: 1 / span 8;
-	display: flex;
-	flex-direction: column;
-	justify-content: flex-end;
+	/* Every slide sits in the same cell, so the stage is always as tall as the longest change and never jumps. */
+	display: grid;
+	align-items: end;
 	min-height: clamp(220px, 26vw, 340px);
 	padding-bottom: 8px;
 	border-bottom: 1px solid var(--line-strong);
@@ -17,11 +17,12 @@
 }
 
 .fixes__slide {
-	display: none;
+	grid-area: 1 / 1;
+	visibility: hidden;
 }
 
 .fixes__slide.is-active {
-	display: block;
+	visibility: visible;
 }
 
 .fixes__word {
