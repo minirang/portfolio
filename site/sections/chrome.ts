@@ -86,5 +86,6 @@ export function footer() {
 		<p><span class="site-footer__copy">©</span> <span data-year>${new Date().getFullYear()}</span> ${profile.name}</p>
 		<p lang="en">Built with TypeScript &amp; Vite</p>
 	</div>
-</footer>`;
+</footer>
+<p class="scroll-cue" aria-hidden="true"><span lang="en">Scroll</span><span class="scroll-cue__arrow">↓</span></p>`;
 }

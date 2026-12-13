@@ -344,3 +344,26 @@ html:has(.mobile-menu[open]) {
 	--fg: var(--ink);
 	--fg-2: var(--ink-2);
 }
+
+/* Small fixed reminder that the page continues; purely decorative. */
+.scroll-cue {
+	position: fixed;
+	right: clamp(14px, 2.4vw, 28px);
+	bottom: clamp(14px, 2.4vw, 24px);
+	z-index: 90;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin: 0;
+	color: var(--ink-3);
+	font-family: var(--font-mono, monospace);
+	font-size: 0.6875rem;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	pointer-events: none;
+	transition: color 0.3s;
+}
+
+html[data-surface="dark"] .scroll-cue {
+	color: var(--cream-2);
+}
