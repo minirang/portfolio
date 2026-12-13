@@ -32,7 +32,7 @@ npm install
 npm run dev      # 개발 서버
 npm run build    # 타입 검사 후 dist/에 빌드
 npm run preview  # 빌드 결과 미리 보기
-npm run check    # 린트와 타입 검사
+npm run check    # 린트 후 빌드
 ```
 
 ## 폴더 구조
