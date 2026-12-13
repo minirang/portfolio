@@ -29,7 +29,7 @@ export interface GearLayout {
 	meshAngle: number;
 }
 
-export const rad = (deg: number) => (deg * Math.PI) / 180;
+const rad = (deg: number) => (deg * Math.PI) / 180;
 const fmt = (n: number) => Number(n.toFixed(2));
 
 export function layoutGears(): GearLayout[] {

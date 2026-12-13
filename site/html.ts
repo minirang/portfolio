@@ -9,7 +9,7 @@ type Value = string | number | boolean | null | undefined | Raw | Value[];
 
 const ENTITIES: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 
-export const escape = (value: string) => value.replace(/[&<>"']/g, (char) => ENTITIES[char] ?? char);
+const escape = (value: string) => value.replace(/[&<>"']/g, (char) => ENTITIES[char] ?? char);
 
 export const raw = (markup: string): Raw => ({ [RAW]: markup });
 
