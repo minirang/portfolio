@@ -283,7 +283,8 @@ export function initSkills({ reduced }: MotionEnv): Cleanup {
 				const reach = Math.max(depth.get(edge.from) ?? 0, depth.get(edge.to) ?? 0);
 				if (reach !== level + 1) return;
 				const forward = (depth.get(edge.from) ?? 0) <= (depth.get(edge.to) ?? 0);
-				tl.fromTo(edge.lit, { strokeDashoffset: forward ? 1 : -1 }, { strokeDashoffset: 0, duration: 0.4, ease: "power1.inOut" }, at + 0.06);
+				// Even speed, timed to land as the next ring powers on, so the current reads as one continuous flow.
+				tl.fromTo(edge.lit, { strokeDashoffset: forward ? 1 : -1 }, { strokeDashoffset: 0, duration: 0.32, ease: "none" }, at);
 			});
 		}
 

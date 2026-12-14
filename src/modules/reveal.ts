@@ -9,7 +9,10 @@ export function initReveal({ reduced }: MotionEnv): Cleanup {
 	const ctx = gsap.context(() => {
 		const items = gsap.utils.toArray<HTMLElement>("[data-reveal]");
 		// Content already scrolled past (e.g. after toggling motion mid-page) should not replay.
-		const passed = items.filter((item) => item.getBoundingClientRect().bottom < 0);
+		// The horizontal timeline already shows its milestones, so they must not fade in a second time.
+		const passed = items.filter(
+			(item) => item.getBoundingClientRect().bottom < 0 || item.closest("[data-journey].is-horizontal") !== null,
+		);
 		if (passed.length) gsap.set(passed, { autoAlpha: 1 });
 
 		const pending = items.filter((item) => !passed.includes(item));
