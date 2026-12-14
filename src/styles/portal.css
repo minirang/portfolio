@@ -96,3 +96,9 @@ html.js[data-motion="full"]:not(.is-fallback) .portal {
 .pin-spacer:has(> .portal) + .section::before {
 	top: -2px;
 }
+
+/* Same rule without :has(); an unknown selector would drop the whole list above in older browsers. */
+.portal + .section::before,
+.is-portal-spacer + .section::before {
+	top: -2px;
+}

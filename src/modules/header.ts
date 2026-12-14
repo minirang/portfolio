@@ -98,6 +98,7 @@ export function initHeader(): Cleanup {
 			"click",
 			() => {
 				menu.showModal();
+				document.documentElement.classList.add("is-menu-open");
 				menuOpen.setAttribute("aria-expanded", "true");
 				header.classList.remove("is-hidden");
 				pauseScroll();
@@ -109,6 +110,7 @@ export function initHeader(): Cleanup {
 			"close",
 			() => {
 				menuOpen.setAttribute("aria-expanded", "false");
+				document.documentElement.classList.remove("is-menu-open");
 				resumeScroll();
 			},
 			{ signal },

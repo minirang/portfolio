@@ -114,6 +114,10 @@ export function initPortal({ reduced }: MotionEnv): Cleanup {
 			.fromTo(disc, { scale: boreScale }, { scale: 1, ease: "power2.inOut", duration: 0.48 }, 0.52);
 	});
 
+	// Browsers without :has() (Firefox before 121) find the pin spacer by this class instead.
+	const spacer = portal.parentElement;
+	if (spacer?.classList.contains("pin-spacer")) spacer.classList.add("is-portal-spacer");
+
 	return () => {
 		ScrollTrigger.removeEventListener("refreshInit", place);
 		ctx.revert();

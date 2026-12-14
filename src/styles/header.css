@@ -242,6 +242,11 @@ html:has(.mobile-menu[open]) {
 	overflow: hidden;
 }
 
+/* Fallback for browsers without :has(); the menu script toggles this class. */
+html.is-menu-open {
+	overflow: hidden;
+}
+
 .mobile-menu::backdrop {
 	background: transparent;
 }
