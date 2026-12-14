@@ -149,6 +149,11 @@
 	color: var(--fg-3);
 }
 
+/* Room under the last line so the fixed scroll cue at the bottom right never sits on the footer text. */
+.site-footer__bottom {
+	padding-bottom: calc(clamp(14px, 2.4vw, 24px) + 34px);
+}
+
 @media (max-width: 960px) {
 	.contact__intro,
 	.channels {
