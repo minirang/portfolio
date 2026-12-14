@@ -66,6 +66,7 @@
 	letter-spacing: -0.06em;
 	color: transparent;
 	-webkit-text-stroke: 1px var(--line-strong);
+	-webkit-user-select: none;
 	user-select: none;
 }
 

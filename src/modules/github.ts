@@ -263,8 +263,7 @@ export function initGitHub(): Cleanup {
 		setState("loading", "GitHub에서 불러오는 중…");
 
 		try {
-			const signal =
-				typeof AbortSignal.any === "function" ? AbortSignal.any([controller.signal, AbortSignal.timeout(TIMEOUT)]) : controller.signal;
+			const signal = withTimeout(controller.signal, TIMEOUT);
 			const snapshot = await fetchSnapshot(user, signal);
 			writeJSON(CACHE_KEY, snapshot);
 			render(snapshot);
@@ -307,4 +306,22 @@ export function initGitHub(): Cleanup {
 		observer.disconnect();
 		controller.abort();
 	};
+}
+
+/** AbortSignal.any only reached Safari in 17.4; older WebKit gets the same timeout from a local controller. */
+function withTimeout(parent: AbortSignal, ms: number): AbortSignal {
+	if (typeof AbortSignal.any === "function" && typeof AbortSignal.timeout === "function") {
+		return AbortSignal.any([parent, AbortSignal.timeout(ms)]);
+	}
+	const local = new AbortController();
+	const timer = window.setTimeout(() => local.abort(), ms);
+	parent.addEventListener(
+		"abort",
+		() => {
+			window.clearTimeout(timer);
+			local.abort();
+		},
+		{ once: true },
+	);
+	return local.signal;
 }

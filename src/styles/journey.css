@@ -105,6 +105,7 @@
 }
 
 .journey__stage.is-horizontal .journey__viewport {
+	-webkit-mask-image: linear-gradient(90deg, transparent calc(var(--needle) * 0.2), #000 var(--needle));
 	mask-image: linear-gradient(90deg, transparent calc(var(--needle) * 0.2), #000 var(--needle));
 }
 

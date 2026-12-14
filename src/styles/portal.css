@@ -26,6 +26,7 @@ html.js[data-motion="full"]:not(.is-fallback) .portal {
 		24px 24px,
 		24px 24px;
 	background-position: center;
+	-webkit-mask-image: radial-gradient(circle at 50% 50%, #000 10%, transparent 62%);
 	mask-image: radial-gradient(circle at 50% 50%, #000 10%, transparent 62%);
 }
 

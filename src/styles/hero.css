@@ -21,6 +21,7 @@
 		24px 24px,
 		24px 24px;
 	background-position: -1px -1px;
+	-webkit-mask-image: radial-gradient(ellipse 62% 70% at 72% 46%, #000 20%, transparent 78%);
 	mask-image: radial-gradient(ellipse 62% 70% at 72% 46%, #000 20%, transparent 78%);
 	pointer-events: none;
 }
@@ -47,6 +48,7 @@
 	font-weight: 760;
 	line-height: 1.06;
 	letter-spacing: -0.055em;
+	white-space: nowrap;
 	text-wrap: nowrap;
 }
 
