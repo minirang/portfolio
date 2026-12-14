@@ -44,12 +44,6 @@ src/       브라우저에서 실행되는 TypeScript와 CSS
 public/    이미지와 아이콘
 ```
 
-## 내용 수정
-
-- 글과 목록은 `content/*.ts`에서 고칩니다. 각 항목의 설명은 에디터에서 타입 힌트로 보입니다.
-- 프로젝트를 추가하려면 `public/images/projects/`에 이미지를 넣고 `content/projects.ts`에 항목을 추가합니다.
-- 잘못된 파일 이름이나 id가 있으면 빌드가 어느 파일이 문제인지 알려 줍니다.
-
 ## 라이선스
 
 코드는 [MIT License](./LICENSE)를 따릅니다. 폰트(Pretendard, JetBrains Mono)는 SIL Open Font License 1.1, GSAP은 GreenSock Standard License, three.js와 Lenis는 MIT License로 배포됩니다.

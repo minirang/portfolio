@@ -161,6 +161,14 @@
 	}
 }
 
+/* Between tablet and laptop the side column is too narrow for the email address, so the list moves under the intro. */
+@media (min-width: 961px) and (max-width: 1199px) {
+	.contact__intro,
+	.channels {
+		grid-column: 1 / -1;
+	}
+}
+
 @media (max-width: 480px) {
 	.channel {
 		grid-template-columns: minmax(0, 1fr) auto;
