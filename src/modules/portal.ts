@@ -32,7 +32,7 @@ export function initPortal({ reduced }: MotionEnv): Cleanup {
 	const unit = () => stage.offsetWidth / view.width;
 	const hub = () => ({ x: (mint.cx - view.x) * unit(), y: (mint.cy - view.y) * unit() });
 	/** Disc radius inside the stage, large enough to cover the screen once the stage is magnified. */
-	const radius = () => (Math.hypot(window.innerWidth, window.innerHeight) / 2 / ZOOM) * 1.05;
+	const radius = () => (Math.hypot(window.innerWidth, Math.max(window.innerHeight, portal.offsetHeight)) / 2 / ZOOM) * 1.05;
 	/** Scales at which a disc exactly covers the mint gear's bore and its teeth. */
 	const boreScale = () => (boreRadius(mint) * unit()) / radius();
 	const coverScale = () => (mint.outerRadius * unit()) / radius();

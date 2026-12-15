@@ -18,26 +18,28 @@
 	color-scheme: dark;
 }
 
-@property --open {
-	syntax: "<number>";
-	inherits: false;
-	initial-value: 1;
-}
-
-/* Dark sections open up from a card as they arrive. Only this background layer is clipped, so the content is not repainted on every frame. */
+/* Dark sections open up from a card as they arrive. Only the background layer is clipped (see src/modules/scenes.ts), so the content is not repainted on every frame. */
 .section.theme-dark {
 	isolation: isolate;
 	background: transparent;
 }
 
-.section.theme-dark::before {
+.section.theme-dark::before,
+.section__sheet {
 	content: "";
 	position: absolute;
 	inset: 0;
 	z-index: -1;
-	--open: inherit;
 	background: var(--bg);
-	clip-path: inset(0 calc((1 - var(--open)) * 3.5%) round calc((1 - var(--open)) * 40px));
+}
+
+/* The script swaps in a real element and clips it directly: passing a variable to the pseudo-element did not open the card on iPad. */
+.section.has-sheet::before {
+	display: none;
+}
+
+.section__sheet {
+	pointer-events: none;
 }
 
 .theme-dark ::selection {

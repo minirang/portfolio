@@ -2,7 +2,9 @@
 .portal {
 	display: none;
 	position: relative;
-	height: 100svh;
+	height: 100vh;
+	/* The tallest viewport: with the small one, a light strip showed under the pinned portal once the browser's toolbar collapsed. */
+	height: 100lvh;
 	overflow: clip;
 	contain: layout paint;
 	background: var(--paper);

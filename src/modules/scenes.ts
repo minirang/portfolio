@@ -7,16 +7,24 @@ export function initScenes({ reduced }: MotionEnv): Cleanup {
 
 	const mm = gsap.matchMedia();
 
-	mm.add("(min-width: 768px)", () => {
+	// Starts below the 744px of an iPad mini held upright.
+	mm.add("(min-width: 720px)", () => {
+		const sheets: HTMLElement[] = [];
 		gsap.utils.toArray<HTMLElement>(".section.theme-dark").forEach((section) => {
 			// A sheet reached through the gear portal is already open (the pin wraps the portal in a spacer).
 			const before = section.previousElementSibling;
 			if (before?.matches("[data-portal]") || before?.firstElementChild?.matches("[data-portal]")) return;
+			const sheet = document.createElement("span");
+			sheet.className = "section__sheet";
+			sheet.setAttribute("aria-hidden", "true");
+			section.prepend(sheet);
+			section.classList.add("has-sheet");
+			sheets.push(sheet);
 			gsap.fromTo(
-				section,
-				{ "--open": 0 },
+				sheet,
+				{ clipPath: "inset(0% 3.5% 0% 3.5% round 40px)" },
 				{
-					"--open": 1,
+					clipPath: "inset(0% 0% 0% 0% round 0px)",
 					ease: "none",
 					scrollTrigger: { trigger: section, start: "top bottom", end: "top 25%", scrub: 0.3 },
 				},
@@ -28,6 +36,13 @@ export function initScenes({ reduced }: MotionEnv): Cleanup {
 			const exit = { trigger: hero, start: "top top", end: "bottom top", scrub: 0.3 };
 			gsap.to(".hero__drawing", { yPercent: 14, scale: 0.94, ease: "none", scrollTrigger: exit });
 		}
+
+		return () => {
+			sheets.forEach((sheet) => {
+				sheet.parentElement?.classList.remove("has-sheet");
+				sheet.remove();
+			});
+		};
 	});
 
 	mm.add("(min-width: 0px)", () => {
