@@ -34,12 +34,28 @@ html.js[data-motion="full"]:not(.is-fallback) .portal {
 
 /* Centred without transforms: GSAP owns the transform of the stage. */
 .portal__stage {
+	/* Laid out --q times larger and scaled back down, so the magnified drawing stays sharp as a GPU layer. */
+	--stage-w: calc(min(88vw, 1040px, 118svh) * var(--q, 1));
 	position: absolute;
-	inset: 0;
-	width: min(88vw, 1040px, 118svh);
+	top: calc(50% - var(--stage-w) * 470 / 600 / 2);
+	left: calc(50% - var(--stage-w) / 2);
+	width: var(--stage-w);
 	aspect-ratio: 600 / 470;
-	height: auto;
-	margin: auto;
+	will-change: transform;
+}
+
+/* Strokes ignore the viewBox scale, so they follow the larger layout here. */
+.portal__gears .gear__body {
+	stroke-width: calc(1.4px * var(--q, 1));
+}
+
+.portal__gears .gear__detail {
+	stroke-width: calc(1.1px * var(--q, 1));
+}
+
+.portal__gears :is(.gear__pitch, .gear__center) {
+	stroke-width: calc(0.8px * var(--q, 1));
+	stroke-dasharray: calc(14px * var(--q, 1)) calc(4px * var(--q, 1)) calc(2px * var(--q, 1)) calc(4px * var(--q, 1));
 }
 
 .portal__gears {

@@ -18,14 +18,13 @@
 	color-scheme: dark;
 }
 
-/* Dark sections open up from a card as they arrive. Only the background layer is clipped (see src/modules/scenes.ts), so the content is not repainted on every frame. */
+/* Dark sections open up from a card as they arrive. Only the background layer moves (see src/modules/scenes.ts), so the content is not repainted on every frame. */
 .section.theme-dark {
 	isolation: isolate;
 	background: transparent;
 }
 
-.section.theme-dark::before,
-.section__sheet {
+.section.theme-dark::before {
 	content: "";
 	position: absolute;
 	inset: 0;
@@ -33,13 +32,33 @@
 	background: var(--bg);
 }
 
-/* The script swaps in a real element and clips it directly: passing a variable to the pseudo-element did not open the card on iPad. */
+/* The script swaps in a real layer that the GPU only has to stretch; clipping one this large repainted the whole screen every frame. */
 .section.has-sheet::before {
 	display: none;
 }
 
 .section__sheet {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
 	pointer-events: none;
+	will-change: transform;
+}
+
+/* The corners live in a thin strip of their own, so changing their radius repaints only that strip. */
+.section__sheet::after {
+	content: "";
+	position: absolute;
+	inset: 47px 0 0;
+	background: var(--bg);
+}
+
+.section__cap {
+	position: absolute;
+	inset: 0 0 auto;
+	height: 48px;
+	background: var(--bg);
+	will-change: transform;
 }
 
 .theme-dark ::selection {

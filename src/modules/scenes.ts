@@ -17,18 +17,19 @@ export function initScenes({ reduced }: MotionEnv): Cleanup {
 			const sheet = document.createElement("span");
 			sheet.className = "section__sheet";
 			sheet.setAttribute("aria-hidden", "true");
+			const cap = document.createElement("span");
+			cap.className = "section__cap";
+			sheet.append(cap);
 			section.prepend(sheet);
 			section.classList.add("has-sheet");
 			sheets.push(sheet);
-			gsap.fromTo(
-				sheet,
-				{ clipPath: "inset(0% 3.5% 0% 3.5% round 40px)" },
-				{
-					clipPath: "inset(0% 0% 0% 0% round 0px)",
-					ease: "none",
+			gsap
+				.timeline({
+					defaults: { ease: "none" },
 					scrollTrigger: { trigger: section, start: "top bottom", end: "top 25%", scrub: 0.3 },
-				},
-			);
+				})
+				.fromTo(sheet, { scaleX: 0.93 }, { scaleX: 1 }, 0)
+				.fromTo(cap, { borderRadius: "40px 40px 0px 0px" }, { borderRadius: "0px 0px 0px 0px" }, 0);
 		});
 
 		const hero = document.querySelector<HTMLElement>("#about");

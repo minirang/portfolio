@@ -29,6 +29,7 @@ import { boreRadius, gearHoles, gearProfile, layoutGears, meshAngles } from "./g
 import type { GearLayout } from "./gears";
 
 const DEPTH = 18;
+const MAX_PIXELS = 1_600_000;
 const INK = 0x15130f;
 const PAPER = 0xf1f3f0;
 const PAPER_SIDE = 0xd3d9d3;
@@ -100,7 +101,6 @@ function gearShape(gear: GearLayout): Shape {
 export function createGearScene(container: HTMLElement): GearScene {
 	const gears = layoutGears();
 	const renderer = new WebGLRenderer({ antialias: true, alpha: true });
-	renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
 	renderer.outputColorSpace = SRGBColorSpace;
 	renderer.shadowMap.enabled = true;
 	renderer.shadowMap.type = PCFShadowMap;
@@ -216,6 +216,8 @@ export function createGearScene(container: HTMLElement): GearScene {
 	const fit = () => {
 		const width = Math.max(container.clientWidth, 1);
 		const height = Math.max(container.clientHeight, 1);
+		// Large, dense screens would otherwise render several times the pixels for no visible gain.
+		renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5, Math.sqrt(MAX_PIXELS / (width * height))));
 		renderer.setSize(width, height, false);
 		camera.aspect = width / height;
 		const halfFov = MathUtils.degToRad(camera.fov / 2);
