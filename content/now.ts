@@ -21,7 +21,7 @@ export const now: NowContent = {
 	],
 	learning: {
 		title: "Vite, TypeScript, Python",
-		text: "Fetch와 API로 학교 정보를 보여 주는 웹 앱을 준비하고 있습니다. 동적인 페이지를 만들면서 API를 연동하고 데이터를 제공하는 방식을 공부하는 중입니다.",
+		text: "여러 다양한 웹사이트들을 만들어보며 실력을 키우는 중입니다. 파이썬으로 테스트들을 설계하며 버그 없는 프로그램을 만드려고 노력하고 있습니다.",
 	},
 	reading: [
 		{
