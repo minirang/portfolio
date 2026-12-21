@@ -33,18 +33,19 @@ export function initPortal({ reduced }: MotionEnv): Cleanup {
 
 	/** Stage pixels per viewBox unit; offsetWidth ignores the stage's own transform. */
 	const unit = () => stage.offsetWidth / view.width;
-	const hub = () => ({ x: (mint.cx - view.x) * unit(), y: (mint.cy - view.y) * unit() });
+	/** The mint gear's hub as a share of the stage, so every placement keeps up if the stage is resized between refreshes (iPad). */
+	const hub = { x: ((mint.cx - view.x) / view.width) * 100, y: ((mint.cy - view.y) / view.height) * 100 };
+	const origin = `${hub.x}% ${hub.y}%`;
 	/** Disc radius inside the stage, large enough to cover the screen once the stage is magnified. */
 	const radius = () => (Math.hypot(window.innerWidth, Math.max(window.innerHeight, portal.offsetHeight)) / 2 / (ZOOM / QUALITY)) * 1.05;
 	/** Scales at which a disc exactly covers the mint gear's bore and its teeth. */
 	const boreScale = () => (boreRadius(mint) * unit()) / radius();
 	const coverScale = () => (mint.outerRadius * unit()) / radius();
 	const place = () => {
-		const point = hub();
 		stage.style.setProperty("--portal-r", `${radius().toFixed(1)}px`);
-		stage.style.setProperty("--hub-x", `${point.x.toFixed(1)}px`);
-		stage.style.setProperty("--hub-y", `${point.y.toFixed(1)}px`);
 	};
+	stage.style.setProperty("--hub-x", `${hub.x.toFixed(3)}%`);
+	stage.style.setProperty("--hub-y", `${hub.y.toFixed(3)}%`);
 	place();
 	ScrollTrigger.addEventListener("refreshInit", place);
 
@@ -101,16 +102,20 @@ export function initPortal({ reduced }: MotionEnv): Cleanup {
 			.fromTo(
 				stage,
 				{
-					transformOrigin: () => `${hub().x}px ${hub().y}px`,
+					transformOrigin: origin,
+					x: 0,
+					y: 0,
 					// Shrinking the enlarged layout around the hub shifts it; this puts the train back in the centre.
-					x: () => (stage.offsetWidth / 2 - hub().x) * (1 - 1 / QUALITY),
-					y: () => (stage.offsetHeight / 2 - hub().y) * (1 - 1 / QUALITY),
+					xPercent: (50 - hub.x) * (1 - 1 / QUALITY),
+					yPercent: (50 - hub.y) * (1 - 1 / QUALITY),
 					scale: 1 / QUALITY,
 				},
 				{
-					transformOrigin: () => `${hub().x}px ${hub().y}px`,
-					x: () => stage.offsetWidth / 2 - hub().x,
-					y: () => stage.offsetHeight / 2 - hub().y,
+					transformOrigin: origin,
+					x: 0,
+					y: 0,
+					xPercent: 50 - hub.x,
+					yPercent: 50 - hub.y,
 					scale: ZOOM / QUALITY,
 					ease: "power2.inOut",
 					duration: 0.8,

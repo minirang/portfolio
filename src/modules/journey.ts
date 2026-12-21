@@ -1,4 +1,5 @@
 import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { Cleanup, MotionEnv } from "../lib/motion";
 
 export function initJourney({ reduced }: MotionEnv): Cleanup {
@@ -67,6 +68,13 @@ export function initJourney({ reduced }: MotionEnv): Cleanup {
 			update(0);
 			gsap.set(milestones, { autoAlpha: 1, y: 0 });
 
+			// On narrower wide screens (iPad) the milestone text runs taller than the track and would cover the ruler.
+			const fitTrack = () => {
+				track.style.minHeight = `${Math.ceil(Math.max(...milestones.map((item) => item.offsetHeight)))}px`;
+			};
+			fitTrack();
+			ScrollTrigger.addEventListener("refreshInit", fitTrack);
+
 			gsap.to([track, ruler], {
 				x: () => -distance(),
 				ease: "none",
@@ -85,6 +93,8 @@ export function initJourney({ reduced }: MotionEnv): Cleanup {
 			});
 
 			return () => {
+				ScrollTrigger.removeEventListener("refreshInit", fitTrack);
+				track.style.removeProperty("min-height");
 				document.documentElement.classList.remove("is-journey-pinned");
 				stage.classList.remove("is-horizontal");
 				milestones.forEach((item) => item.classList.remove("is-current"));
