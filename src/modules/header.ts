@@ -8,6 +8,7 @@ export function initHeader(): Cleanup {
 	const controller = new AbortController();
 	const { signal } = controller;
 	const root = document.documentElement;
+	const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
 	const sections = [...document.querySelectorAll<HTMLElement>("[data-section]")];
 	const navLinks = [...document.querySelectorAll<HTMLAnchorElement>("[data-nav-link]")];
 	const progressBar = header.querySelector<HTMLElement>("[data-progress-bar]");
@@ -69,6 +70,7 @@ export function initHeader(): Cleanup {
 			const surface = underHeader.size > 0 ? "dark" : "light";
 			header.dataset.over = surface;
 			root.dataset.surface = surface;
+			themeColor?.setAttribute("content", surface === "dark" ? "#16110e" : "#f0f2ef");
 		},
 		{ rootMargin: "0px 0px -94% 0px" },
 	);

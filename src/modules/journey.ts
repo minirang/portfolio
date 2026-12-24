@@ -1,5 +1,4 @@
 import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { Cleanup, MotionEnv } from "../lib/motion";
 
 export function initJourney({ reduced }: MotionEnv): Cleanup {
@@ -72,8 +71,12 @@ export function initJourney({ reduced }: MotionEnv): Cleanup {
 			const fitTrack = () => {
 				track.style.minHeight = `${Math.ceil(Math.max(...milestones.map((item) => item.offsetHeight)))}px`;
 			};
+			// Korean font files arrive piece by piece and can rewrap the text long after the first layout.
+			const fitObserver = new ResizeObserver(fitTrack);
+			milestones.forEach((item) => {
+				fitObserver.observe(item);
+			});
 			fitTrack();
-			ScrollTrigger.addEventListener("refreshInit", fitTrack);
 
 			gsap.to([track, ruler], {
 				x: () => -distance(),
@@ -93,7 +96,7 @@ export function initJourney({ reduced }: MotionEnv): Cleanup {
 			});
 
 			return () => {
-				ScrollTrigger.removeEventListener("refreshInit", fitTrack);
+				fitObserver.disconnect();
 				track.style.removeProperty("min-height");
 				document.documentElement.classList.remove("is-journey-pinned");
 				stage.classList.remove("is-horizontal");

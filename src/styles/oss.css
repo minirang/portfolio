@@ -127,7 +127,7 @@
 	color: var(--choco);
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1199px) {
 	.fixes__stage,
 	.prs {
 		grid-column: 1 / -1;
@@ -135,5 +135,15 @@
 
 	.fixes__stage {
 		min-height: 200px;
+	}
+}
+
+/* The longest repository name stays on one line on phones. */
+@media (max-width: 480px) {
+	.pr {
+		gap: 6px;
+		padding-inline: 11px;
+		font-size: 0.6875rem;
+		letter-spacing: -0.03em;
 	}
 }

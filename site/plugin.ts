@@ -123,10 +123,12 @@ export function portfolio(): Plugin {
 			},
 		},
 		async generateBundle() {
-			for (const variant of variants) {
-				const source = await sharp(variant.source).resize({ width: variant.width, withoutEnlargement: true }).webp({ quality: 80 }).toBuffer();
-				this.emitFile({ type: "asset", fileName: variant.fileName, source });
-			}
+			await Promise.all(
+				variants.map(async (variant) => {
+					const source = await sharp(variant.source).resize({ width: variant.width, withoutEnlargement: true }).webp({ quality: 80 }).toBuffer();
+					this.emitFile({ type: "asset", fileName: variant.fileName, source });
+				}),
+			);
 		},
 		async closeBundle() {
 			if (config.command !== "build") return;
